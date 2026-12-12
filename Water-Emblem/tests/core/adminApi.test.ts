@@ -7,7 +7,8 @@ import {
   MAX_BODY_BYTES, PREVIOUS_KEY, RECORD_KEY, adminAssetAllowed, handleAdmin, type AdminEnv, type AdminStore,
 } from '../../server/adminApi';
 import { accessConfig } from '../../server/accessAuth';
-import { contentResponse } from '../../server/contentApi';
+import { embedRecord } from '../../server/contentApi';
+import { readEmbeddedRecord, RECORD_ELEMENT_ID } from '../../src/content/serverPack';
 import { onRequest } from '../../functions/_middleware';
 import { makeAdminPack } from '../../src/core/content/adminPack';
 import { emptyContentPack } from '../../src/core/content/contentPack';
@@ -125,9 +126,11 @@ describe('admin record (PLAN 210)', () => {
     expect(saved.status).toBe(200);
     const stored = JSON.parse(store.data.get(RECORD_KEY)!);
     expect(stored).toMatchObject({ updatedAt: new Date(T0).toISOString(), updatedBy: OWNER, pack: { content: { characters: { marth: { name: 'Hải Đăng' } } } } });
-    const game = await (await contentResponse(new Request(`${SITE}/api/content`), { WE_ADMIN_KV: store })).json();
-    expect(game).toEqual({ pack: stored.pack, updatedAt: stored.updatedAt });
-    expect(JSON.stringify(game)).not.toContain(OWNER);
+    const pageHtml = await (await embedRecord(new Response('<html><head></head></html>', { headers: { 'content-type': 'text/html' } }), { WE_ADMIN_KV: store })).text();
+    expect(pageHtml).not.toContain(OWNER);
+    const block = pageHtml.slice(pageHtml.indexOf('>', pageHtml.indexOf('<script')) + 1, pageHtml.indexOf('</script>'));
+    const game = readEmbeddedRecord({ getElementById: (id: string) => (id === RECORD_ELEMENT_ID ? { textContent: block } : null) });
+    expect(game).toEqual({ state: 'pack', raw: stored.pack, updatedAt: stored.updatedAt });
   });
 
   it('refuses a write from another site, a form post, a bad pack and a body that is too large', async () => {

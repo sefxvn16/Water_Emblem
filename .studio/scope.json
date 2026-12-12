@@ -36,8 +36,7 @@
     "Water-Emblem/src/account/accountWatch.ts",
     "Water-Emblem/tests/core/accountWatch.test.ts",
     "Water-Emblem/tests/core/darkoiGate.test.ts",
-    "Water-Emblem/tsconfig.json",
-    "Water-Emblem/src/content/serverPackBoot.ts"
+    "Water-Emblem/tsconfig.json"
   ],
   "note": "The 8 login files come from base branch cs/darkoi-login (PLAN item 184), unchanged here; listed so the check against main passes. Owner approved 2026-12-12."
 }

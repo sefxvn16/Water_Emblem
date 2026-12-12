@@ -7,6 +7,7 @@ import { handleRequest, type GateEnv } from '../server/darkoiGate';
 import { adminAssetAllowed, handleAdmin, type AdminEnv } from '../server/adminApi';
 import { GAME_ORIGIN } from '../server/darkoiAccounts';
 import { isAdminPath } from '../src/content/adminPaths';
+import { embedRecord } from '../server/contentApi';
 
 interface PagesContext {
   request: Request;
@@ -28,7 +29,8 @@ export const onRequest = async (context: PagesContext): Promise<Response> => {
     out.headers.set('Cache-Control', 'private, no-cache');
     return out;
   }
-  return handleRequest(context.request, context.env, () => context.next(), {
+  // Pages the gate lets through carry the admin record, so the game starts with it.
+  return handleRequest(context.request, context.env, async () => embedRecord(await context.next(), context.env), {
     fetch: (input, init) => fetch(input, init),
     now: () => Date.now(),
     crypto,

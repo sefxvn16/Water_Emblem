@@ -1,31 +1,28 @@
-// Reads the admin record that the hosted site keeps on Cloudflare (PLAN item 210), before
-// the game starts. main.tsx waits for this, then loads the game, so contentBoot.ts can write
-// the record's names and numbers into the data before any game module reads it.
-// Local `npm run dev` and the browser tests have no server: the game then starts as before.
+// Reads the admin record that the hosted site keeps on Cloudflare (PLAN item 210).
+// The server writes the record into the page itself (server/contentApi.ts), as a JSON block
+// that never runs, so the game reads it synchronously before any game module reads the data.
+// Local `npm run dev` and the browser tests have no such block: the game starts as before.
 
-/** Signed-in players read the record here (functions/api/content.ts). */
-export const CONTENT_API = '/api/content';
+/** Id of the JSON block that server/contentApi.ts puts into the game page. */
+export const RECORD_ELEMENT_ID = 'we-admin-record';
 
 export type ServerPackState =
-  /** No server answered (local dev, offline, signed out). */
+  /** No server record in the page (local dev, offline copy). */
   | { readonly state: 'none' }
   /** The server answered and holds no record yet. */
   | { readonly state: 'empty' }
   | { readonly state: 'pack'; readonly raw: unknown; readonly updatedAt: string };
 
-let current: ServerPackState = { state: 'none' };
-
-export function serverPackState(): ServerPackState {
-  return current;
+interface PageLike {
+  getElementById(id: string): { textContent: string | null } | null;
 }
 
-type Fetcher = (input: string, init?: RequestInit) => Promise<Response>;
-
-/** Turn the server's answer into a state. Anything unexpected counts as no server. */
-export async function readServerAnswer(response: Response): Promise<ServerPackState> {
-  if (!response.ok || !(response.headers.get('content-type') ?? '').includes('application/json')) return { state: 'none' };
+/** Turn the page's record block into a state. Anything unexpected counts as no server. */
+export function readEmbeddedRecord(page: PageLike | undefined): ServerPackState {
+  const text = page?.getElementById(RECORD_ELEMENT_ID)?.textContent;
+  if (!text) return { state: 'none' };
   try {
-    const body: unknown = await response.json();
+    const body: unknown = JSON.parse(text);
     if (typeof body !== 'object' || body === null || !('pack' in body)) return { state: 'none' };
     const record = body as { pack: unknown; updatedAt?: unknown };
     if (record.pack === null) return { state: 'empty' };
@@ -35,17 +32,6 @@ export async function readServerAnswer(response: Response): Promise<ServerPackSt
   }
 }
 
-/** Ask the server once. Never throws and never waits longer than `timeoutMs`. */
-export async function loadServerPack(fetcher: Fetcher, timeoutMs = 4000): Promise<ServerPackState> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const response = await fetcher(CONTENT_API, { credentials: 'same-origin', cache: 'no-store', signal: controller.signal, headers: { Accept: 'application/json' } });
-    current = await readServerAnswer(response);
-  } catch {
-    current = { state: 'none' };
-  } finally {
-    clearTimeout(timer);
-  }
-  return current;
+export function serverPackState(): ServerPackState {
+  return readEmbeddedRecord(typeof document === 'undefined' ? undefined : document);
 }
