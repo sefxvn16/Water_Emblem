@@ -4,7 +4,7 @@ File này mô tả thứ người chơi nhìn thấy và thao tác. Quy tắc t�
 
 ## Hướng hình ảnh
 
-Định hướng đã ghi trong dự án: 3D low-poly phong cách chibi, tạo khối rõ ở góc nhìn chiến thuật, shading phẳng hoặc toon, nhân vật nhận diện được theo class và màu/phụ kiện. Bản đồ là lưới ô có cao độ; model 3D dùng GLB. Đề án cũ nêu khoảng 300–800 triangles mỗi nhân vật, mức cao độ 0–2 và texture atlas 2048²; đây là mục tiêu ban đầu **chưa đo trên bản chạy thực tế**, không phải điều kiện PASS tự động.
+Định hướng đã ghi trong dự án: 3D low-poly phong cách chibi, tạo khối rõ ở góc nhìn chiến thuật, shading phẳng hoặc toon, nhân vật nhận diện được theo class và màu/phụ kiện. Bản đồ là lưới ô có cao độ; model 3D dùng GLB. Đề án cũ nêu khoảng 300–800 triangles mỗi nhân vật, mức cao độ 0–2 và texture atlas 2048²; đây là mục tiêu ban đầu **chưa đo trên bản chạy thực tế**, không phải điều kiện PASS tự động. Cao độ gameplay hiện theo luật PLAN mục 70 (−1 đến 2 theo địa hình, xem `battle.md`); dữ liệu cao độ là do Water Emblem tự thiết kế, không lấy từ FE3.
 
 Pipeline dự kiến là dựng model/animation, xuất GLB, kiểm độ đọc trên bản đồ, rồi tối ưu theo số đo. Cần xác định nguồn hợp lệ cho portrait, icon, model, texture và hiệu ứng trước khi dùng. Không tự sao chép tài nguyên từ repository tham khảo vì báo cáo cũ khẳng định có thể dùng.
 

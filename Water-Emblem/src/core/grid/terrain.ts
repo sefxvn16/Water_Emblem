@@ -3,6 +3,7 @@ import type { MapData } from './types';
 import type { ExtendedUnitState } from '../data/chapterData';
 import { getClassDefinition } from '../class/classRules';
 import terrainData from '../../../data/terrains.json' with { type: 'json' };
+import balanceConfig from '../../../data/balance.json' with { type: 'json' };
 
 export class TerrainRegistry {
   private readonly terrains: Map<string, TerrainDefinition> = new Map();
@@ -83,9 +84,22 @@ export function healUnitsOnTerrain(
 
 export const defaultTerrainRegistry = new TerrainRegistry();
 
-/** Elevation of a tile (PLAN item 104); maps without elevation data are flat. */
+const TERRAIN_ELEVATION: Readonly<Record<string, number>> = balanceConfig.height.terrainElevation;
+
+/** Default elevation of a terrain type (PLAN item 70); unlisted terrain is 0. */
+export function getTerrainElevation(terrainId: string | undefined): number {
+  return terrainId !== undefined && Object.hasOwn(TERRAIN_ELEVATION, terrainId) ? TERRAIN_ELEVATION[terrainId]! : 0;
+}
+
+/**
+ * Elevation of a tile (PLAN items 104 and 70). A map's own `elevations`
+ * table, when present, is a hand-designed override for every tile;
+ * otherwise the tile takes its terrain's default from data/balance.json
+ * `height.terrainElevation`.
+ */
 export function getElevation(map: MapData, pos: Position): number {
-  return map.elevations?.[pos.y]?.[pos.x] ?? 0;
+  if (map.elevations) return map.elevations[pos.y]?.[pos.x] ?? 0;
+  return getTerrainElevation(map.grid[pos.y]?.[pos.x]);
 }
 
 export interface MapObstacleSummary {

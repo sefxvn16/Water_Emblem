@@ -1,15 +1,21 @@
 {
-  "task_id": "59-xstate-phase",
+  "task_id": "70-elevation-rule",
   "plan_items": [
-    59
+    70
   ],
   "declared_by": "claude",
   "declared_at": "2026-12-12",
   "allow": [
     "PLAN.md",
-    "AGENTS.md",
-    "Water-Emblem/src/core/turn/turnMachine.ts",
-    "Water-Emblem/src/core/turn/turnManager.ts",
-    "Water-Emblem/tests/core/turnMachine.test.ts"
+    "Game_Design/battle.md",
+    "Game_Design/art_ui.md",
+    "Water-Emblem/data/balance.json",
+    "Water-Emblem/data/maps/chapter_01_talys.json",
+    "Water-Emblem/data/maps/chapter_02_galder.json",
+    "Water-Emblem/data/maps/chapter_03_devil_mountain.json",
+    "Water-Emblem/data/maps/chapter_04_champions_of_aurelis.json",
+    "Water-Emblem/src/core/grid/terrain.ts",
+    "Water-Emblem/src/core/grid/boardView.ts",
+    "Water-Emblem/tests/core/elevationRule.test.ts"
   ]
 }

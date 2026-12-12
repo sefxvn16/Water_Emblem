@@ -1,4 +1,5 @@
 import type { GridUnit, MapData, Position } from './types';
+import { getElevation } from './terrain';
 
 export interface TileOverlay {
   readonly reachable: boolean;
@@ -55,7 +56,7 @@ export function buildBoardView(input: BoardViewInput): BoardView {
         y,
         key,
         terrainId,
-        elevation: map.elevations?.[y]?.[x] ?? 0,
+        elevation: getElevation(map, { x, y }),
         unitId: unitAt.get(key) ?? null,
         overlay: {
           reachable: reachableKeys.has(key),

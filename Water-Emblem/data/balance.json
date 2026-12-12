@@ -175,7 +175,13 @@
   },
   "height": {
     "hitPerLevel": 10,
-    "maxHitBonus": 20
+    "maxHitBonus": 20,
+    "terrainElevation": {
+      "gate": 1,
+      "mountain": 1,
+      "peak": 2,
+      "river": -1
+    }
   },
   "triangleAttack": {
     "trioUnitIds": ["palla", "catria", "est"]
