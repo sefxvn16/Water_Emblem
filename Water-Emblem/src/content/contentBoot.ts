@@ -5,6 +5,7 @@
 // - the hosted site answered with a record: data/content/content_pack.json, then that record;
 // - no server answered (local dev, browser tests): data/content/content_pack.json, then the
 //   copy the admin page saved in this browser, as before.
+import './serverPackBoot';
 import defaultPackJson from '../../data/content/content_pack.json' with { type: 'json' };
 import { applyContentPack } from '../core/content/applyContent';
 import { checkContentPack, emptyContentPack, mergeContentPacks, type ContentPack } from '../core/content/contentPack';
