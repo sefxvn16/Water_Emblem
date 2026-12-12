@@ -1,15 +1,16 @@
 {
-  "task_id": "59-xstate-phase",
+  "task_id": "61-65-reconcile",
   "plan_items": [
-    59
+    61,
+    62,
+    63,
+    64,
+    65
   ],
   "declared_by": "claude",
   "declared_at": "2026-12-12",
   "allow": [
     "PLAN.md",
-    "AGENTS.md",
-    "Water-Emblem/src/core/turn/turnMachine.ts",
-    "Water-Emblem/src/core/turn/turnManager.ts",
-    "Water-Emblem/tests/core/turnMachine.test.ts"
+    "Game_Design/battle.md"
   ]
 }

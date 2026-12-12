@@ -112,27 +112,27 @@ Mỗi cơ chế phải được chốt luật trong `Game_Design/battle.md` ho�
 
 - [ ] 61. Chốt và triển khai nhóm vị trí: Canto (V04), đánh kẹp (V05), lợi thế cao độ (V07), bẫy/chặn lối (V08), phá vật che (C12).
   - Tiêu chí xong: Luật được ghi trong `battle.md` với nguồn; unit test cho từng cơ chế; hiển thị trên 2D; chơi kiểm ít nhất một tình huống mỗi cơ chế.
-  - Kết quả: CHỜ NGƯỜI DÙNG: Cần chốt giới hạn Canto, vị trí kích hoạt đánh kẹp, số bậc cao độ, loại bẫy và ô phá được (đang ghi Chờ chốt trong `decisions.md`).
+  - Kết quả: CHỜ NGƯỜI DÙNG: Rà ngày 2026-12-12: cơ chế nhóm này đã làm ở các mục riêng do chủ duyệt. Canto V04 ở mục 102 (`src/core/combat/canto.ts`). Đánh kẹp V05 ở mục 103, số chỉnh ở `data/balance.json` khóa `pincer` (+15 Hit, +10 Crit) [Giả định]. Lợi thế cao độ V07 ở mục 104, số chỉnh ở `balance.json` khóa `height` (±10 Hit mỗi bậc, tối đa ±20) [Giả định]; cách gán cao độ cho bản đồ nằm ở mục 70. Bẫy V08 đã gỡ theo mục 149, phá vật che C12 đã gỡ theo mục 143. Luật ghi ở `Game_Design/battle.md` phần Đợt A và Đợt B. Còn lại phần chỉ chủ làm được: chơi kiểm 2D mỗi cơ chế, rồi đóng mục hoặc nói phần cần đổi.
   - Kiểm bởi: tôi
 
 - [ ] 62. Chốt và triển khai thông tin địch: đường mục tiêu (B02), đòn báo trước (B03), vai trò AI (B10).
   - Tiêu chí xong: Hiển thị khớp đúng hành động thật ở lượt địch kế tiếp (test kiểm dự báo trùng kết quả); AI không dùng thông tin bị che.
-  - Kết quả: CHỜ NGƯỜI DÙNG: Địch công bố mục tiêu dự kiến hay hành động đã khóa? Khi nào được đổi ý?
+  - Kết quả: CHỜ NGƯỜI DÙNG: Rà ngày 2026-12-12: vai trò AI B10 đã làm ở mục 110 (tuần tra, rút lui dưới `balance.json` `ai.retreatHpFraction` = 0.5 [Giả định], trộm, bỏ chạy). Hiển thị ý định địch B02/B03 từng làm ở mục 106–107 nhưng chủ đã cho gỡ ở mục 145 (chỉ giữ chọn địch và vùng nguy hiểm của địch đó), nên tiêu chí "dự báo trùng hành động thật" không còn đối tượng để kiểm. Cần chủ chọn: đóng mục 62 theo hiện trạng, hay muốn làm lại phần báo trước đòn địch.
   - Kiểm bởi: tôi
 
 - [ ] 63. Viện binh báo trước (B04), bảo vệ mục tiêu (B05), thoát bản đồ (B06), boss nhiều pha (B11).
   - Tiêu chí xong: Khai báo trong JSON chương; viện binh có cảnh báo trước một lượt và không hành động ngay khi xuất hiện; unit test và chơi kiểm ở chương FE3 có sự kiện tương ứng.
-  - Kết quả: CHỜ NGƯỜI DÙNG: Chương 1–3 của FE3 có viện binh hoặc sự kiện nào thuộc nhóm này? Cần đối chiếu ở mục 53 trước khi đặt phạm vi.
+  - Kết quả: CHỜ NGƯỜI DÙNG: Rà ngày 2026-12-12: viện binh B04 đã làm ở mục 94 (báo trước, xuất hiện cuối pha địch), bảo vệ mục tiêu B05 ở mục 108, thoát bản đồ B06 ở mục 109, boss nhiều pha B11 ở mục 111 (mục 150 bỏ phần đổi chỉ số, giữ đổi vũ khí/vai trò AI theo ngưỡng máu). Tất cả khai báo trong JSON chương. Tiêu chí cũ đòi chơi kiểm ở chương FE3 có sự kiện tương ứng; phần đối chiếu nội dung FE3 không làm, nên chơi kiểm dùng chương thử `test_chapter_01` hoặc chương tự thiết kế. Còn lại: chủ chơi kiểm rồi đóng mục.
   - Kiểm bởi: tôi
 
 - [ ] 64. Kỹ năng cá nhân và kỹ năng class (N01, N02).
   - Tiêu chí xong: Danh sách kỹ năng có nguồn trong `characters.md`; dữ liệu nằm trong JSON; unit test cho từng kỹ năng có trong Chương 1–3.
-  - Kết quả: CHỜ NGƯỜI DÙNG: Lấy bộ kỹ năng từ bản FE nào, và nhân vật nào trong Chương 1–3 có kỹ năng?
+  - Kết quả: CHỜ NGƯỜI DÙNG: Rà ngày 2026-12-12: kỹ năng cá nhân N01 (mục 112) và kỹ năng class N02 (mục 113) đã có, dữ liệu ở `data/skills.json`, `data/characters.json` (`personalSkill`), `data/classes.json` (`classSkill`); mục 152 đổi hiệu ứng theo yêu cầu chủ. Danh sách kỹ năng bị khóa bởi `Game_Design/features.lock.json`, chỉ chủ thêm được. Còn lại: chủ duyệt bảng gán kỹ năng rồi đóng mục.
   - Kiểm bởi: tôi
 
 - [ ] 65. Độ khó (Q04) và tua/bỏ hoạt cảnh (Q07).
   - Tiêu chí xong: Số mức độ khó và tham số nằm trong `data/balance.json`; chọn ở màn New Game; test kiểm tham số áp đúng; hoạt cảnh có nút bỏ qua.
-  - Kết quả: CHỜ NGƯỜI DÙNG: Có bao nhiêu mức độ khó, và mỗi mức đổi những gì?
+  - Kết quả: CHỜ NGƯỜI DÙNG: Rà ngày 2026-12-12: độ khó Q04 đã làm ở mục 115, chọn ở màn New Game, tham số ở `data/balance.json` khóa `difficulty` (hard +4 HP/+2 chỉ số, lunatic +8/+4 cho địch) [Giả định]. Bỏ qua hội thoại Q07 có từ mục 117; mục 162 bỏ các nút tốc độ Normal/Fast/Off theo lệnh chủ. Còn lại: chủ chơi kiểm hai phần này rồi đóng mục.
   - Kiểm bởi: tôi
 
 - [x] 69. Nợ kỹ thuật từ review plan-phase0 (2026-11-17).
