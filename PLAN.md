@@ -72,8 +72,8 @@ Mỗi mục trong giai đoạn này giữ nguyên hành vi game: trước và sa
   - Kiểm bởi: subagent
 
 - [ ] 55. Tách hành động người chơi vào core.
-  - Tiêu chí xong: Tấn công, chờ, dùng vật phẩm, thăng cấp, lên/xuống ngựa, hủy di chuyển là hàm core thuần, có unit test; `App.tsx` chỉ gọi hàm và cập nhật state; không còn sửa trực tiếp object state (`unit.position = ...`).
-  - Kết quả: CHỜ NGƯỜI DÙNG: Làm sau mục 54.
+  - Tiêu chí xong: Tấn công, chờ, dùng vật phẩm, thăng cấp, lên/xuống ngựa, hủy di chuyển là hàm core thuần, có unit test; `App.tsx` chỉ gọi hàm và cập nhật state; không còn sửa trực tiếp object state (`unit.position = ...`). test: Water-Emblem/tests/core/playerActions.test.ts > chờ và hủy di chuyển qua TurnManager tạo object mới và adoptTurnUnits không ghi vào entry cũ
+  - Kết quả: ĐANG LÀM: Nhánh `cs/55-player-actions-core` (tách từ `cs/54-enemy-phase-core`). File mới `src/core/turn/playerActions.ts`: `resolvePlayerAttack` (đánh, hậu quả combat, thoại boss, kết quả chương), `useHealingItem`, `promotePlayerUnit`, `toggleMounted`, `adoptTurnUnits`; chờ và hủy di chuyển dùng `TurnManager` (đã clone-on-write từ mục 133) nên không viết hàm trùng. `App.tsx` bỏ `adoptTurnUnitsInPlace` (chỗ cuối cùng gán thẳng `entry.unit = ...`); `executeWithMove` nay truyền bàn cờ sau khi đi và quân đang hành động vào hàm hành động, mọi handler dùng bàn cờ đó thay vì đọc object đã bị sửa tại chỗ. Lựa chọn kỹ thuật (tự quyết theo lệnh "làm 1 lèo" ngày 2026-12-12): giữ chữ ký cũ của các hàm core có sẵn, không đổi luật hay số. 7 unit test mới có seed (đánh, hạ địch + nhặt đồ, lord bị phản đòn thì thua, thuốc, thăng cấp, lên/xuống ngựa, chờ/hủy di chuyển). Kiểm cục bộ: Vitest 63 file/384 test PASS, `tsc --noEmit` PASS, build PASS, Guard và Scope PASS; e2e chỉ chạy được trên CI (máy đám mây không có trình duyệt, như mục 54).
   - Kiểm bởi: subagent
 
 - [x] 56. Tách sự kiện chương và bỏ hard-code ID.

@@ -14,7 +14,7 @@ import { calculateMovementRange } from './core/grid/pathfinding';
 import { MapData, Position } from './core/grid/types';
 import { TurnManager } from './core/turn/turnManager';
 import { CombatForecast, type ItemDefinition } from './core/combat/types';
-import { calculateCombatForecast, executeCombat, getManhattanDistance } from './core/combat/calculator';
+import { calculateCombatForecast, getManhattanDistance } from './core/combat/calculator';
 import {
   canAttackAtDistance,
   equipWeapon,
@@ -27,11 +27,9 @@ import { ThreeScene } from './renderer/ThreeScene';
 import { Grid2D, type UnitDisplay } from './renderer/Grid2D';
 import { isFastAnimation, runMovementAnimation, type ActiveMovingUnit } from './renderer/movementAnimation';
 import { buildBoardView } from './core/grid/boardView';
-import { resolveCombatConsequences } from './core/combat/combatResolution';
 import { computeDangerZone, computeInspectedEnemyThreatKeys } from './core/simulation/enemyTurnSimulation';
 import { runEnemyPhase } from './core/turn/enemyPhase';
 import {
-  bossStartEvent,
   canOpenChest,
   canOpenDoor,
   openChest,
@@ -51,7 +49,7 @@ import { evaluateChapterOutcome } from './core/chapter/types';
 import { carryUnitsToChapter, placeDeployedUnits } from './core/chapter/transition';
 import { saveGameState, loadGameState, buildNewGameSnapshot, type SaveGameData } from './storage/saveLoad';
 import { chapters, chapter01Data, ExtendedUnitState } from './core/data/chapterData';
-import { changeMountedState, getAttackRange, getClassDefinition, promoteWithoutItem, reclassUnit, skillIdsOf, useVulnerary } from './core/class/classRules';
+import { getAttackRange, getClassDefinition, reclassUnit, skillIdsOf } from './core/class/classRules';
 import { soundManager } from './audio/soundManager';
 import { TitleScreen } from './ui/TitleScreen';
 import { BookSelectModal } from './ui/BookSelectModal';
@@ -89,6 +87,7 @@ import { UnitHoverWindow } from './ui/UnitHoverWindow';
 import { TerrainInfoWindow } from './ui/TerrainInfoWindow';
 import { CombatResultPopup } from './ui/CombatResultPopup';
 import { buildCombatPopup, type CombatPopupData } from './ui/combatPopupData';
+import { adoptTurnUnits, promotePlayerUnit, resolvePlayerAttack, toggleMounted, useHealingItem } from './core/turn/playerActions';
 
 const chapterMaps: Record<string, MapData> = {
   chapter_01: talysMapRaw as MapData,
@@ -248,21 +247,7 @@ export const App: React.FC = () => {
     setTurnState({ ...state });
     // PLAN item 133: TurnManager never mutates unit objects (clone-on-write);
     // adopt its current unit objects so extendedUnits shows moved/acted state.
-    setExtendedUnits((prev) => prev.map((entry) => {
-      const unit = state.units.find((u) => u.id === entry.unit.id);
-      return unit && unit !== entry.unit ? { ...entry, unit } : entry;
-    }));
-  };
-
-  // PLAN item 133: same adoption for the entries held by this render's
-  // closures, for code that must read the moved position before the next
-  // render (executeWithMove's actionFn, the cancel-move walk-back).
-  const adoptTurnUnitsInPlace = () => {
-    const turnUnits = turnManager.getState().units;
-    for (const entry of extendedUnits) {
-      const unit = turnUnits.find((u) => u.id === entry.unit.id);
-      if (unit && unit !== entry.unit) entry.unit = unit;
-    }
+    setExtendedUnits((prev) => adoptTurnUnits(prev, state.units));
   };
 
   const [isMuted, setIsMuted] = useState(soundManager.isMuted);
@@ -672,9 +657,8 @@ export const App: React.FC = () => {
         const { staffId, targetId } = warpTargeting;
         const destination = { x, y };
         setWarpTargeting(null);
-        executeWithMove(() => {
-          if (!selectedExtUnit) return;
-          const result = applyWarpUse(extendedUnits, selectedExtUnit.unit.id, targetId, staffId, destination, ITEM_BY_ID, defaultRNG, mapData, defaultTerrainRegistry);
+        executeWithMove((units, actor) => {
+          const result = applyWarpUse(units, actor.unit.id, targetId, staffId, destination, ITEM_BY_ID, defaultRNG, mapData, defaultTerrainRegistry);
           if (!result) return;
           turnManager.replaceUnits(result.units.map(({ unit }) => unit));
           endUnitTurn();
@@ -701,9 +685,8 @@ export const App: React.FC = () => {
           setWarpTargeting({ staffId, targetId });
           return;
         }
-        executeWithMove(() => {
-          if (!selectedExtUnit) return;
-          const result = applyStaffUse(extendedUnits, selectedExtUnit.unit.id, targetId, staffId, ITEM_BY_ID, defaultRNG);
+        executeWithMove((units, actor) => {
+          const result = applyStaffUse(units, actor.unit.id, targetId, staffId, ITEM_BY_ID, defaultRNG);
           if (!result) return;
           soundManager.playSfx('heal');
           turnManager.replaceUnits(result.units.map(({ unit }) => unit));
@@ -795,8 +778,7 @@ export const App: React.FC = () => {
         animCleanupRef.current = runMovementAnimation(backPath, moveType, soundManager, (pos) => setActiveMovingUnit({ unitId, pos }), () => {
           animCleanupRef.current = null;
           turnManager.moveSelectedUnit(origin);
-          adoptTurnUnitsInPlace();
-          setExtendedUnits([...extendedUnits]);
+          setExtendedUnits(adoptTurnUnits(extendedUnits, turnManager.getState().units));
           setActiveMovingUnit(null);
           walkToDest();
         });
@@ -858,42 +840,48 @@ export const App: React.FC = () => {
   };
 
   // Chạy di chuyển có hoạt cảnh trước khi hoàn tất hành động
-  const executeWithMove = (actionFn: () => void) => {
+  // PLAN item 55: the action gets the board after the move (new objects
+  // adopted from TurnManager) and the acting unit read from it; nothing is
+  // written into this render's entries.
+  const executeWithMove = (actionFn: (units: ExtendedUnitState[], actor: ExtendedUnitState) => void) => {
     // Decision 5: Guard against null, dead, or already acted units before movement
     if (!selectedExtUnit || selectedExtUnit.unit.isDead || selectedExtUnit.unit.hasActed) {
       return;
     }
+    const actorId = selectedExtUnit.unit.id;
+    const runAction = () => {
+      const units = adoptTurnUnits(extendedUnits, turnManager.getState().units);
+      const actor = units.find((entry) => entry.unit.id === actorId);
+      if (actor) actionFn(units, actor);
+    };
     // PLAN item 98: the unit already walked to the destination on click.
     if (moveCommitted) {
-      actionFn();
+      runAction();
       setMoveCommitted(false);
       setMoveOrigin(null);
       setPendingMovePos(null);
       setPlannedPath(null);
       return;
     }
-    if (!selectedExtUnit || !pendingMovePos) { actionFn(); return; }
+    if (!pendingMovePos) { runAction(); return; }
     const dest = { ...pendingMovePos };
     const path = plannedPath && plannedPath.length > 1 ? [...plannedPath] : null;
     const moveType = selectedExtUnit.unit.moveType;
-    const unitId = selectedExtUnit.unit.id;
     setPendingMovePos(null);
     setPlannedPath(null);
     const origin = path?.[0];
     if (!path || !origin || (origin.x === dest.x && origin.y === dest.y)) {
       turnManager.moveSelectedUnit(dest);
-      adoptTurnUnitsInPlace();
-      setExtendedUnits([...extendedUnits]);
-      actionFn();
+      setExtendedUnits(adoptTurnUnits(extendedUnits, turnManager.getState().units));
+      runAction();
       return;
     }
-    animCleanupRef.current = runMovementAnimation(path, moveType, soundManager, (pos) => setActiveMovingUnit({ unitId, pos }), () => {
+    animCleanupRef.current = runMovementAnimation(path, moveType, soundManager, (pos) => setActiveMovingUnit({ unitId: actorId, pos }), () => {
       animCleanupRef.current = null;
       turnManager.moveSelectedUnit(dest);
-      adoptTurnUnitsInPlace();
-      setExtendedUnits([...extendedUnits]);
+      setExtendedUnits(adoptTurnUnits(extendedUnits, turnManager.getState().units));
       setActiveMovingUnit(null);
-      actionFn();
+      runAction();
     });
   };
 
@@ -901,55 +889,50 @@ export const App: React.FC = () => {
   const handleConfirmAttack = () => {
     if (!combatForecast || !selectedExtUnit || !selectedTarget) return;
     const forecast = combatForecast;
-    const attacker = selectedExtUnit;
-    const defender = selectedTarget;
+    const defenderId = selectedTarget.unit.id;
     setCombatForecast(null);
     setSelectedTarget(null);
 
-    executeWithMove(() => {
-      const hpBefore = { attacker: attacker.stats.hp, defender: defender.stats.hp };
-      const result = executeCombat(forecast, defaultRNG);
-      const popup = buildCombatPopup(++popupIdRef.current, attacker, defender, hpBefore, result);
-      setPopupQueue([popup]);
-
-      const logs: string[] = [];
-      const startEvent = bossStartEvent(currentDialogues, defender.unit.id, defender.unit.name);
-      if (startEvent) logs.push(...eventLogLines([startEvent]));
-      logs.push(`⚔️ ENGAGEMENT: ${attacker.unit.name} vs ${defender.unit.name}`);
-
-      // PLAN item 135: Combat consequences handled by the stateless simulation layer
-      const resolution = resolveCombatConsequences({
-        units: extendedUnits,
-        result,
+    executeWithMove((units, attacker) => {
+      // PLAN item 55: the attack and all its consequences are resolved in core.
+      const outcome = resolvePlayerAttack({
+        units,
+        forecast,
+        attackerId: attacker.unit.id,
+        defenderId,
         rng: defaultRNG,
         itemById: ITEM_BY_ID,
-        itemsList: itemsJson.items as any,
+        items: itemsJson.items as ItemDefinition[],
         chapter: currentChapter,
-        dialogues: currentDialogues as any,
+        dialogues: currentDialogues,
         gold,
         villageStates,
+        objective: chapterObjective,
+        lordUnitId: currentChapter.lordUnitId,
+        turnNumber: turnState.turnNumber,
       });
+      if (!outcome) return;
+      const defender = units.find((entry) => entry.unit.id === defenderId);
+      if (defender) setPopupQueue([buildCombatPopup(++popupIdRef.current, attacker, defender, outcome.hpBefore, outcome.combatResult)]);
 
-      for (const cue of resolution.soundCues) {
+      for (const cue of outcome.soundCues) {
         if (cue.type === 'weapon') soundManager.playWeaponHit(cue.weaponType ?? 'sword');
         else soundManager.playSfx(cue.type);
       }
 
-      logs.push(...resolution.logs);
-      if (resolution.defeatEvents.length > 0) {
-        logs.push(...eventLogLines(resolution.defeatEvents));
-        queueOverflows(resolution.defeatEvents);
+      const logs: string[] = [];
+      if (outcome.bossStart) logs.push(...eventLogLines([outcome.bossStart]));
+      logs.push(...outcome.logs);
+      if (outcome.defeatEvents.length > 0) {
+        logs.push(...eventLogLines(outcome.defeatEvents));
+        queueOverflows(outcome.defeatEvents);
       }
-      setGold(resolution.gold);
-      setVillageStates(resolution.villageStates);
-
-      const updatedUnits = resolution.units;
+      setGold(outcome.gold);
+      setVillageStates(outcome.villageStates);
       setCombatLog((prev) => [...logs, ...prev].slice(0, 20));
-      turnManager.replaceUnits(updatedUnits.map((item) => item.unit));
-      setExtendedUnits(updatedUnits);
-
-      const outcome = evaluateChapterOutcome(updatedUnits.map((u) => u.unit), chapterObjective, false, currentChapter.lordUnitId, { turnNumber: turnState.turnNumber });
-      if (outcome !== 'ongoing') setChapterOutcome(outcome);
+      turnManager.replaceUnits(outcome.units.map((item) => item.unit));
+      setExtendedUnits(outcome.units);
+      if (outcome.chapterOutcome !== 'ongoing') setChapterOutcome(outcome.chapterOutcome);
 
       endUnitTurn();
       syncState();
@@ -971,8 +954,8 @@ export const App: React.FC = () => {
   const handleOpenChest = () => {
     if (!currentChestAtPendingPos || !selectedExtUnit || !pendingMovePos) return;
     const chest = currentChestAtPendingPos;
-    executeWithMove(() => {
-      const result = openChest(chapterState(), selectedExtUnit.unit.id, chest, currentChapter, itemsJson.items);
+    executeWithMove((units, actor) => {
+      const result = openChest(chapterState(units), actor.unit.id, chest, currentChapter, itemsJson.items);
       if (result.events.length === 0) return;
       soundManager.playSfx('item_get');
       setCombatLog((prev) => [...eventLogLines(result.events), ...prev]);
@@ -988,8 +971,8 @@ export const App: React.FC = () => {
   const handleOpenDoor = () => {
     if (!doorAtPendingPos || !selectedExtUnit || !pendingMovePos) return;
     const door = doorAtPendingPos;
-    executeWithMove(() => {
-      const result = openDoor(chapterState(), selectedExtUnit.unit.id, door);
+    executeWithMove((units, actor) => {
+      const result = openDoor(chapterState(units), actor.unit.id, door);
       if (result.events.length === 0) return;
       soundManager.playSfx('item_get');
       setCombatLog((prev) => [...eventLogLines(result.events), ...prev]);
@@ -1003,51 +986,48 @@ export const App: React.FC = () => {
 
   const handleUseVulnerary = () => {
     if (!selectedExtUnit || !pendingMovePos) return;
-    executeWithMove(() => {
+    executeWithMove((units, actor) => {
       const item = itemsJson.items.find(({ id }) => id === 'vulnerary') as ItemDefinition | undefined;
       if (!item) return;
-      const changed = useVulnerary(selectedExtUnit, item);
-      if (!changed) return;
+      const used = useHealingItem(units, actor.unit.id, item);
+      if (!used) return;
       soundManager.playSfx('heal');
-      const nextUnits = extendedUnits.map((entry) => entry.unit.id === changed.unit.id ? changed : entry);
-      turnManager.replaceUnits(nextUnits.map(({ unit }) => unit));
+      turnManager.replaceUnits(used.units.map(({ unit }) => unit));
       endUnitTurn();
-      setExtendedUnits(nextUnits);
-      setCombatLog((prev) => [`${changed.unit.name} used ${item.name}: HP ${changed.stats.hp}/${changed.stats.maxHp}`, ...prev].slice(0, 20));
+      setExtendedUnits(used.units);
+      setCombatLog((prev) => [used.log, ...prev].slice(0, 20));
       syncState();
     });
   };
 
   const handlePromote = (targetClassId: string) => {
     if (!selectedExtUnit || !pendingMovePos) return;
-    executeWithMove(() => {
-      const changed = promoteWithoutItem(selectedExtUnit, targetClassId);
-      if (!changed) return;
+    executeWithMove((units, actor) => {
+      const promoted = promotePlayerUnit(units, actor.unit.id, targetClassId);
+      if (!promoted) return;
       soundManager.playSfx('levelup');
-      const nextUnits = extendedUnits.map((entry) => entry.unit.id === changed.unit.id ? changed : entry);
-      turnManager.replaceUnits(nextUnits.map(({ unit }) => unit));
+      turnManager.replaceUnits(promoted.units.map(({ unit }) => unit));
       endUnitTurn();
-      setExtendedUnits(nextUnits);
-      setCombatLog((prev) => [`${changed.unit.name} promoted to ${getClassDefinition(targetClassId)?.name ?? targetClassId}`, ...prev].slice(0, 20));
+      setExtendedUnits(promoted.units);
+      setCombatLog((prev) => [promoted.log, ...prev].slice(0, 20));
       syncState();
     });
   };
 
   const handleToggleMounted = () => {
-    if (!selectedExtUnit || pendingMovePos || selectedExtUnit.unit.hasActed) return;
-    const changed = changeMountedState(selectedExtUnit, Boolean(selectedExtUnit.unit.mountedClassId));
-    if (!changed) return;
+    if (!selectedExtUnit || pendingMovePos) return;
+    const toggled = toggleMounted(extendedUnits, selectedExtUnit.unit.id);
+    if (!toggled) return;
     soundManager.playSfx('cursor');
-    const nextUnits = extendedUnits.map((entry) => entry.unit.id === changed.unit.id ? changed : entry);
-    setExtendedUnits(nextUnits);
-    turnManager.replaceUnits(nextUnits.map(({ unit }) => unit));
-    const range = calculateMovementRange(changed.unit, {
+    setExtendedUnits(toggled.units);
+    turnManager.replaceUnits(toggled.units.map(({ unit }) => unit));
+    const range = calculateMovementRange(toggled.changed.unit, {
       map: mapData,
       terrains: defaultTerrainRegistry,
-      units: nextUnits.map(({ unit }) => unit),
+      units: toggled.units.map(({ unit }) => unit),
       openedDoors: openedDoorKeys,
     });
-    turnManager.selectUnit(changed.unit.id, range);
+    turnManager.selectUnit(toggled.changed.unit.id, range);
     syncState();
   };
 
@@ -1119,8 +1099,8 @@ export const App: React.FC = () => {
 
   const handleSeize = () => {
     if (!selectedExtUnit || !pendingMovePos) return;
-    executeWithMove(() => {
-      const result = seize(chapterState(), selectedExtUnit.unit.id, currentChapter, itemsJson.items);
+    executeWithMove((units, actor) => {
+      const result = seize(chapterState(units), actor.unit.id, currentChapter, itemsJson.items);
       if (!result.events.some(({ type }) => type === 'chapter_seized')) return;
       soundManager.playSfx('stage_clear');
       commitChapterState(result.state);
@@ -1135,14 +1115,14 @@ export const App: React.FC = () => {
   // PLAN item 109: escape from an escape tile; the unit leaves the map.
   const handleEscape = () => {
     if (!selectedExtUnit || !pendingMovePos) return;
-    executeWithMove(() => {
-      const updatedUnits = extendedUnits.map((entry) => entry.unit.id === selectedExtUnit.unit.id
+    executeWithMove((units, actor) => {
+      const updatedUnits = units.map((entry) => entry.unit.id === actor.unit.id
         ? { ...entry, unit: { ...entry.unit, hasEscaped: true, hasActed: true } }
         : entry);
       turnManager.replaceUnits(updatedUnits.map(({ unit }) => unit));
       setExtendedUnits(updatedUnits);
       soundManager.playSfx('accept');
-      setCombatLog((prev) => [`🏃 ${selectedExtUnit.unit.name} escapes the map!`, ...prev]);
+      setCombatLog((prev) => [`🏃 ${actor.unit.name} escapes the map!`, ...prev]);
       const outcome = evaluateChapterOutcome(updatedUnits.map((u) => u.unit), chapterObjective, false, currentChapter.lordUnitId, { turnNumber: turnState.turnNumber });
       if (outcome !== 'ongoing') setChapterOutcome(outcome);
       turnManager.waitSelectedUnit();
@@ -1153,10 +1133,10 @@ export const App: React.FC = () => {
   // PLAN item 121: manakete transformation (ends the unit's action).
   const handleTransform = () => {
     if (!selectedExtUnit || !pendingMovePos) return;
-    executeWithMove(() => {
-      const transformed = transformUnit(selectedExtUnit, ITEM_BY_ID);
+    executeWithMove((units, actor) => {
+      const transformed = transformUnit(actor, ITEM_BY_ID);
       if (!transformed) return;
-      const next = extendedUnits.map((entry) => entry.unit.id === transformed.unit.id ? transformed : entry);
+      const next = units.map((entry) => entry.unit.id === transformed.unit.id ? transformed : entry);
       turnManager.replaceUnits(next.map(({ unit }) => unit));
       setExtendedUnits(next);
       soundManager.playSfx('accept');
@@ -1175,14 +1155,14 @@ export const App: React.FC = () => {
 
   const handleDance = () => {
     if (!selectedExtUnit || !danceTarget) return;
-    executeWithMove(() => {
-      const next = extendedUnits.map((entry) => entry.unit.id === danceTarget.unit.id
+    executeWithMove((units, actor) => {
+      const next = units.map((entry) => entry.unit.id === danceTarget.unit.id
         ? { ...entry, unit: { ...entry.unit, hasActed: false } }
         : entry);
       turnManager.replaceUnits(next.map(({ unit }) => unit));
       setExtendedUnits(next);
       soundManager.playSfx('accept');
-      setCombatLog((prev) => [`💃 ${selectedExtUnit.unit.name} dances for ${danceTarget.unit.name}!`, ...prev]);
+      setCombatLog((prev) => [`💃 ${actor.unit.name} dances for ${danceTarget.unit.name}!`, ...prev]);
       turnManager.waitSelectedUnit();
       syncState();
     });
@@ -1198,10 +1178,10 @@ export const App: React.FC = () => {
 
   const handleImitate = () => {
     if (!selectedExtUnit || !imitateTarget) return;
-    executeWithMove(() => {
-      const imitated = imitateUnit(selectedExtUnit, imitateTarget);
+    executeWithMove((units, actor) => {
+      const imitated = imitateUnit(actor, imitateTarget);
       if (!imitated) return;
-      const next = extendedUnits.map((entry) => entry.unit.id === imitated.unit.id ? imitated : entry);
+      const next = units.map((entry) => entry.unit.id === imitated.unit.id ? imitated : entry);
       turnManager.replaceUnits(next.map(({ unit }) => unit));
       setExtendedUnits(next);
       soundManager.playSfx('accept');
@@ -1213,8 +1193,8 @@ export const App: React.FC = () => {
 
   const handleTalk = () => {
     if (!talkTarget || !selectedExtUnit) return;
-    executeWithMove(() => {
-      const result = recruit(chapterState(), selectedExtUnit.unit.id, talkTarget.unit.id, currentChapter, currentDialogues);
+    executeWithMove((units, actor) => {
+      const result = recruit(chapterState(units), actor.unit.id, talkTarget.unit.id, currentChapter, currentDialogues);
       if (result.events.length === 0) return;
       soundManager.playSfx('item_get');
       commitChapterState(result.state);
@@ -1228,8 +1208,8 @@ export const App: React.FC = () => {
   const handleVisitVillage = () => {
     if (!currentVillageAtPendingPos || !selectedExtUnit || !pendingMovePos) return;
     const village = currentVillageAtPendingPos;
-    executeWithMove(() => {
-      const result = visitVillage(chapterState(), selectedExtUnit.unit.id, village, itemsJson.items, currentDialogues);
+    executeWithMove((units, actor) => {
+      const result = visitVillage(chapterState(units), actor.unit.id, village, itemsJson.items, currentDialogues);
       if (result.events.length === 0) return;
       soundManager.playSfx('item_get');
       const dialogue = result.events.find((event) => event.type === 'dialogue');
@@ -1383,12 +1363,12 @@ export const App: React.FC = () => {
     const tier = arenaTier;
     const opponent = arenaOpponent;
     const unitId = selectedExtUnit.unit.id;
-    executeWithMove(() => {
-      const entry = extendedUnits.find((u) => u.unit.id === unitId);
+    executeWithMove((units) => {
+      const entry = units.find((u) => u.unit.id === unitId);
       if (!entry) return;
       const outcome = runArenaFight(entry, opponent, defaultRNG, ITEM_BY_ID);
       setGold((prev) => prev - tier.wager + (outcome.won ? tier.wager * 2 : 0));
-      const nextUnits = extendedUnits.map((u) => (u.unit.id === unitId ? outcome.playerAfter : u));
+      const nextUnits = units.map((u) => (u.unit.id === unitId ? outcome.playerAfter : u));
       setExtendedUnits(nextUnits);
       turnManager.replaceUnits(nextUnits.map(({ unit }) => unit));
       setArenaOutcome(outcome);

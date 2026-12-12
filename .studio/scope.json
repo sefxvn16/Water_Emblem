@@ -1,7 +1,8 @@
 {
-  "task_id": "54-enemy-phase-core",
+  "task_id": "55-player-actions-core",
   "plan_items": [
     54,
+    55,
     178
   ],
   "declared_by": "claude",
@@ -11,6 +12,8 @@
     "Water-Emblem/src/App.tsx",
     "Water-Emblem/src/core/turn/enemyPhase.ts",
     "Water-Emblem/src/core/simulation/enemyTurnSimulation.ts",
-    "Water-Emblem/tests/core/enemyPhase.test.ts"
+    "Water-Emblem/tests/core/enemyPhase.test.ts",
+    "Water-Emblem/src/core/turn/playerActions.ts",
+    "Water-Emblem/tests/core/playerActions.test.ts"
   ]
 }
