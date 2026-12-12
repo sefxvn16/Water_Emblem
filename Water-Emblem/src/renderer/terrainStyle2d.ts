@@ -2,9 +2,12 @@ export interface TerrainStyle2d {
   readonly bg: string;
   readonly label: string;
   readonly icon: string;
+  /** Tile picture from a content pack (PLAN item 183); drawn over the colour. */
+  readonly image?: string;
 }
 
-export const TERRAIN_COLORS: Readonly<Record<string, TerrainStyle2d>> = {
+// A content pack may change these entries at start-up (PLAN item 183).
+export const TERRAIN_COLORS: Record<string, TerrainStyle2d> = {
   plains: { bg: '#4a7c59', label: 'Plains', icon: '🌿' },
   forest: { bg: '#2d5a3f', label: 'Forest', icon: '🌲' },
   mountain: { bg: '#8b7355', label: 'Mountain', icon: '⛰️' },

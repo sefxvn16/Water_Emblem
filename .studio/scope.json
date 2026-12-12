@@ -1,10 +1,14 @@
 {
-  "task_id": "181-play-stage",
+  "task_id": "183-content-admin",
   "plan_items": [
+    41,
+    72,
+    97,
     179,
     180,
     181,
-    182
+    182,
+    183
   ],
   "declared_by": "claude",
   "declared_at": "2026-12-12",
@@ -25,6 +29,20 @@
     "Water-Emblem/src/app/useChapterLoading.ts",
     "Water-Emblem/tests/core/customStage.test.ts",
     "Water-Emblem/tests/browser/stagePlay.spec.ts",
-    "Water-Emblem/src/ui/TitleScreen.tsx"
+    "Water-Emblem/src/ui/TitleScreen.tsx",
+    "Water-Emblem/data/content/content_pack.json",
+    "Water-Emblem/src/core/content/contentPack.ts",
+    "Water-Emblem/src/core/content/applyContent.ts",
+    "Water-Emblem/src/content/contentBoot.ts",
+    "Water-Emblem/src/ui/contentAdmin/ContentAdmin.tsx",
+    "Water-Emblem/src/ui/contentAdmin/ContentFields.tsx",
+    "Water-Emblem/src/ui/contentAdmin/imageUpload.ts",
+    "Water-Emblem/src/ui/worldMapImages.ts",
+    "Water-Emblem/src/ui/WorldMapModal.tsx",
+    "Water-Emblem/src/renderer/terrainStyle2d.ts",
+    "Water-Emblem/src/renderer/Grid2D.tsx",
+    "Water-Emblem/src/storage/saveLoad.ts",
+    "Water-Emblem/tests/core/contentPack.test.ts",
+    "Water-Emblem/tests/browser/contentAdmin.spec.ts"
   ]
 }

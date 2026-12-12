@@ -6,6 +6,8 @@ Mục tiêu: game chiến thuật theo lượt chạy trên trình duyệt, tái
 
 Phạm vi hiện tại: FE3 Book 1 Chương 1–3 trên giao diện 2D. Theo thứ tự: dọn nền → kiểm lại dữ liệu FE3 → tách luật khỏi UI vào `src/core/` → bổ sung cơ chế đã chọn còn thiếu → mở rộng chương → port 3D. Không làm: Book 2, chương 4+ và tính năng 3D mới cho đến khi chủ dự án mở giai đoạn đó.
 
+Hướng 2D (chủ dự án quyết 2026-12-12): chỉ làm giao diện 2D; mọi mục 3D (41, 72, 97 và `src/renderer/ThreeScene.tsx`) **tạm gác**, giữ nguyên trong kế hoạch, không làm cho đến khi chủ dự án mở lại.
+
 Quy tắc làm việc, kiến trúc và định dạng mục: theo `AGENTS.md`. Mỗi mục chỉ được đánh `[x]` khi dòng Kết quả là `PASS: <bằng chứng>` và đã chạy `node .studio/gate.mjs`. Mục nào cần chủ dự án quyết thì ghi `CHỜ NGƯỜI DÙNG` kèm câu hỏi.
 
 ## Hiện trạng đã kiểm ngày 2026-11-17
@@ -240,14 +242,14 @@ Mỗi cơ chế phải được chốt luật trong `Game_Design/battle.md` ho�
 
 - [ ] 41. Port 3D và đo chi phí render.
   - Tiêu chí xong: 3D đọc cùng state/sự kiện như 2D; chọn model 3D theo dữ liệu (thêm trường như `modelId` trong `characters.json`/`classes.json`) thay cho các ID viết cứng `'ogma'`, `'navarre'`, `'julian'` trong `characterModelFor` của `ThreeScene.tsx` (ngoại lệ còn lại của mục 56); chốt thiết bị và ngân sách (fps, draw calls, tam giác); đo trước và sau trên bản chạy thật; test 3D PASS.
-  - Kết quả: CHỜ NGƯỜI DÙNG: Mở giai đoạn port 3D khi nào, và thiết bị mục tiêu là gì?
+  - Kết quả: CHỜ NGƯỜI DÙNG: TẠM GÁC theo hướng chỉ làm 2D (chủ dự án 2026-12-12). Mở giai đoạn port 3D khi nào, và thiết bị mục tiêu là gì?
   - Kiểm bởi: tôi
 
 - [ ] 72. Thử dựng prop địa hình 3D bằng code thay cho Blender (chủ dự án yêu cầu ghi 2026-11-17; thuộc giai đoạn port 3D, mục 41).
   - Tiêu chí xong: Dựng bằng Three.js có sẵn (`IcosahedronGeometry`, `LatheGeometry`, `ExtrudeGeometry`, `TubeGeometry`) cộng đẩy đỉnh bằng noise và RNG có seed, không thêm dependency; làm thử ít nhất đá/núi, cây, pháo đài, cầu trên một ô; prop tái lập giống hệt mỗi lần tải (test seed); chủ dự án duyệt ảnh chụp so với hướng chibi low-poly toon trong `Game_Design/art_ui.md`; đo tam giác và draw calls trong ngân sách mục 41. Nhân vật vẫn dùng GLB, không thuộc mục này.
   - Yêu cầu tái sử dụng (chủ dự án, 2026-11-17: game có rất nhiều hình trùng lặp): mỗi loại vật thể là một "công thức" viết một lần trong một thư viện prop chung của renderer (ví dụ `src/renderer/props/`), gọi theo `propId` + tham số (kích thước, màu, seed); bản đồ và chương chỉ khai báo `propId` trong JSON, không viết code dựng hình riêng cho từng chương hay từng ô. Geometry và material của mỗi tổ hợp (`propId`, tham số) chỉ dựng một lần rồi lưu cache; các ô cùng loại dùng chung qua `InstancedMesh`. Công thức con (thân cây, mái, tường, ván) ghép lại được để tạo biến thể mà không chép code. Kiểm bằng: thêm một ô cùng loại không làm tăng số geometry đã dựng (test đếm cache); thêm một biến thể mới chỉ cần sửa dữ liệu hoặc ghép công thức có sẵn.
   - Nguồn ý tưởng: repo `Noniv/abyssal-garden` (MIT, commit `a596354`, đã đọc toàn bộ `source/src/`): đá từ icosphere đẩy noise + cắt mặt phẳng (`world.js` `meshChunk`), lathe có noise (`meshLathe`), ghép thanh theo đường (`meshShip`, `Mesh.sweep` trong `math.js`), seed RNG riêng từng hệ (`rseed`). Chỉ lấy ý, không chép mã: repo dùng WebGPU thuần, không qua Three.js, phong cách tả thực.
-  - Kết quả: CHỜ NGƯỜI DÙNG: Làm khi mở giai đoạn port 3D (mục 41).
+  - Kết quả: CHỜ NGƯỜI DÙNG: TẠM GÁC theo hướng chỉ làm 2D (chủ dự án 2026-12-12). Làm khi mở giai đoạn port 3D (mục 41).
   - Kiểm bởi: người dùng
 
 - [ ] 9. Kiểm thử, tối ưu và phát hành.
@@ -342,7 +344,7 @@ Mỗi cơ chế phải được chốt luật trong `Game_Design/battle.md` ho�
 - [ ] 97. Chỉ dấu di chuyển trong 3D: chevron lơ lửng + cung cong trên không (làm khi chuyển sang 3D).
   - Nguồn: chủ dự án yêu cầu 2026-11-19 17:24 kèm ảnh tham chiếu (ảnh 1): "khi làm 3D: thì không có đổi mũi tên và đường dẫn đó, làm kiểu như ảnh 1 (viết mô tả lại để sau làm)". Mô tả đã ghi ở `Game_Design/art_ui.md` mục "Chỉ dấu di chuyển trong 3D". Mục này chỉ làm khi bắt đầu giai đoạn 3D (3D hiện đóng băng theo AGENTS.md).
   - Tiêu chí xong: (1) Trong 3D, quân đang chọn có dấu chevron trắng lơ lửng phía trên; đường di chuyển dự kiến là cung cong trên không tới ô đích (ô đích tô nổi), không dùng đường/mũi tên mặt đất kiểu 2D. (2) Test Vitest + Playwright. (3) Gate Result: PASS.
-  - Kết quả: CHỜ NGƯỜI DÙNG: chủ dự án mở giai đoạn port 3D thì mới làm mục này. Mới ghi nhận 2026-11-19, chưa làm (chờ giai đoạn 3D).
+  - Kết quả: CHỜ NGƯỜI DÙNG: TẠM GÁC theo hướng chỉ làm 2D (chủ dự án 2026-12-12). chủ dự án mở giai đoạn port 3D thì mới làm mục này. Mới ghi nhận 2026-11-19, chưa làm (chờ giai đoạn 3D).
   - Kiểm bởi: tôi
 
 - [x] 98. Luồng di chuyển mới + bảng chức năng nút tròn góc dưới phải.
@@ -872,6 +874,27 @@ Mỗi cơ chế phải được chốt luật trong `Game_Design/battle.md` ho�
   - Nguồn: Chủ 2026-12-12 hỏi "công cụ thì vào đâu để chỉnh? phải có trang quản trị chứ?".
   - Tiêu chí xong: test: Water-Emblem/tests/core/customStage.test.ts > màn hình tiêu đề có lối vào trình sửa màn
   - Kết quả: ĐANG LÀM: 2026-12-12 trên nhánh `cs/181-play-stage` (chưa gộp). Thêm nút "TRÌNH SỬA MÀN (STAGE EDITOR)" ở cuối màn hình tiêu đề, mở `/?editor`. Test Vitest và một ca trong `tests/browser/stagePlay.spec.ts`.
+  - Kiểm bởi: tôi
+
+- [ ] 183. Trang quản trị nội dung: đổi tên, ảnh và lời thoại không cần sửa code, xuất/nhập cả gói; kèm danh sách những gì đang lấy từ Fire Emblem cần thay.
+  - Nguồn: Chủ 2026-12-12: "mục đích của tôi là sau này chuyển toàn bộ các tên nhân vật, bản đồ... mọi thứ hình ảnh liên quan đến Fire Emblem trong repo này thay thành hình ảnh khác để tránh vi phạm bản quyền dù là chơi cá nhân. Nên trước đây tôi đã yêu cầu làm 1 trang quản trị để sau này có thể tự đổi tên nhân vật, avatar, tên class,..."
+  - Tiêu chí xong: test: Water-Emblem/tests/core/contentPack.test.ts > writes names and pictures into the game data; ids stay the same · test: Water-Emblem/tests/core/contentPack.test.ts > an older save still loads after a rename and shows the current names · test: Water-Emblem/tests/browser/contentAdmin.spec.ts > a character renamed in the admin page shows under the new name in battle
+  - Kết quả: ĐANG LÀM: 2026-12-12 trên nhánh `cs/183-content-admin` (xếp trên `cs/181-play-stage`, chưa gộp). Mở bằng `/?admin` hoặc nút "QUẢN TRỊ NỘI DUNG" ở màn hình tiêu đề. Đổi được: tên/danh hiệu/ảnh chân dung nhân vật, tên class, tên vũ khí và vật phẩm, tên và mô tả kỹ năng, tên/biểu tượng/màu/ảnh ô địa hình, tên chương, mục tiêu chương, tên bản đồ, tên riêng từng quân trong chương, người nói và từng câu thoại (có thay chữ hàng loạt), tên vùng và ảnh bản đồ thế giới. Gói nội dung (`water-emblem-content` v1) chỉ ghi giá trị mới theo mã; mã không đổi nên luật và bản lưu không hỏng; bản lưu cũ hiện tên mới khi nạp (`saveLoad.ts` không còn so tên vũ khí). Gói mặc định `Water-Emblem/data/content/content_pack.json` (đang rỗng); bản sửa lưu trong trình duyệt; Xuất file rồi thay file mặc định để mọi máy dùng chung. Kiểm hợp lệ trước khi lưu và khi nhập. Ảnh tải lên được thu nhỏ (chân dung và ô 128px, bản đồ thế giới 2048px). Code: `src/core/content/` (thuần), `src/content/contentBoot.ts` (chạy đầu tiên trong `main.tsx`), `src/ui/contentAdmin/`.
+  - Danh sách cần thay (lấy từ Fire Emblem; đánh dấu khi thay xong):
+    - [ ] Tên 38 nhân vật trong `data/characters.json` (Marth, Caeda, Jagen, Gazzak, Gomer, Navarre, Tiki…) và tên riêng quân trong chương (Galder Pirate…, Devil Mountain Thief…) — đổi được trong trang quản trị.
+    - [ ] Ảnh chân dung `Water-Emblem/public/avatars/` (169 file, phần lớn là chân dung FE) — tải ảnh thay trong tab Nhân vật; ảnh cũ trong repo xoá sau khi thay hết.
+    - [ ] Tên 40 class trong `data/classes.json` theo cách gọi FE (Social Knight, Armour Knight, Manakete, Dismounted Pegasus…) — tab Lớp.
+    - [ ] Tên vũ khí, vật phẩm trong `data/items.json` (25 mục ghi nguồn FE11, 3 FE3, 1 FE8; có Rapier, Wing Spear, Fire Emblem, Lightsphere, Darksphere) — tab Vũ khí & vật phẩm.
+    - [ ] Biểu tượng vật phẩm `Water-Emblem/public/icons/items/` (126 file `Is_fe03_*`) — chưa có trong trang quản trị.
+    - [ ] Tên 19 kỹ năng trong `data/skills.json` (đặt theo kỹ năng FE) — tab Kỹ năng.
+    - [ ] Tên chương và bản đồ (Marth Embarks, The Pirates of Galder, The Devil Mountain, Champions of Aurelis) — tab Chương & bản đồ.
+    - [ ] Lời thoại `data/dialogues/chapter_0[1-3]_dialogues.json` (tên người, địa danh Talys, Altea, Galder…) — tab Hội thoại và Người nói.
+    - [ ] Bản đồ thế giới Archanea: ảnh `public/maps/world_map_archanea*.png/.jpg` và tên vùng trong `data/world_map.json` — tab Bản đồ thế giới. Phần mô tả vùng, người cai trị, nhân vật tiêu biểu trong cùng file chưa có trong trang quản trị.
+    - [ ] Chữ cố định trong code, chưa đổi được qua trang quản trị: tiêu đề "Mystery of Nothing" và dòng "Tribute to Fire Emblem: Mystery of the Emblem" (`TitleScreen.tsx`), "CONTINENT OF ARCHANEA" (`TitleScreen.tsx`, `BattleSettingsMenu.tsx`), chân dung và tên người cai trị từng vùng (`WorldMapModal.tsx`), lời dẫn Book 1/Book 2 (`BookSelectModal.tsx`), "Prince Marth has fallen…" (`StoryScreens.tsx`), "Chapter 1: Marth Embarks" (`BattleSettingsMenu.tsx`).
+    - [ ] Nhạc nền `public/audio/bgm/` — `tools/download_bgm.py` tải từ bộ nhạc phối lại FE3 trên archive.org; cần thay bằng nhạc khác (chưa kiểm từng file).
+    - [ ] Công cụ lấy dữ liệu FE: `tools/download_fe3.py`, `tools/fe3_map_reference/`, `tools/download_bgm.py`, `tools/sync_avatars.py` — xoá khi không dùng nữa.
+    - [ ] Hình dáng bản đồ chương 1–3 (ô địa hình) chép theo bản đồ FE3 — cần vẽ lại bằng trình sửa màn (mục 180).
+    - Không cần thay: model 3D `public/models/` là gói KayKit (CC0) theo `Game_Design/asset_sources.md`.
   - Kiểm bởi: tôi
 
 ## Lịch sử: mục 1–45 (do các phiên trước ghi)

@@ -1,4 +1,7 @@
 /// <reference types="vite/client" />
+// Must stay the first import: names and pictures from the content pack are
+// written into the game data before anything else reads it (PLAN item 183).
+import './content/contentBoot';
 import React, { Suspense, lazy } from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
@@ -25,12 +28,16 @@ if (new URLSearchParams(window.location.search).has('play-stage')) {
 
 // Loaded only on `/?editor`, so the game bundle does not carry the editor.
 const StageEditor = lazy(() => import('./ui/stageEditor/StageEditor'));
+const ContentAdmin = lazy(() => import('./ui/contentAdmin/ContentAdmin'));
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     {/* `/?editor` opens the stage editor (PLAN item 180) instead of the game. */}
     {new URLSearchParams(window.location.search).has('editor')
       ? <Suspense fallback={null}><StageEditor /></Suspense>
+      : new URLSearchParams(window.location.search).has('admin')
+        // `/?admin` opens the content admin page (PLAN item 183).
+        ? <Suspense fallback={null}><ContentAdmin /></Suspense>
       : stageError !== null
         ? <p role="alert" style={{ color: '#fff', padding: 24, fontFamily: 'system-ui, sans-serif' }}>Không mở được màn: {stageError}</p>
         : <App />}

@@ -74,8 +74,9 @@ function isNonnegativeInteger(value: unknown): value is number {
 }
 
 function matchesWeapon(value: ItemDefinition, expected: ItemDefinition): boolean {
+  // Names are left out: a content pack may rename an item (PLAN item 183).
   const fields: readonly (keyof ItemDefinition)[] = [
-    'id', 'name', 'nameVi', 'type', 'might', 'hit', 'weight', 'crit',
+    'id', 'type', 'might', 'hit', 'weight', 'crit',
     'minRange', 'maxRange', 'maxUses', 'isMagic', 'requiredRank',
     'healBase', 'healMagDivisor', 'healAmount',
   ];
@@ -237,8 +238,29 @@ export function isSaveGameData(value: unknown): value is SaveGameData {
     && isGameSnapshot(value);
 }
 
+// A save keeps the names and pictures it was made with; show the current ones
+// instead, so renaming in the content pack (PLAN item 183) reaches old saves.
+function refreshSavedNames(data: SaveGameData): SaveGameData {
+  const chapter = chapters[data.chapterId];
+  if (!chapter) return data;
+  const current = new Map([...chapter.units, ...chapter.optionalUnits,
+    ...(chapter.reinforcements ?? []).flatMap((group) => group.units)].map((entry) => [entry.unit.id, entry]));
+  for (const entry of [...data.extendedUnits, ...(data.reserveUnits ?? [])]) {
+    const original = current.get(entry.unit.id);
+    const saved = entry as { unit: { name: string }; title?: string; avatarUrl?: string; weapon?: ItemDefinition };
+    if (original) {
+      saved.unit.name = original.unit.name;
+      if (original.title !== undefined) saved.title = original.title;
+      if (original.avatarUrl !== undefined) saved.avatarUrl = original.avatarUrl;
+    }
+    const catalogWeapon = saved.weapon ? itemById.get(saved.weapon.id) : undefined;
+    if (saved.weapon && catalogWeapon) saved.weapon = { ...saved.weapon, name: catalogWeapon.name, nameVi: catalogWeapon.nameVi };
+  }
+  return data;
+}
+
 export function migrateSaveGameData(value: unknown): SaveGameData | null {
-  if (isSaveGameData(value)) return value;
+  if (isSaveGameData(value)) return refreshSavedNames(value);
   if (!isRecord(value) || !['2.0.0', '3.0.0', '4.0.0', '5.0.0'].includes(value.version as string) || !isNonnegativeInteger(value.timestamp)
     || !Array.isArray(value.extendedUnits)) return null;
   const chapter = chapters[value.chapterId as string];
@@ -308,7 +330,7 @@ export function migrateSaveGameData(value: unknown): SaveGameData | null {
     }
   }
   migrated.version = SAVE_VERSION;
-  return isSaveGameData(migrated) ? migrated : null;
+  return isSaveGameData(migrated) ? refreshSavedNames(migrated) : null;
 }
 
 export const DEFAULT_SAVE_SLOTS = ['slot1', 'slot2', 'slot3'] as const;

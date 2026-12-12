@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import worldMapData from '../../data/world_map.json' with { type: 'json' };
 import { soundManager } from '../audio/soundManager';
+import { WORLD_MAP_IMAGES } from './worldMapImages';
 
 interface WorldMapModalProps {
   currentChapterId: string;
@@ -47,8 +48,8 @@ export const WorldMapModal: React.FC<WorldMapModalProps> = ({
   };
 
   // Primary FE3 in-game map (upscaled 4x pixel-sharp with original fallback)
-  const pixelMapUrl = '/maps/world_map_archanea_4x.png';
-  const illustratedMapUrl = '/maps/world_map_archanea_illustrated.jpg';
+  const pixelMapUrl = WORLD_MAP_IMAGES.world_map;
+  const illustratedMapUrl = WORLD_MAP_IMAGES.world_map_illustrated;
 
   return (
     <div

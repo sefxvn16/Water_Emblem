@@ -29,7 +29,7 @@ interface Grid2DProps {
 }
 
 const LONG_PRESS_MS = 500;
-const FALLBACK_TERRAIN = { bg: '#333', icon: '' };
+const FALLBACK_TERRAIN: { bg: string; icon: string; image?: string } = { bg: '#333', icon: '' };
 
 /** Avatar + HP bar for one unit. Stationary units render in the overlay layer
     above the movement arrow; the traveling unit renders at its animated
@@ -234,6 +234,7 @@ export const Grid2D: React.FC<Grid2DProps> = ({
                 width: '64px',
                 height: '64px',
                 backgroundColor: terrain.bg,
+                ...(terrain.image ? { backgroundImage: `url(${terrain.image})`, backgroundSize: 'cover', backgroundPosition: 'center' } : {}),
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'center',
@@ -273,7 +274,7 @@ export const Grid2D: React.FC<Grid2DProps> = ({
                 <div style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(56, 189, 248, 0.22)', pointerEvents: 'none' }} />
               )}
 
-              <span style={{ fontSize: '18px', opacity: 0.7, zIndex: 1 }}>{terrain.icon}</span>
+              <span style={{ fontSize: '18px', opacity: 0.7, zIndex: 1 }}>{terrain.image ? '' : terrain.icon}</span>
 
               <span
                 style={{
