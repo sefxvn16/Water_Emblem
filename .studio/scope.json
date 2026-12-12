@@ -28,6 +28,15 @@
     "Water-Emblem/src/ui/contentAdmin/adminServer.ts",
     "Water-Emblem/tests/core/adminApi.test.ts",
     "Water-Emblem/tests/core/tuningPack.test.ts",
-    "Water-Emblem/tests/core/serverPack.test.ts"
-  ]
+    "Water-Emblem/tests/core/serverPack.test.ts",
+    "Water-Emblem/server/darkoiAccounts.ts",
+    "Water-Emblem/server/darkoiGate.ts",
+    "Water-Emblem/server/gatePages.ts",
+    "Water-Emblem/server/sealedCookie.ts",
+    "Water-Emblem/src/account/accountWatch.ts",
+    "Water-Emblem/tests/core/accountWatch.test.ts",
+    "Water-Emblem/tests/core/darkoiGate.test.ts",
+    "Water-Emblem/tsconfig.json"
+  ],
+  "note": "The 8 login files come from base branch cs/darkoi-login (PLAN item 184), unchanged here; listed so the check against main passes. Owner approved 2026-12-12."
 }
