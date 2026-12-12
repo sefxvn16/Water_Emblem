@@ -1,0 +1,216 @@
+import { getAttackWeapons, getUsableWeapons } from '../core/combat/equip';
+import { ThreeScene } from '../renderer/ThreeScene';
+import { Grid2D } from '../renderer/Grid2D';
+import { canOpenChest, canOpenDoor } from '../core/chapter/events';
+import { getClassDefinition } from '../core/class/classRules';
+import { BattleSettingsMenu, HUD_SIZE } from '../ui/BattleSettingsMenu';
+import { CombatForecastWindow } from '../ui/CombatForecastWindow';
+import { ActionMenuWindow } from '../ui/ActionMenuWindow';
+import { WeaponPickerWindow } from '../ui/WeaponPickerWindow';
+import { canTransform } from '../core/combat/transform';
+import { getStaffTargets, getUsableStaves, isHealStaff, isWarpStaff } from '../core/combat/staff';
+import { ITEM_BY_ID, HUD_CLEAR } from './constants';
+import type { Game } from './types';
+
+// PLAN item 57: part of the battle screen markup, moved out of App.tsx unchanged.
+export function BattleScreen({ g }: { readonly g: Game }) {
+  const {
+    activeMovingUnit, activeScreen, activeVillageDialogue, arenaOpen, attackTargetKeys,
+    attackTargeting, attackableTargets, autoEndTurn, boardView, canArena, canShop, canStorage,
+    chapterObjective, chapterOutcome, combatForecast, combinedDangerZoneKeys, currentChapter,
+    currentChapterId, currentChestAtPendingPos, currentVillageAtPendingPos, danceTarget,
+    doorAtPendingPos, extendedUnits, getUnitDisplay, gold, handleAttack, handleCancelMove,
+    handleConfirmAttack, handleConfirmWait, handleDance, handleEndTurn, handleEquip, handleEscape,
+    handleImitate, handleLoad, handleOpenChest, handleOpenDoor, handlePickWeapon, handlePromote,
+    handleSave, handleSeize, handleStaff, handleTalk, handleTileClick, handleTileHover,
+    handleToggleMounted, handleToggleMute, handleTrade, handleTransform, handleUseVulnerary,
+    handleVisitVillage, handleVolume, imitateTarget, isMuted, isProcessingAI, loadChapter, mapData,
+    moveCommitted, pendingMovePos, plannedPath, reachableKeys, selectedExtUnit, selectedTarget,
+    setActiveScreen, setArenaOpen, setAutoEndTurnState, setCombatForecast, setInspectedTile,
+    setSaveSlotsMode, setSelectedTarget, setShopOpen, setStorageOpen, setViewMode,
+    setWeaponPickerOpen, shopChangedRef, shopOpen, showPreparation, showStoryIntro, staffTargeting,
+    storageChangedRef, storageOpen, talkTarget, tradePartners, tradeState, tradeTargeting,
+    turnState, usableWeaponsForTarget, viewMode, volume, warpTargeting, weaponPickerOpen,
+  } = g;
+
+  return (
+    <>
+{/* Map fills the whole viewport; this is the only scroll container */}
+      <div style={{ position: 'fixed', inset: 0, overflow: 'auto', backgroundColor: '#111' }}>
+        {viewMode === '3d' ? (
+          <div style={{ width: '100%', height: '100%' }}>
+            <ThreeScene
+              mapData={mapData}
+              units={extendedUnits}
+              reachableKeys={reachableKeys}
+              dangerZoneKeys={combinedDangerZoneKeys}
+              selectedPos={pendingMovePos || (selectedExtUnit ? selectedExtUnit.unit.position : null)}
+              attackTargetKeys={attackTargetKeys}
+              onTileClick={handleTileClick}
+              onTileHover={handleTileHover}
+            />
+          </div>
+        ) : (
+          <div style={{ display: 'flex', width: 'max-content', minWidth: '100%', minHeight: '100%', boxSizing: 'border-box', padding: `${HUD_CLEAR}px ${HUD_CLEAR}px ${HUD_CLEAR}px 8px` }}>
+            <Grid2D
+              board={boardView}
+              movementPath={moveCommitted ? null : plannedPath}
+              pendingDestination={pendingMovePos}
+              activeMovingUnit={activeMovingUnit}
+              getUnitDisplay={getUnitDisplay}
+              onTileClick={handleTileClick}
+              onTileHover={handleTileHover}
+              onTileInspect={(x, y) => setInspectedTile({ x, y })}
+            />
+          </div>
+        )}
+      </div>
+
+      <BattleSettingsMenu
+        forceCloseKey={[currentChapterId, showPreparation, showStoryIntro, activeVillageDialogue !== null, chapterOutcome, activeScreen].join('|')}
+        chapterId={currentChapterId}
+        chapterName={currentChapter.name}
+        objectiveText={chapterObjective.description ?? ''}
+        gold={gold}
+        turnNumber={turnState.turnNumber}
+        activePhase={turnState.activePhase}
+        viewMode={viewMode}
+        isMuted={isMuted}
+        volume={volume}
+        onVolume={handleVolume}
+        onChapterChange={loadChapter}
+        onTitle={() => setActiveScreen('title')}
+        onWorldMap={() => setActiveScreen('world_map')}
+        onSaveFiles={() => {
+          setSaveSlotsMode('load');
+          setActiveScreen('save_slots');
+        }}
+        onSave={() => handleSave()}
+        onLoad={() => handleLoad()}
+        onViewMode={setViewMode}
+        autoEndTurn={autoEndTurn}
+        onAutoEndTurn={setAutoEndTurnState}
+        onToggleMute={handleToggleMute}
+        leading={turnState.activePhase === 'player_phase' && (
+          <button
+            onClick={handleEndTurn}
+            disabled={isProcessingAI || pendingMovePos !== null || combatForecast !== null || activeMovingUnit !== null}
+            style={{
+              height: `${HUD_SIZE}px`, padding: '0 20px', backgroundColor: '#1d4ed8', border: '1px solid #60a5fa',
+              borderRadius: '8px', color: '#fff', fontSize: '15px', fontWeight: 'bold', cursor: 'pointer',
+              boxShadow: '0 2px 8px rgba(0,0,0,0.5)',
+              opacity: (isProcessingAI || pendingMovePos !== null || combatForecast !== null || activeMovingUnit !== null) ? 0.5 : 1,
+            }}
+          >
+            End Turn
+          </button>
+        )}
+      />
+
+      {combatForecast && selectedExtUnit && selectedTarget && !activeMovingUnit && (
+        <CombatForecastWindow
+          forecast={combatForecast}
+          attacker={selectedExtUnit}
+          defender={selectedTarget}
+          onConfirm={handleConfirmAttack}
+          onCancel={() => {
+            // PLAN items 158/163: cancelling the forecast returns to the
+            // weapon picker when several weapons can reach the target (to
+            // compare another weapon), otherwise back to the action menu
+            // where Cancel Move is available again.
+            setCombatForecast(null);
+            if (selectedTarget && usableWeaponsForTarget(selectedTarget).length > 1) {
+              setWeaponPickerOpen(true);
+            } else {
+              setSelectedTarget(null);
+            }
+          }}
+        />
+      )}
+
+      <ActionMenuWindow
+        anchorTile={pendingMovePos ?? selectedExtUnit?.unit.position ?? null}
+        mountLabel={
+          selectedExtUnit && !pendingMovePos && !combatForecast && !activeMovingUnit
+            && (selectedExtUnit.unit.mountedClassId || getClassDefinition(selectedExtUnit.unit.classId)?.mountKind)
+            ? (selectedExtUnit.unit.mountedClassId ? 'Mount' : 'Dismount')
+            : null
+        }
+        actions={pendingMovePos && moveCommitted && !combatForecast && !attackTargeting && !tradeTargeting && !activeMovingUnit && !weaponPickerOpen && !tradeState && !storageOpen && !shopOpen && !arenaOpen && !staffTargeting && !warpTargeting ? {
+          unitName: selectedExtUnit?.unit.name,
+          canSeize: chapterObjective.type === 'seize' && selectedExtUnit?.unit.id === currentChapter.lordUnitId
+            && pendingMovePos.x === chapterObjective.seizeTargetTile?.x
+            && pendingMovePos.y === chapterObjective.seizeTargetTile?.y,
+          talkTargetName: talkTarget?.unit.name ?? null,
+          canUseVulnerary: Boolean(selectedExtUnit && selectedExtUnit.stats.hp < selectedExtUnit.stats.maxHp
+            && selectedExtUnit.inventory.some((i) => i.itemId === 'vulnerary' && i.uses > 0)),
+          promotions: selectedExtUnit && selectedExtUnit.level >= 10
+            ? (getClassDefinition(selectedExtUnit.unit.classId)?.promotions ?? []).map((id) => ({ id, name: getClassDefinition(id)?.name ?? id })) : [],
+          villageName: currentVillageAtPendingPos?.name ?? null,
+          hasAttackTargets: attackableTargets.length > 0,
+          targetPositions: attackableTargets.map((t) => t.unit.position),
+          equipOptions: selectedExtUnit
+            ? getUsableWeapons(selectedExtUnit, ITEM_BY_ID)
+              .filter((weapon) => !weapon.equipped)
+              .map((weapon) => ({ itemId: weapon.itemId, name: weapon.definition.name }))
+            : [],
+          canTrade: tradePartners.length > 0,
+          canCancelMove: !selectedExtUnit?.unit.hasTraded && !selectedExtUnit?.unit.hasStored,
+          canStorage,
+          canShop,
+          canOpenChest: Boolean(selectedExtUnit && currentChestAtPendingPos && canOpenChest(selectedExtUnit, currentChapter)),
+          canOpenDoor: Boolean(selectedExtUnit && doorAtPendingPos && canOpenDoor(selectedExtUnit)),
+          canArena,
+          canEscape: chapterObjective.type === 'escape' && Boolean(pendingMovePos
+            && (chapterObjective.escapeTiles ?? []).some((t) => t.x === pendingMovePos.x && t.y === pendingMovePos.y)),
+          canTransform: Boolean(selectedExtUnit && canTransform(selectedExtUnit)),
+          danceTargetName: danceTarget?.unit.name ?? null,
+          imitateTargetName: imitateTarget?.unit.name ?? null,
+          staffOptions: selectedExtUnit
+            ? getUsableStaves(selectedExtUnit, ITEM_BY_ID)
+              .filter((staff) => (isHealStaff(staff) || isWarpStaff(staff))
+                && getStaffTargets(extendedUnits, selectedExtUnit, staff, pendingMovePos).length > 0)
+              .map((staff) => ({ itemId: staff.id, name: staff.name }))
+            : [],
+        } : null}
+        onToggleMount={handleToggleMounted}
+        onAttack={handleAttack}
+        onEquip={handleEquip}
+        onTrade={handleTrade}
+        onStorage={() => {
+          storageChangedRef.current = false;
+          setStorageOpen(true);
+        }}
+        onShop={() => {
+          shopChangedRef.current = false;
+          setShopOpen(true);
+        }}
+        onOpenChest={handleOpenChest}
+        onOpenDoor={handleOpenDoor}
+        onArena={() => setArenaOpen(true)}
+        onStaff={handleStaff}
+        onSeize={handleSeize}
+        onEscape={handleEscape}
+        onTransform={handleTransform}
+        onDance={handleDance}
+        onImitate={handleImitate}
+        onTalk={handleTalk}
+        onUseVulnerary={handleUseVulnerary}
+        onPromote={handlePromote}
+        onVisitVillage={handleVisitVillage}
+        onWait={handleConfirmWait}
+        onCancelMove={handleCancelMove}
+      />
+
+      {weaponPickerOpen && selectedExtUnit && pendingMovePos && (
+        <WeaponPickerWindow
+          anchorTile={pendingMovePos}
+          unit={selectedExtUnit.unit}
+          weapons={selectedTarget ? usableWeaponsForTarget(selectedTarget) : getAttackWeapons(selectedExtUnit, ITEM_BY_ID)}
+          onPick={handlePickWeapon}
+          onCancel={() => { setWeaponPickerOpen(false); setSelectedTarget(null); }}
+        />
+      )}
+    </>
+  );
+}

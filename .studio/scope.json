@@ -1,8 +1,9 @@
 {
-  "task_id": "58-types-and-data-checks",
+  "task_id": "57-split-app",
   "plan_items": [
     54,
     55,
+    57,
     58,
     178
   ],
@@ -23,6 +24,20 @@
     "Water-Emblem/src/core/data/loadData.ts",
     "Water-Emblem/src/storage/saveLoad.ts",
     "Water-Emblem/src/ui/SaveSlotsModal.tsx",
-    "Water-Emblem/tests/core/dataLoading.test.ts"
+    "Water-Emblem/tests/core/dataLoading.test.ts",
+    "Water-Emblem/src/app/BattleScreen.tsx",
+    "Water-Emblem/src/app/BattleWindows.tsx",
+    "Water-Emblem/src/app/StoryScreens.tsx",
+    "Water-Emblem/src/app/constants.ts",
+    "Water-Emblem/src/app/types.ts",
+    "Water-Emblem/src/app/useActionCore.ts",
+    "Water-Emblem/src/app/useBattleFlow.ts",
+    "Water-Emblem/src/app/useBoardDerived.ts",
+    "Water-Emblem/src/app/useChapterLoading.ts",
+    "Water-Emblem/src/app/useGameState.ts",
+    "Water-Emblem/src/app/useItemCommands.ts",
+    "Water-Emblem/src/app/useTileInput.ts",
+    "Water-Emblem/src/app/useUnitCommands.ts",
+    "Water-Emblem/tests/core/appSplit.test.ts"
   ]
 }
