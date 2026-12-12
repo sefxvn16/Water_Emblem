@@ -30,3 +30,14 @@ describe('server pack at start-up (PLAN 210)', () => {
     expect(parseNumberInput('1.5')).toBeNaN();
   });
 });
+
+describe('admin page header (PLAN item 210)', () => {
+  it('links back to the shared Darkoi admin home', async () => {
+    const { renderToStaticMarkup } = await import('react-dom/server');
+    const React = await import('react');
+    const { default: ContentAdmin } = await import('../../src/ui/contentAdmin/ContentAdmin');
+    const html = renderToStaticMarkup(React.createElement(ContentAdmin));
+    expect(html).toContain('href="https://ad.darkoi.com"');
+    expect(html).toContain('Trang quản trị chung');
+  });
+});
