@@ -4,6 +4,7 @@ import { chapters, ExtendedUnitState } from '../core/data/chapterData';
 import { soundManager } from '../audio/soundManager';
 import { announcedReinforcements } from '../core/chapter/reinforcements';
 import { applyDifficulty } from '../core/chapter/difficulty';
+import { takeStartChapterId } from '../core/data/customStage';
 import type { GameStateApi } from './types';
 
 // PLAN item 57: part of the battle screen state and handlers, moved out of App.tsx unchanged.
@@ -86,6 +87,15 @@ export function useChapterLoading(g: GameStateApi) {
     showNotice(`Switched to ${targetChapter.name}`);
     setCombatLog([`📜 Started ${targetChapter.name}`]);
   };
+  // PLAN item 181: a stage opened from the editor's Play button starts at once, skipping the title screen.
+  useEffect(() => {
+    const stageId = takeStartChapterId();
+    if (stageId === null) return;
+    loadChapter(stageId);
+    g.setActiveScreen('none');
+    // Runs once on mount; loadChapter reads the state of that first render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const toggleDeployment = (unitId: string) => {
     if (unitId === currentChapter.lordUnitId) return;
     const active = extendedUnits.find(({ unit }) => unit.id === unitId && unit.faction === 'player');

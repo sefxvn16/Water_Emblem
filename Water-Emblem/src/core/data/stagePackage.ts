@@ -3,7 +3,7 @@ import itemsJson from '../../../data/items.json' with { type: 'json' };
 import type { MapData } from '../grid/types';
 import type { ItemDefinition } from '../combat/types';
 import { loadChapterData, type ChapterData } from './chapterData';
-import { parseMapData } from './loadData';
+import { parseChapterDialogues, parseMapData, type ChapterDialogues } from './loadData';
 
 /**
  * Stage package (PLAN item 179): one JSON file that holds everything a
@@ -15,7 +15,8 @@ import { parseMapData } from './loadData';
  *   "version": 1,
  *   "map": { ...map data, same shape as data/maps/*.json },
  *   "chapter": { ...chapter data, same shape as data/chapters/*.json },
- *   "characters": [ ...optional stage-only characters, same shape as data/characters.json rows ]
+ *   "characters": [ ...optional stage-only characters, same shape as data/characters.json rows ],
+ *   "dialogues": { ...optional, same shape as data/dialogues/*.json; a short opening is made when absent }
  * }
  *
  * The format is described for people in Game_Design/stage_format.md.
@@ -29,6 +30,8 @@ export interface StagePackage {
   readonly chapter: ChapterData;
   /** Stage-only character rows, already checked; empty when the stage uses the shared catalog only. */
   readonly characters: readonly Record<string, unknown>[];
+  /** The stage's own lines, or a one-line opening built from the chapter name and objective. */
+  readonly dialogues: ChapterDialogues;
 }
 
 export type StageCheck =
@@ -65,7 +68,14 @@ export function parseStagePackage(
   });
 
   const chapter = loadChapterData(raw.chapter, map, items, { characters: [...shared, ...characters] });
-  return { map, chapter, characters };
+  const dialogues = raw.dialogues === undefined
+    ? {
+        chapterId: chapter.id,
+        opening: [{ speaker: chapter.name, avatarUrl: '', text: chapter.objective.description || chapter.name }],
+        ending: [{ speaker: chapter.name, avatarUrl: '', text: 'Hoàn thành màn chơi.' }],
+      }
+    : parseChapterDialogues(raw.dialogues, 'stage.dialogues');
+  return { map, chapter, characters, dialogues };
 }
 
 /** Same as parseStagePackage, but returns the problem as text instead of throwing (for the editor). */

@@ -4,6 +4,7 @@ import {
   type DraftPosition, type DraftUnit, type StageDraft,
 } from '../../core/data/stageEditing';
 import { checkStagePackage } from '../../core/data/stagePackage';
+import { STAGE_PLAY_KEY } from '../../core/data/customStage';
 import sampleStage from '../../../data/stages/sample_ben_do.stage.json' with { type: 'json' };
 import { DS_COLORS } from '../designSystem';
 import { StageBoard } from './StageBoard';
@@ -90,6 +91,12 @@ export default function StageEditor() {
           <input type="file" accept=".json,application/json" aria-label="Mở file màn chơi" onChange={(e) => { void openFile(e.target.files?.[0]); e.target.value = ''; }} />
         </label>
         <button type="button" onClick={() => downloadText(`${draft.map.id || 'stage'}.stage.json`, `${JSON.stringify(draft, null, 2)}\n`)}>Lưu file</button>
+        <button
+          type="button"
+          disabled={!check.ok}
+          title={check.ok ? 'Mở màn này trong game ở thẻ mới' : 'Sửa lỗi trong khung trạng thái trước'}
+          onClick={() => { window.localStorage.setItem(STAGE_PLAY_KEY, JSON.stringify(draft)); window.open('/?play-stage', '_blank'); }}
+        >Chơi thử</button>
         <button type="button" disabled={history.length === 0} onClick={() => { setDraft(history[history.length - 1]!); setHistory(history.slice(0, -1)); }}>Hoàn tác</button>
       </div>
 

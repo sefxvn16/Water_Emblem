@@ -1,8 +1,9 @@
 {
-  "task_id": "180-stage-editor",
+  "task_id": "181-play-stage",
   "plan_items": [
     179,
-    180
+    180,
+    181
   ],
   "declared_by": "claude",
   "declared_at": "2026-12-12",
@@ -18,6 +19,10 @@
     "Water-Emblem/data/stages/sample_ben_do.stage.json",
     "Water-Emblem/tests/core/stagePackage.test.ts",
     "Water-Emblem/tests/core/stageEditing.test.ts",
-    "Water-Emblem/tests/browser/stageEditor.spec.ts"
+    "Water-Emblem/tests/browser/stageEditor.spec.ts",
+    "Water-Emblem/src/core/data/customStage.ts",
+    "Water-Emblem/src/app/useChapterLoading.ts",
+    "Water-Emblem/tests/core/customStage.test.ts",
+    "Water-Emblem/tests/browser/stagePlay.spec.ts"
   ]
 }

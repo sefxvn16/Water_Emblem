@@ -863,6 +863,11 @@ Mỗi cơ chế phải được chốt luật trong `Game_Design/battle.md` ho�
   - Tiêu chí xong: test: Water-Emblem/tests/core/stageEditing.test.ts > màn dựng bằng các thao tác của trình sửa qua được bộ kiểm của game
   - Kết quả: ĐANG LÀM: 2026-12-12 trên nhánh `cs/180-stage-editor` (xếp trên `cs/179-stage-format`, chưa gộp). Mở bằng `/?editor` (tải riêng, không làm nặng bản game). Thao tác thuần ở `src/core/data/stageEditing.ts` (vẽ ô, vẽ làng/rương tự thêm phần thưởng mặc định, đặt/xóa quân, giữ chủ tướng và boss khớp bàn cờ, đổi tên); giao diện ở `src/ui/stageEditor/` (lưới ô, bảng công cụ, bảng điều kiện chương, hoàn tác 50 bước, khung trạng thái chạy `checkStagePackage`). Trình sửa chỉ đặt hai điều kiện thắng (hạ hết địch, hạ boss); viện binh, chiêu mộ, cửa, bảo vệ, thoát vẫn sửa trong file. Test mới: 3 ca Vitest và `tests/browser/stageEditor.spec.ts` (chạy trên CI). Chưa chơi thử màn trong game (mục 181).
   - Kiểm bởi: tôi
+- [ ] 181. Chơi thử màn tự nhập: nút Chơi thử trong trình sửa mở màn đang sửa trong game, bỏ qua màn hình tiêu đề.
+  - Nguồn: Chủ 2026-12-12 chọn hướng 2 "làm công cụ nhập màn chơi" (đi cùng mục 179–180); cần chơi được màn mình nhập.
+  - Tiêu chí xong: test: Water-Emblem/tests/core/customStage.test.ts > màn tự nhập được thêm vào bảng chương để game mở ngay
+  - Kết quả: ĐANG LÀM: 2026-12-12 trên nhánh `cs/181-play-stage` (xếp trên `cs/180-stage-editor`, chưa gộp). Nút Chơi thử (chỉ bật khi màn hợp lệ) lưu màn vào localStorage và mở thẻ mới `/?play-stage`; lúc khởi động `src/core/data/customStage.ts` kiểm màn bằng `parseStagePackage`, thêm vào bảng chương/bản đồ/hội thoại của trang đó và game mở thẳng vào màn. Mã màn trùng chương có sẵn bị từ chối. Định dạng màn thêm trường `dialogues` không bắt buộc (cùng dạng `data/dialogues/*.json`); thiếu thì game tạo một câu mở đầu từ mô tả điều kiện thắng. Giới hạn: lưu game trong màn tự nhập không nạp lại được ở phiên sau (màn không nằm trong dữ liệu game); thắng xong chỉ có nút chơi lại. Test mới: 2 ca Vitest và `tests/browser/stagePlay.spec.ts` (chạy trên CI).
+  - Kiểm bởi: tôi
 
 ## Lịch sử: mục 1–45 (do các phiên trước ghi)
 
