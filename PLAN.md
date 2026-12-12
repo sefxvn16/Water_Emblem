@@ -68,7 +68,7 @@ Mỗi mục trong giai đoạn này giữ nguyên hành vi game: trước và sa
 
 - [ ] 54. Định nghĩa `GameEvent` và tách vòng lượt địch khỏi `App.tsx`.
   - Tiêu chí xong: `src/core/turn/enemyPhase.ts` nhận state + RNG, trả state mới + `GameEvent[]`; `App.tsx` không còn vòng lặp lượt địch; âm thanh và log dựng từ sự kiện; unit test có seed cho tấn công, chết, rơi đồ, cướp làng và kết thúc chương giữa lượt địch. test: Water-Emblem/tests/core/enemyPhase.test.ts > kết thúc chương giữa lượt địch khi lord bị hạ thì dừng ngay và không trả lượt
-  - Kết quả: ĐANG LÀM: Chủ dự án yêu cầu "làm tiếp" ngày 2026-12-12; kiểu `GameEvent` đã có sẵn ở `src/core/chapter/events.ts` nên giữ nguyên, không thêm loại mới. Nhánh `cs/54-enemy-phase-core`.
+  - Kết quả: ĐANG LÀM: Chủ dự án yêu cầu "làm tiếp" ngày 2026-12-12; kiểu `GameEvent` đã có sẵn ở `src/core/chapter/events.ts` nên giữ nguyên, không thêm loại mới. Nhánh `cs/54-enemy-phase-core`, commit `34ad64a`: `runEnemyPhase` trong `src/core/turn/enemyPhase.ts` giải toàn bộ lượt địch bằng RNG truyền vào và trả từng bước (bàn cờ trước/sau, kết quả đánh, sound cue, `GameEvent`); `runAITurn` trong `App.tsx` chỉ phát lại (đi, popup, âm thanh, log), không còn gọi AI hay luật. `executeSingleEnemyAction` sửa để không sửa state đầu vào và có cập nhật vị trí khi đánh/đi/dùng gậy; `finalizeEnemyPhase` tách phần thuần thành `settleEnemyPhase`. Gate 2026-12-12 tại `34ad64a`: test PASS (62 file, 377 test), build PASS, integration FAIL vì máy chạy không có trình duyệt Playwright (`Executable doesn't exist`), chưa phải lỗi code; Guard và Scope PASS. Còn lại: cài trình duyệt Playwright, chạy lại gate đủ 3 lớp, rồi `done.mjs check 54`.
   - Kiểm bởi: subagent
 
 - [ ] 55. Tách hành động người chơi vào core.
