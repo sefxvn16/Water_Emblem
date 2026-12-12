@@ -20,7 +20,10 @@ jobs:
           fetch-depth: 0 # guard cần origin/main làm mốc so sánh
 
       - name: Fetch main
-        run: git fetch origin main:refs/remotes/origin/main || true
+        run: |
+          git fetch origin main:refs/remotes/origin/main || true
+          # done.mjs scope/audit tìm mốc bằng `git merge-base main HEAD`, nên cần nhánh cục bộ `main` (PLAN 178).
+          git rev-parse --verify -q refs/heads/main >/dev/null || git branch main origin/main
 
       - uses: actions/setup-node@v4
         with:
