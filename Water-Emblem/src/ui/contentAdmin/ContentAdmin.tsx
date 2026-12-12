@@ -41,7 +41,7 @@ const TABS: readonly Tab[] = [
   { id: 'classes', label: 'Lớp (class)', sections: ['classes'] },
   { id: 'items', label: 'Vũ khí & vật phẩm', sections: ['items'] },
   { id: 'skills', label: 'Kỹ năng', sections: ['skills'] },
-  { id: 'terrains', label: 'Địa hình', sections: ['terrains'], hint: 'Ảnh ô thay cho màu và biểu tượng trên bàn cờ 2D.' },
+  { id: 'terrains', label: 'Địa hình', sections: ['terrains'], hint: 'Màu ô quyết định màu hoạ tiết trên bàn cờ 2D; ảnh ô tải lên sẽ thay cho hoạ tiết. Biểu tượng không còn hiện trên bàn cờ.' },
   { id: 'chapters', label: 'Chương & bản đồ', sections: ['chapters', 'maps'] },
   { id: 'units', label: 'Quân trong chương', sections: ['units'], byChapter: true, hint: 'Tên riêng của từng quân (ví dụ lính có số thứ tự).' },
   { id: 'speakers', label: 'Người nói', sections: ['speakers'], hint: 'Đổi một tên người nói trong mọi lời thoại.' },

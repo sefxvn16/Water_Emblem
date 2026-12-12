@@ -3,6 +3,7 @@ import type { BoardView } from '../core/grid/boardView';
 import { getFactionTone } from '../core/grid/factionTones';
 import type { Position, UnitFaction } from '../core/grid/types';
 import { TERRAIN_COLORS } from './terrainStyle2d';
+import { terrainTexture } from './terrainTexture';
 import { MovementArrow } from './MovementArrow';
 
 export interface UnitDisplay {
@@ -234,7 +235,7 @@ export const Grid2D: React.FC<Grid2DProps> = ({
                 width: '64px',
                 height: '64px',
                 backgroundColor: terrain.bg,
-                ...(terrain.image ? { backgroundImage: `url(${terrain.image})`, backgroundSize: 'cover', backgroundPosition: 'center' } : {}),
+                ...(terrain.image ? { backgroundImage: `url(${terrain.image})`, backgroundSize: 'cover', backgroundPosition: 'center' } : terrainTexture(terrainId)),
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'center',
@@ -274,8 +275,6 @@ export const Grid2D: React.FC<Grid2DProps> = ({
                 <div style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(56, 189, 248, 0.22)', pointerEvents: 'none' }} />
               )}
 
-              <span style={{ fontSize: '18px', opacity: 0.7, zIndex: 1 }}>{terrain.image ? '' : terrain.icon}</span>
-
               <span
                 style={{
                   position: 'absolute',
@@ -284,6 +283,10 @@ export const Grid2D: React.FC<Grid2DProps> = ({
                   fontSize: '9px',
                   color: 'rgba(255,255,255,0.4)',
                   zIndex: 1,
+                  // Coordinates are a debug aid (PLAN item 212): hidden in play,
+                  // kept in the page so the browser tests can find a tile.
+                  opacity: 0,
+                  pointerEvents: 'none',
                 }}
               >
                 {x},{y}
