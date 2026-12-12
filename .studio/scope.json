@@ -1,7 +1,8 @@
 {
   "task_id": "54-enemy-phase-core",
   "plan_items": [
-    54
+    54,
+    178
   ],
   "declared_by": "claude",
   "declared_at": "2026-12-12",
