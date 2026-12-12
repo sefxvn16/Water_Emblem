@@ -1,5 +1,6 @@
 import React from 'react';
 import { soundManager } from '../audio/soundManager';
+import { UI_TEXTS } from '../content/uiTexts';
 
 interface BookSelectModalProps {
   onSelectBook: (bookId: 'book1' | 'book2') => void;
@@ -53,7 +54,7 @@ export const BookSelectModal: React.FC<BookSelectModalProps> = ({
               📖 SELECT CAMPAIGN
             </h2>
             <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#94a3b8' }}>
-              Experience the two legendary sagas across the continent of Archanea.
+              {UI_TEXTS.book_select_intro}
             </p>
           </div>
 
@@ -117,10 +118,10 @@ export const BookSelectModal: React.FC<BookSelectModalProps> = ({
                 WAR OF SHADOWS
               </div>
               <h3 style={{ margin: '6px 0 10px 0', fontSize: '20px', color: '#f8fafc' }}>
-                Book 1: The Dark Dragon and the Blade of Light
+                {UI_TEXTS.book1_title}
               </h3>
               <p style={{ fontSize: '13.5px', lineHeight: '1.6', color: '#cbd5e1', margin: 0 }}>
-                With his homeland of Altea fallen to the Dolhr Empire, Prince Marth and his loyal knights seek refuge on the island kingdom of Talys. Two years later, when pirates strike the island, Marth embarks on an epic campaign to liberate Archanea from the Shadow Dragon Medeus.
+                {UI_TEXTS.book1_story}
               </p>
             </div>
 
@@ -176,10 +177,10 @@ export const BookSelectModal: React.FC<BookSelectModalProps> = ({
                 WAR OF HEROES
               </div>
               <h3 style={{ margin: '6px 0 10px 0', fontSize: '20px', color: '#f8fafc' }}>
-                Book 2: The Mystery of the Emblem
+                {UI_TEXTS.book2_title}
               </h3>
               <p style={{ fontSize: '13.5px', lineHeight: '1.6', color: '#cbd5e1', margin: 0 }}>
-                One year after peace is restored, Hardin is crowned Emperor of Archanea but gradually succumbs to a sinister darkness. Marth is forced to take up arms once more, collecting the twelve Starsphere shards to restore the legendary Shield of Seals.
+                {UI_TEXTS.book2_story}
               </p>
             </div>
 

@@ -23,7 +23,10 @@ import ch02Dialogues from '../../data/dialogues/chapter_02_dialogues.json' with 
 import ch03Dialogues from '../../data/dialogues/chapter_03_dialogues.json' with { type: 'json' };
 import defaultPackJson from '../../data/content/content_pack.json' with { type: 'json' };
 import { TERRAIN_COLORS } from '../renderer/terrainStyle2d';
-import { WORLD_MAP_IMAGES } from '../ui/worldMapImages';
+import { REGION_PORTRAITS, WORLD_MAP_IMAGES } from '../ui/worldMapImages';
+import { ITEM_ICONS } from '../ui/itemIcon';
+import { SOUND_FILES } from '../audio/soundSources';
+import { UI_TEXTS } from './uiTexts';
 import { applyContentPack, collectContentBase, type ContentSources, type DataRow } from '../core/content/applyContent';
 import { checkContentPack, emptyContentPack, mergeContentPacks, type ContentPack } from '../core/content/contentPack';
 
@@ -48,6 +51,10 @@ export const contentSources: ContentSources = {
   },
   regions: rows(worldMapJson.regions),
   images: WORLD_MAP_IMAGES,
+  itemIcons: ITEM_ICONS,
+  regionPortraits: REGION_PORTRAITS,
+  texts: UI_TEXTS,
+  sounds: SOUND_FILES,
 };
 
 /** Names and pictures as the game ships them, before any pack. */

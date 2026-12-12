@@ -12,6 +12,8 @@ import {
 import { DS_COLORS } from '../designSystem';
 import { downloadText } from '../stageEditor/stageEditorData';
 import { SectionTable, type ChangeValue } from './ContentFields';
+import { UI_TEXT_PLACES } from '../../content/uiTexts';
+import { SOUND_LABELS } from './soundLabels';
 
 interface Tab {
   readonly id: string;
@@ -20,6 +22,8 @@ interface Tab {
   /** Rows are "chapterId/…": pick a chapter first. */
   readonly byChapter?: boolean;
   readonly hint?: string;
+  /** Shown in the first column instead of the id. */
+  readonly labels?: Readonly<Record<string, string>>;
 }
 
 const TABS: readonly Tab[] = [
@@ -32,7 +36,9 @@ const TABS: readonly Tab[] = [
   { id: 'units', label: 'Quân trong chương', sections: ['units'], byChapter: true, hint: 'Tên riêng của từng quân (ví dụ lính có số thứ tự).' },
   { id: 'speakers', label: 'Người nói', sections: ['speakers'], hint: 'Đổi một tên người nói trong mọi lời thoại.' },
   { id: 'dialogues', label: 'Hội thoại', sections: ['dialogues'], byChapter: true },
-  { id: 'world', label: 'Bản đồ thế giới', sections: ['regions', 'images'] },
+  { id: 'world', label: 'Bản đồ thế giới', sections: ['regions', 'images'], hint: 'Thông tin hiện khi chọn một vùng trên bản đồ thế giới.' },
+  { id: 'texts', label: 'Chữ trên màn hình', sections: ['texts'], labels: UI_TEXT_PLACES, hint: 'Chữ viết sẵn trong màn hình tiêu đề, chọn sách, bản đồ thế giới, thua trận và cài đặt.' },
+  { id: 'sounds', label: 'Nhạc & âm thanh', sections: ['sounds'], labels: SOUND_LABELS, hint: 'Nhạc dài nên chép vào thư mục public/audio rồi ghi đường dẫn; tệp nhỏ có thể tải lên thẳng.' },
 ];
 
 const panel: React.CSSProperties = { background: DS_COLORS.secondaryBg, border: `1px solid ${DS_COLORS.secondaryBorder}`, borderRadius: 6, padding: 10, display: 'flex', flexDirection: 'column', gap: 6 };
@@ -99,7 +105,7 @@ export default function ContentAdmin() {
       if (tab.byChapter && chapterOf(id) !== chapter) return false;
       if (needle === '') return true;
       const values = { ...contentBase[section][id], ...(pack[section][id] ?? {}) };
-      return [id, ...Object.entries(values).filter(([field]) => field !== 'avatar' && field !== 'image').map(([, v]) => v)]
+      return [id, ...Object.entries(values).filter(([field]) => !['avatar', 'image', 'portrait', 'audio'].includes(field)).map(([, v]) => v)]
         .some((text) => text.toLowerCase().includes(needle));
     });
   };
@@ -166,7 +172,7 @@ export default function ContentAdmin() {
           <section key={section}>
             {tab.sections.length > 1 && <h2 style={{ fontSize: 16, color: DS_COLORS.goldText, margin: '8px 0 4px' }}>{SECTION_TITLES[section] ?? section}</h2>}
             <SectionTable section={section} ids={idsFor(section)} pack={pack} base={contentBase} problems={problems} onChange={onChange}
-              rowLabel={tab.byChapter ? (id) => id.slice(id.indexOf('/') + 1) : undefined} />
+              rowLabel={tab.byChapter ? (id) => id.slice(id.indexOf('/') + 1) : tab.labels ? (id) => tab.labels?.[id] ?? id : undefined} />
           </section>
         ))}
       </div>

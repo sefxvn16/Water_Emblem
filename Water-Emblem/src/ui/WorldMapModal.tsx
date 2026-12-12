@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import worldMapData from '../../data/world_map.json' with { type: 'json' };
 import { soundManager } from '../audio/soundManager';
-import { WORLD_MAP_IMAGES } from './worldMapImages';
+import { REGION_PORTRAITS, WORLD_MAP_IMAGES } from './worldMapImages';
+import { UI_TEXTS } from '../content/uiTexts';
 
 interface WorldMapModalProps {
   currentChapterId: string;
@@ -9,21 +10,6 @@ interface WorldMapModalProps {
   onClose: () => void;
   onDeployBattle?: () => void;
 }
-
-// Portrait mappings for region rulers & key figures
-const REGION_PORTRAITS: Record<string, { image: string; title: string }> = {
-  talys: { image: '/avatars/marth.png', title: 'Prince Marth (Exiled in Talys)' },
-  galder: { image: '/avatars/gomer.png', title: 'Gomer (Galder Pirate Chieftain)' },
-  devil_mountain: { image: '/avatars/hyman.png', title: 'Hyman (Samsoian Bandit Leader)' },
-  aurelis: { image: '/avatars/hardin.png', title: 'Prince Hardin (Leader of the Wolfguard)' },
-  altea: { image: '/avatars/marth.png', title: 'Prince Marth (Rightful Heir of Altea)' },
-  gra: { image: '/avatars/jiol.png', title: 'King Jiol (Traitor King of Gra)' },
-  grust: { image: '/avatars/camus.png', title: 'General Camus (The Sable Knight)' },
-  macedon: { image: '/avatars/michalis.png', title: 'King Michalis (The Dracoknight King)' },
-  khadein: { image: '/avatars/gotoh.png', title: 'Archsage Gotoh (The White Sage)' },
-  archanea: { image: '/avatars/nyna.png', title: 'Princess Nyna (Heiress of Archanea)' },
-  dolhr: { image: '/avatars/medeus.png', title: 'Shadow Dragon Medeus (Emperor of Dolhr)' },
-};
 
 export const WorldMapModal: React.FC<WorldMapModalProps> = ({
   currentChapterId,
@@ -93,10 +79,10 @@ export const WorldMapModal: React.FC<WorldMapModalProps> = ({
                 gap: '8px',
               }}
             >
-              The Continent of Archanea
+              {UI_TEXTS.world_map_title}
             </h1>
             <span style={{ fontSize: '12px', color: '#94a3b8' }}>
-              Fire Emblem: Mystery of the Emblem — The War of Shadows
+              {UI_TEXTS.world_map_subtitle}
             </span>
           </div>
         </div>
@@ -132,9 +118,9 @@ export const WorldMapModal: React.FC<WorldMapModalProps> = ({
                 gap: '6px',
                 transition: 'all 0.15s ease',
               }}
-              title="SNES Fire Emblem 3 In-Game Pixel Map"
+              title={UI_TEXTS.world_map_pixel_hint}
             >
-              🎮 FE3 Pixel Map
+              {UI_TEXTS.world_map_pixel_button}
             </button>
             <button
               onClick={() => {
@@ -155,7 +141,7 @@ export const WorldMapModal: React.FC<WorldMapModalProps> = ({
                 gap: '6px',
                 transition: 'all 0.15s ease',
               }}
-              title="Detailed Archanea Illustrated Lore Map"
+              title={UI_TEXTS.world_map_illustrated_hint}
             >
               🎨 Illustrated Map
             </button>
@@ -844,7 +830,7 @@ export const WorldMapModal: React.FC<WorldMapModalProps> = ({
           >
             <div style={{ fontWeight: 'bold', color: '#cbd5e1', marginBottom: '4px' }}>🗺️ Map Legend</div>
             <div>🏰 <strong>Fortress & Banner:</strong> Sovereign Kingdom or Realm</div>
-            <div>★ <strong>Gold Star:</strong> Current Marth Campaign Theater</div>
+            <div>★ <strong>Gold Star:</strong> {UI_TEXTS.world_map_legend_current}</div>
             <div>🟡 <strong>Gold dashed trail:</strong> Completed Campaign March</div>
             <div>🔵 <strong>Blue dashed trail:</strong> Next Military March</div>
           </div>

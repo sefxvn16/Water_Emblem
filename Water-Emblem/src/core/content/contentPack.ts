@@ -9,7 +9,7 @@ export const CONTENT_VERSION = 1;
 export const CONTENT_SECTIONS = {
   characters: ['name', 'title', 'avatar'],
   classes: ['name'],
-  items: ['name'],
+  items: ['name', 'image'],
   skills: ['name', 'description'],
   terrains: ['name', 'icon', 'color', 'image'],
   chapters: ['name', 'objective'],
@@ -17,8 +17,10 @@ export const CONTENT_SECTIONS = {
   units: ['name'],
   speakers: ['name'],
   dialogues: ['speaker', 'text'],
-  regions: ['name'],
+  regions: ['name', 'ruler', 'notable', 'description', 'figure', 'portrait'],
   images: ['image'],
+  texts: ['text'],
+  sounds: ['audio'],
 } as const;
 
 export type ContentSection = keyof typeof CONTENT_SECTIONS;
@@ -44,12 +46,16 @@ export function emptyContentPack(): ContentPack {
   return { format: CONTENT_FORMAT, version: CONTENT_VERSION, ...emptyTables() };
 }
 
-const IMAGE_FIELDS = new Set(['avatar', 'image']);
-const LONG_FIELDS = new Set(['text', 'objective', 'description']);
+const IMAGE_FIELDS = new Set(['avatar', 'image', 'portrait']);
+const LONG_FIELDS = new Set(['text', 'objective', 'description', 'notable']);
 const DATA_IMAGE = /^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/;
 const PUBLIC_PATH = /^\/[A-Za-z0-9_\-./]+\.(png|jpe?g|webp|gif)$/;
 /** One picture may take at most this many characters (about 1.5 MB). */
 export const MAX_IMAGE_CHARS = 1_500_000;
+const DATA_AUDIO = /^data:audio\/(mpeg|mp3|ogg|wav|x-wav|webm|mp4|x-m4a|aac);base64,[A-Za-z0-9+/=]+$/;
+const PUBLIC_AUDIO = /^\/[A-Za-z0-9_\-./]+\.(ogg|mp3|wav|m4a|webm)$/;
+/** One sound may take at most this many characters (about 2 MB); longer music goes in public/audio. */
+export const MAX_AUDIO_CHARS = 2_000_000;
 const MAX_NAME = 60;
 const MAX_LONG = 600;
 
@@ -59,6 +65,13 @@ export function checkField(field: string, value: string): string | null {
     if (value.length > MAX_IMAGE_CHARS) return 'ảnh quá lớn';
     if (!DATA_IMAGE.test(value) && !(PUBLIC_PATH.test(value) && !value.includes('..'))) {
       return 'ảnh phải là PNG, JPG, WEBP hoặc GIF';
+    }
+    return null;
+  }
+  if (field === 'audio') {
+    if (value.length > MAX_AUDIO_CHARS) return 'tệp âm thanh quá lớn, hãy để tệp trong public/audio và ghi đường dẫn';
+    if (!DATA_AUDIO.test(value) && !(PUBLIC_AUDIO.test(value) && !value.includes('..'))) {
+      return 'âm thanh phải là OGG, MP3, WAV, M4A hoặc WEBM';
     }
     return null;
   }

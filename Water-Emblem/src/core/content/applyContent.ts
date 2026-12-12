@@ -22,6 +22,14 @@ export interface ContentSources {
   readonly regions: DataRow[];
   /** Picture paths by key, e.g. world_map. */
   readonly images: Record<string, string>;
+  /** Icon per item id. */
+  readonly itemIcons?: Record<string, string>;
+  /** Ruler portrait (image) and caption (title) per region id. */
+  readonly regionPortraits?: Record<string, { image: string; title: string }>;
+  /** Words written into screens, by id. */
+  readonly texts?: Record<string, string>;
+  /** Sound file per track, keyed "bgm/battle" or "sfx/cursor". */
+  readonly sounds?: Record<string, string>;
 }
 
 const str = (value: unknown): string => (typeof value === 'string' ? value : '');
@@ -66,7 +74,7 @@ export function collectContentBase(sources: ContentSources): ContentBase {
     base.characters[str(row.id)] = { name: str(row.name), title: str(row.title), avatar: str(row.avatarUrl) };
   }
   for (const row of sources.classes) base.classes[str(row.id)] = { name: str(row.name) };
-  for (const row of sources.items) base.items[str(row.id)] = { name: str(row.name) };
+  for (const row of sources.items) base.items[str(row.id)] = { name: str(row.name), image: sources.itemIcons?.[str(row.id)] ?? '' };
   for (const row of sources.skills) base.skills[str(row.id)] = { name: str(row.name), description: str(row.description) };
   for (const row of sources.terrains) {
     const style = sources.terrainStyles[str(row.id)] ?? {};
@@ -87,8 +95,17 @@ export function collectContentBase(sources: ContentSources): ContentBase {
       if (str(line.speaker) !== '') base.speakers[str(line.speaker)] = { name: str(line.speaker) };
     }
   }
-  for (const row of sources.regions) base.regions[str(row.id)] = { name: displayName(row) };
+  for (const row of sources.regions) {
+    const portrait = sources.regionPortraits?.[str(row.id)];
+    const notable = Array.isArray(row.notableCharacters) ? row.notableCharacters.map(str).join(', ') : '';
+    base.regions[str(row.id)] = {
+      name: displayName(row), ruler: str(row.ruler), notable, description: str(row.description),
+      figure: portrait?.title ?? '', portrait: portrait?.image ?? '',
+    };
+  }
   for (const [key, url] of Object.entries(sources.images)) base.images[key] = { image: url };
+  for (const [key, text] of Object.entries(sources.texts ?? {})) base.texts[key] = { text };
+  for (const [key, file] of Object.entries(sources.sounds ?? {})) base.sounds[key] = { audio: file };
   return base;
 }
 
@@ -133,7 +150,11 @@ export function applyContentPack(pack: ContentPack, sources: ContentSources): vo
     }
   }
   for (const row of sources.classes) setName(row, pack.classes[str(row.id)]?.name);
-  for (const row of sources.items) setName(row, pack.items[str(row.id)]?.name);
+  for (const row of sources.items) {
+    const change = pack.items[str(row.id)];
+    setName(row, change?.name);
+    if (change?.image !== undefined && sources.itemIcons) sources.itemIcons[str(row.id)] = change.image;
+  }
   for (const row of sources.skills) {
     const change = pack.skills[str(row.id)];
     setName(row, change?.name);
@@ -151,7 +172,16 @@ export function applyContentPack(pack: ContentPack, sources: ContentSources): vo
     if (change.image !== undefined) style.image = change.image;
   }
   for (const row of sources.maps) setName(row, pack.maps[str(row.id)]?.name);
-  for (const row of sources.regions) setName(row, pack.regions[str(row.id)]?.name);
+  for (const row of sources.regions) {
+    const change = pack.regions[str(row.id)];
+    setName(row, change?.name);
+    if (change?.ruler !== undefined) row.ruler = change.ruler;
+    if (change?.description !== undefined) row.description = change.description;
+    if (change?.notable !== undefined) row.notableCharacters = change.notable.split(',').map((name) => name.trim()).filter((name) => name !== '');
+    if (!sources.regionPortraits || (change?.figure === undefined && change?.portrait === undefined)) continue;
+    const old = sources.regionPortraits[str(row.id)] ?? { image: '', title: '' };
+    sources.regionPortraits[str(row.id)] = { image: change.portrait ?? old.image, title: change.figure ?? old.title };
+  }
   for (const [chapterId, file] of Object.entries(sources.dialogues)) {
     for (const [path, line] of dialogueLines(file)) {
       const own = pack.dialogues[`${chapterId}/${path}`];
@@ -166,5 +196,14 @@ export function applyContentPack(pack: ContentPack, sources: ContentSources): vo
   for (const key of Object.keys(sources.images)) {
     const image = pack.images[key]?.image;
     if (image !== undefined) sources.images[key] = image;
+  }
+  const { texts, sounds } = sources;
+  for (const key of Object.keys(texts ?? {})) {
+    const text = pack.texts[key]?.text;
+    if (texts && text !== undefined) texts[key] = text;
+  }
+  for (const key of Object.keys(sounds ?? {})) {
+    const audio = pack.sounds[key]?.audio;
+    if (sounds && audio !== undefined) sounds[key] = audio;
   }
 }

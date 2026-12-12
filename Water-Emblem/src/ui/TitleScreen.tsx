@@ -1,5 +1,6 @@
 import React from 'react';
 import { soundManager } from '../audio/soundManager';
+import { UI_TEXTS } from '../content/uiTexts';
 import { DIFFICULTIES, type Difficulty } from '../core/chapter/difficulty';
 
 interface TitleScreenProps {
@@ -119,7 +120,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
             Mystery of Nothing
           </div>
           <div style={{ marginTop: '8px', fontSize: '13.5px', color: '#94a3b8', fontStyle: 'italic' }}>
-            Tactical RPG Engine • Tribute to Fire Emblem: Mystery of the Emblem
+            {UI_TEXTS.title_subtitle}
           </div>
         </div>
       </div>
@@ -231,7 +232,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
           }}
         >
           <span>🗺️</span>
-          <span>CONTINENT OF ARCHANEA (WORLD MAP)</span>
+          <span>{UI_TEXTS.title_world_map_button}</span>
         </button>
 
         <button

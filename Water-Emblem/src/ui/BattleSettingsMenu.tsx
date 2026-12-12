@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { DS_COLORS, DS_RADII, DS_Z, primaryButtonStyle, secondaryButtonStyle, sectionHeadingStyle, sharedPanelStyle } from './designSystem';
+import { UI_TEXTS } from '../content/uiTexts';
 
 interface BattleSettingsMenuProps {
   /** Changes whenever the chapter changes or a full-screen modal opens or closes; the menu closes. */
@@ -205,9 +206,9 @@ export const BattleSettingsMenu: React.FC<BattleSettingsMenuProps> = (props) => 
                 boxSizing: 'border-box',
               }}
             >
-              <option value="chapter_01">🗺️ Chapter 1: Marth Embarks (30x13)</option>
-              <option value="chapter_02">🗺️ Chapter 2: The Pirates of Galder (30x15)</option>
-              <option value="chapter_03">🗺️ Chapter 3: The Devil Mountain (30x20)</option>
+              <option value="chapter_01">{UI_TEXTS.settings_chapter_01}</option>
+              <option value="chapter_02">{UI_TEXTS.settings_chapter_02}</option>
+              <option value="chapter_03">{UI_TEXTS.settings_chapter_03}</option>
               <option value="test_chapter_01">🧪 Test Map (8x8)</option>
             </select>
             <span style={{ fontSize: '13px', color: DS_COLORS.muted }}>
@@ -251,7 +252,7 @@ export const BattleSettingsMenu: React.FC<BattleSettingsMenuProps> = (props) => 
               <button onClick={navigate(props.onSaveFiles)} title="Manage save slots" style={navButtonStyle(false)}>
                 📁 Manage Saves
               </button>
-              <button onClick={navigate(props.onWorldMap)} title="View Continent of Archanea World Map" style={navButtonStyle(false)}>
+              <button onClick={navigate(props.onWorldMap)} title={UI_TEXTS.world_map_button} style={navButtonStyle(false)}>
                 🗺️ World Map
               </button>
               <button onClick={navigate(props.onTitle)} title="Title Screen & Main Menu" style={{ ...navButtonStyle(false), gridColumn: '1 / -1' }}>
