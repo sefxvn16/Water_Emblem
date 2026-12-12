@@ -68,7 +68,7 @@ Quy tắc bắt buộc:
 
 ### Stack
 
-TypeScript strict, React hooks, Three.js, Vite, Howler.js, IndexedDB qua Dexie, Vitest, Playwright. XState v5 có trong dependency nhưng chưa được dùng; dùng cho vòng lượt hay gỡ bỏ do chủ dự án quyết định. Đường đi dùng thuật toán grid tự viết. Asset 3D dùng GLB; âm thanh ưu tiên OGG, có MP3 khi cần cho Safari. Không đổi stack hoặc thêm dependency khi chưa được chủ dự án duyệt.
+TypeScript strict, React hooks, Three.js, Vite, Howler.js, IndexedDB qua Dexie, Vitest, Playwright. XState v5 chạy vòng phase (Player Phase ↔ Enemy Phase) trong `src/core/turn/turnMachine.ts`; `TurnManager` gửi sự kiện vào máy đó (chủ dự án chọn dùng XState ngày 2026-12-12, PLAN mục 59). Đường đi dùng thuật toán grid tự viết. Asset 3D dùng GLB; âm thanh ưu tiên OGG, có MP3 khi cần cho Safari. Không đổi stack hoặc thêm dependency khi chưa được chủ dự án duyệt.
 
 ### Dữ liệu
 

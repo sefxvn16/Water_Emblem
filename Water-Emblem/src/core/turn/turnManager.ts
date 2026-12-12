@@ -1,6 +1,8 @@
+import { createActor, type ActorRefFrom } from 'xstate';
 import { Position, GridUnit, MoveTileResult } from '../grid/types';
+import { turnMachine, type GamePhase, type TurnContext, type TurnMachineEvent } from './turnMachine';
 
-export type GamePhase = 'player_phase' | 'enemy_phase';
+export type { GamePhase } from './turnMachine';
 
 export interface TurnState {
   turnNumber: number;
@@ -19,149 +21,95 @@ export type TurnEvent =
   | { type: 'END_ENEMY_PHASE' };
 
 /**
- * Turn/phase state holder (PLAN item 133: pure core).
+ * Turn/phase state holder (PLAN item 133: pure core; PLAN item 59: runs on XState).
  *
- * No method writes into a unit object it was given. A change replaces the
- * affected unit with a new object inside a new units array and a new state
- * object; unchanged units are shared. Callers read the result via getState()
- * and adopt the new unit objects into their own state.
+ * The phase loop lives in {@link turnMachine}; this class keeps the method API the
+ * app already uses and sends the matching event to one actor. No method writes into
+ * a unit object it was given: a change replaces the affected unit with a new object
+ * inside a new units array and a new state object; unchanged units are shared.
+ * A command that does not fit the current phase is ignored by the machine and the
+ * method returns false.
  */
 export class TurnManager {
-  private state: TurnState;
-  // PLAN item 138 (owner 2026-11-19): the player phase ends automatically
-  // only when this is on; default off — End Turn is pressed manually.
-  private autoEndTurn = false;
-
-  setAutoEndTurn(enabled: boolean): void {
-    this.autoEndTurn = enabled;
-  }
+  private readonly actor: ActorRefFrom<typeof turnMachine>;
+  private cachedContext: TurnContext | null = null;
+  private cachedState: TurnState | null = null;
 
   constructor(initialUnits: GridUnit[]) {
-    this.state = {
-      turnNumber: 1,
-      activePhase: 'player_phase',
-      selectedUnitId: null,
-      reachableTiles: null,
-      units: initialUnits,
-    };
+    this.actor = createActor(turnMachine, { input: { units: initialUnits } });
+    this.actor.start();
+  }
+
+  private context(): TurnContext {
+    return this.actor.getSnapshot().context;
+  }
+
+  /** Sends one event and reports whether the machine accepted it (its context changed). */
+  private send(event: TurnMachineEvent): boolean {
+    const before = this.context();
+    this.actor.send(event);
+    return this.context() !== before;
+  }
+
+  setAutoEndTurn(enabled: boolean): void {
+    this.send({ type: 'SET_AUTO_END_TURN', enabled });
   }
 
   getState(): Readonly<TurnState> {
-    return this.state;
+    const ctx = this.context();
+    if (ctx !== this.cachedContext || !this.cachedState) {
+      const { autoEndTurn: _autoEndTurn, ...state } = ctx;
+      this.cachedContext = ctx;
+      this.cachedState = state;
+    }
+    return this.cachedState;
+  }
+
+  /** The machine's own state value; always equal to getState().activePhase. */
+  getPhase(): GamePhase {
+    return this.actor.getSnapshot().value as GamePhase;
   }
 
   getSelectedUnit(): GridUnit | undefined {
-    if (!this.state.selectedUnitId) return undefined;
-    return this.state.units.find((u) => u.id === this.state.selectedUnitId);
+    const ctx = this.context();
+    if (!ctx.selectedUnitId) return undefined;
+    return ctx.units.find((u) => u.id === ctx.selectedUnitId);
   }
 
   replaceUnits(units: GridUnit[]): void {
-    this.state = { ...this.state, units };
+    this.send({ type: 'REPLACE_UNITS', units });
   }
 
   restoreState(snapshot: Pick<TurnState, 'turnNumber' | 'activePhase'>, units: GridUnit[]): void {
-    this.state = {
-      turnNumber: snapshot.turnNumber,
-      activePhase: snapshot.activePhase,
-      selectedUnitId: null,
-      reachableTiles: null,
-      // Restored units are new objects, never the caller's references.
-      units: units.map((u) => ({ ...u, position: { ...u.position } })),
-    };
+    this.send({ type: 'RESTORE', turnNumber: snapshot.turnNumber, activePhase: snapshot.activePhase, units });
   }
 
   selectUnit(unitId: string, reachableTiles: Map<string, MoveTileResult>): boolean {
-    if (this.state.activePhase !== 'player_phase') {
-      return false;
-    }
-
-    const unit = this.state.units.find((u) => u.id === unitId);
-    if (!unit || unit.faction !== 'player' || unit.isDead || unit.hasActed) {
-      return false;
-    }
-
-    this.state = { ...this.state, selectedUnitId: unitId, reachableTiles };
-    return true;
+    return this.send({ type: 'SELECT_UNIT', unitId, reachableTiles });
   }
 
   cancelSelect(): void {
-    this.state = { ...this.state, selectedUnitId: null, reachableTiles: null };
+    this.send({ type: 'CANCEL_SELECT' });
   }
 
   moveSelectedUnit(targetPos: Position): boolean {
-    if (!this.state.selectedUnitId || !this.state.reachableTiles) {
-      return false;
-    }
-
-    const key = `${targetPos.x},${targetPos.y}`;
-    const moveData = this.state.reachableTiles.get(key);
-    if (!moveData) {
-      return false;
-    }
-
-    const unit = this.getSelectedUnit();
-    if (!unit) {
-      return false;
-    }
-
-    // Di chuyển đơn vị đến ô mới (object mới, không sửa object cũ)
-    this.state = {
-      ...this.state,
-      units: this.state.units.map((u) => (u.id === unit.id ? { ...u, position: { ...targetPos } } : u)),
-    };
-    return true;
+    return this.send({ type: 'MOVE_UNIT', targetPos });
   }
 
+  /** Marks the selected unit as having acted; with Auto End Turn on (PLAN 138) the last one ends the player phase. */
   waitSelectedUnit(): boolean {
-    const unit = this.getSelectedUnit();
-    if (!unit) {
-      return false;
-    }
-
-    this.state = {
-      ...this.state,
-      units: this.state.units.map((u) => (u.id === unit.id ? { ...u, hasActed: true } : u)),
-      selectedUnitId: null,
-      reachableTiles: null,
-    };
-
-    // Tự động kiểm tra nếu tất cả player units đã hành động -> chuyển phase
-    this.checkAutoPhaseEnd();
-    return true;
+    return this.send({ type: 'WAIT_UNIT' });
   }
 
   checkAutoPhaseEnd(): void {
-    if (!this.autoEndTurn) return;
-    if (this.state.activePhase === 'player_phase') {
-      const activePlayerUnits = this.state.units.filter(
-        (u) => u.faction === 'player' && !u.isDead && !u.hasActed
-      );
-      if (activePlayerUnits.length === 0) {
-        this.switchPhase('enemy_phase');
-      }
-    }
+    this.send({ type: 'CHECK_AUTO_END' });
   }
 
+  /**
+   * Moves to the given phase. Only player → enemy (End Turn) and enemy → player
+   * (next turn) exist; asking for the phase already active changes nothing.
+   */
   switchPhase(newPhase: GamePhase): void {
-    const units = this.state.units.map((u) => {
-      if (newPhase === 'player_phase' && u.faction === 'player' && !u.isDead) {
-        // Reset trạng thái hành động của phe người chơi
-        return { ...u, hasActed: false, hasTraded: false, hasStored: false };
-      }
-      if (newPhase === 'enemy_phase' && u.faction === 'enemy' && !u.isDead) {
-        // Reset trạng thái hành động của phe địch
-        return { ...u, hasActed: false };
-      }
-      return u;
-    });
-
-    this.state = {
-      ...this.state,
-      activePhase: newPhase,
-      selectedUnitId: null,
-      reachableTiles: null,
-      turnNumber: newPhase === 'player_phase' ? this.state.turnNumber + 1 : this.state.turnNumber,
-      units,
-    };
+    this.send(newPhase === 'enemy_phase' ? { type: 'END_PLAYER_PHASE' } : { type: 'END_ENEMY_PHASE' });
   }
 }

@@ -97,8 +97,8 @@ Mỗi mục trong giai đoạn này giữ nguyên hành vi game: trước và sa
   - Kiểm bởi: tôi
 
 - [ ] 59. Quyết định dùng hay gỡ XState.
-  - Tiêu chí xong: Chủ dự án chọn; nếu dùng thì vòng phase/lượt chạy qua một machine có test; nếu gỡ thì bỏ khỏi `package.json` và `AGENTS.md`.
-  - Kết quả: CHỜ NGƯỜI DÙNG: Đề xuất dùng XState cho vòng phase (chọn quân → di chuyển → hành động → lượt địch), vì đúng stack đã chốt và chặn được lỗi kẹt phase. Đồng ý không?
+  - Tiêu chí xong: Chủ dự án chọn; nếu dùng thì vòng phase/lượt chạy qua một machine có test; nếu gỡ thì bỏ khỏi `package.json` và `AGENTS.md`. test: Water-Emblem/tests/core/turnMachine.test.ts > vòng phase chạy qua máy trạng thái XState và lệnh sai phase bị bỏ qua
+  - Kết quả: ĐANG LÀM: Chủ dự án chọn dùng XState ngày 2026-12-12 (trả lời "Đồng ý" cho đề xuất ở mục này). Nhánh `cs/59-xstate-phase` từ `main` `22c7c57`. File mới `src/core/turn/turnMachine.ts`: máy XState v5 hai trạng thái `player_phase` và `enemy_phase`; chọn, đi, chờ, kết thúc lượt chỉ khai báo ở `player_phase`, `END_ENEMY_PHASE` chỉ ở `enemy_phase`, nên lệnh sai phase bị bỏ qua thay vì làm hỏng lượt (trước đây gọi `switchPhase('player_phase')` hai lần sẽ nhảy qua một lượt; nay test kiểm là không). `TurnManager` giữ nguyên các hàm cũ, mỗi hàm gửi một sự kiện vào một actor và trả `false` khi máy không nhận; thêm `getPhase()`. Lựa chọn kỹ thuật (tự quyết theo lệnh "làm 1 lèo"): giữ API `TurnManager` để không phải sửa app và test cũ; máy chỉ quản phase, chưa tách bước chọn quân → di chuyển → hành động thành trạng thái con vì app còn giữ bước đó trong state React (`moveCommitted`, `pendingMovePos`), làm tiếp khi cần. Không đổi luật hay số. 5 unit test mới; đã kiểm test chính đỏ trên `TurnManager` cũ (2 test fail) và xanh trên bản mới. `AGENTS.md` sửa dòng stack. Kiểm cục bộ: Vitest 66 file/395 test PASS, `tsc --noEmit` strict PASS, build PASS, Guard, Scope, Audit PASS; e2e chạy trên CI.
   - Kiểm bởi: người dùng
 
 - [x] 60. Thay bot e2e bằng kịch bản cố định.
