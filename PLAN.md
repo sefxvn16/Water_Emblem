@@ -868,6 +868,11 @@ Mỗi cơ chế phải được chốt luật trong `Game_Design/battle.md` ho�
   - Tiêu chí xong: test: Water-Emblem/tests/core/customStage.test.ts > màn tự nhập được thêm vào bảng chương để game mở ngay
   - Kết quả: ĐANG LÀM: 2026-12-12 trên nhánh `cs/181-play-stage` (xếp trên `cs/180-stage-editor`, chưa gộp). Nút Chơi thử (chỉ bật khi màn hợp lệ) lưu màn vào localStorage và mở thẻ mới `/?play-stage`; lúc khởi động `src/core/data/customStage.ts` kiểm màn bằng `parseStagePackage`, thêm vào bảng chương/bản đồ/hội thoại của trang đó và game mở thẳng vào màn. Mã màn trùng chương có sẵn bị từ chối. Định dạng màn thêm trường `dialogues` không bắt buộc (cùng dạng `data/dialogues/*.json`); thiếu thì game tạo một câu mở đầu từ mô tả điều kiện thắng. Giới hạn: lưu game trong màn tự nhập không nạp lại được ở phiên sau (màn không nằm trong dữ liệu game); thắng xong chỉ có nút chơi lại. Test mới: 2 ca Vitest và `tests/browser/stagePlay.spec.ts` (chạy trên CI).
   - Kiểm bởi: tôi
+- [ ] 182. Lối vào trình sửa màn từ màn hình tiêu đề, để không phải gõ `/?editor`.
+  - Nguồn: Chủ 2026-12-12 hỏi "công cụ thì vào đâu để chỉnh? phải có trang quản trị chứ?".
+  - Tiêu chí xong: test: Water-Emblem/tests/core/customStage.test.ts > màn hình tiêu đề có lối vào trình sửa màn
+  - Kết quả: ĐANG LÀM: 2026-12-12 trên nhánh `cs/181-play-stage` (chưa gộp). Thêm nút "TRÌNH SỬA MÀN (STAGE EDITOR)" ở cuối màn hình tiêu đề, mở `/?editor`. Test Vitest và một ca trong `tests/browser/stagePlay.spec.ts`.
+  - Kiểm bởi: tôi
 
 ## Lịch sử: mục 1–45 (do các phiên trước ghi)
 

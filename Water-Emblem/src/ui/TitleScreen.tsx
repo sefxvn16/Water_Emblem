@@ -258,6 +258,30 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
           <span>🎮</span>
           <span>RESUME BATTLE</span>
         </button>
+
+        {/* PLAN item 182: visible way into the stage editor, so nobody has to type /?editor. */}
+        <a
+          href="/?editor"
+          onClick={() => soundManager.playSfx('select')}
+          style={{
+            padding: '12px 24px',
+            backgroundColor: '#0f172a',
+            border: '1px dashed #eab308',
+            borderRadius: '10px',
+            color: '#fde047',
+            fontWeight: 'bold',
+            fontSize: '14px',
+            textDecoration: 'none',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '8px',
+            minHeight: '44px',
+          }}
+        >
+          <span>🛠️</span>
+          <span>TRÌNH SỬA MÀN (STAGE EDITOR)</span>
+        </a>
       </div>
 
       {/* Footer Info */}

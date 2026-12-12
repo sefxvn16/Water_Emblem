@@ -3,7 +3,8 @@
   "plan_items": [
     179,
     180,
-    181
+    181,
+    182
   ],
   "declared_by": "claude",
   "declared_at": "2026-12-12",
@@ -23,6 +24,7 @@
     "Water-Emblem/src/core/data/customStage.ts",
     "Water-Emblem/src/app/useChapterLoading.ts",
     "Water-Emblem/tests/core/customStage.test.ts",
-    "Water-Emblem/tests/browser/stagePlay.spec.ts"
+    "Water-Emblem/tests/browser/stagePlay.spec.ts",
+    "Water-Emblem/src/ui/TitleScreen.tsx"
   ]
 }

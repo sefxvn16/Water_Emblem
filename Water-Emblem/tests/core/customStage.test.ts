@@ -22,3 +22,18 @@ describe('playing a hand-made stage (PLAN item 181)', () => {
     expect(chapters.chapter_01?.name).not.toBe(sample.chapter.name);
   });
 });
+
+describe('stage editor entry point (PLAN item 182)', () => {
+  it('màn hình tiêu đề có lối vào trình sửa màn', async () => {
+    const { renderToString } = await import('react-dom/server');
+    const React = await import('react');
+    const { TitleScreen } = await import('../../src/ui/TitleScreen');
+    const noop = () => {};
+    const html = renderToString(React.createElement(TitleScreen, {
+      onStartNewGame: noop, onOpenSaveSlots: noop, onOpenWorldMap: noop, onContinueGame: noop,
+      isMuted: true, onToggleMute: noop, difficulty: 'normal', onDifficultyChange: noop,
+    } as never));
+    expect(html).toContain('href="/?editor"');
+    expect(html).toContain('TRÌNH SỬA MÀN');
+  });
+});
