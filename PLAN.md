@@ -92,8 +92,8 @@ Mỗi mục trong giai đoạn này giữ nguyên hành vi game: trước và sa
   - Kiểm bởi: subagent
 
 - [ ] 58. Làm sạch kiểu và kiểm dữ liệu khi nạp.
-  - Tiêu chí xong: `grep` không còn `any` trong `src/`; JSON chương, bản đồ, hội thoại được kiểm khi nạp, không dùng `as` để ép kiểu dữ liệu chưa kiểm; build strict PASS.
-  - Kết quả: CHỜ NGƯỜI DÙNG: Làm sau mục 56.
+  - Tiêu chí xong: `grep` không còn `any` trong `src/`; JSON chương, bản đồ, hội thoại được kiểm khi nạp, không dùng `as` để ép kiểu dữ liệu chưa kiểm; build strict PASS. test: Water-Emblem/tests/core/dataLoading.test.ts > src không còn kiểu any và không ép kiểu bản đồ hay hội thoại bằng as
+  - Kết quả: ĐANG LÀM: Nhánh `cs/58-types-and-data-checks` (tách từ `cs/55-player-actions-core`). File mới `src/core/data/loadData.ts` có `parseMapData` và `parseChapterDialogues` (nhận `unknown`, báo lỗi nêu đúng trường, trả bản sao có kiểu); bản đồ nạp trong `chapterData.ts` (`chapterMaps`, `defaultMap`), hội thoại nạp ở `src/core/data/dialogues.ts`; `App.tsx` không còn import JSON bản đồ/hội thoại và không còn `as MapData`/`as ChapterDialogueData`. JSON chương vẫn do `loadChapterData` kiểm như trước. Bỏ hết kiểu `any` trong `src/` (`decision.ts`, `combatResolution.ts`, `enemyTurnSimulation.ts`, `saveLoad.ts`, `SaveSlotsModal.tsx`, `App.tsx`); chữ "any" chỉ còn trong chú thích tiếng Anh, nên test quét mã sau khi bỏ chú thích và chuỗi thay vì `grep` thô (đã thử chèn một `any` thì test đỏ). Còn ngoài phạm vi mục này: `items.json`, `classes.json`, `skills.json`, `characters.json` vẫn ép kiểu bằng `as` khi nạp, chưa có bộ kiểm riêng. Kiểm cục bộ: Vitest 64 file/388 test PASS, `tsc --noEmit` strict PASS, build PASS; e2e chỉ chạy trên CI.
   - Kiểm bởi: tôi
 
 - [ ] 59. Quyết định dùng hay gỡ XState.

@@ -193,7 +193,7 @@ export function evaluateAITurn(
             const healAmount = Math.min(rawHeal, allyStats.maxHp - allyStats.hp);
             if (healAmount <= 0) continue;
 
-            const weights = balanceConfig.aiWeights as any;
+            const weights = balanceConfig.aiWeights;
             let staffScore = (weights.healStaffBaseScore ?? 40) + healAmount * (weights.healPerHpWeight ?? 2);
             if (allyStats.hp <= allyStats.maxHp * (weights.lowHpThreshold ?? 0.4)) {
               staffScore += (weights.lowHpTargetBonus ?? 15) * 2;
@@ -263,7 +263,7 @@ export function evaluateAITurn(
             } : undefined
           );
 
-          const weights = balanceConfig.aiWeights as any;
+          const weights = balanceConfig.aiWeights;
           let score = 0;
 
           const rngMode = balanceConfig.rngMode as '1RN' | '2RN';

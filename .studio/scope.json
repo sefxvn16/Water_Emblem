@@ -1,8 +1,9 @@
 {
-  "task_id": "55-player-actions-core",
+  "task_id": "58-types-and-data-checks",
   "plan_items": [
     54,
     55,
+    58,
     178
   ],
   "declared_by": "claude",
@@ -14,6 +15,14 @@
     "Water-Emblem/src/core/simulation/enemyTurnSimulation.ts",
     "Water-Emblem/tests/core/enemyPhase.test.ts",
     "Water-Emblem/src/core/turn/playerActions.ts",
-    "Water-Emblem/tests/core/playerActions.test.ts"
+    "Water-Emblem/tests/core/playerActions.test.ts",
+    "Water-Emblem/src/core/ai/decision.ts",
+    "Water-Emblem/src/core/combat/combatResolution.ts",
+    "Water-Emblem/src/core/data/chapterData.ts",
+    "Water-Emblem/src/core/data/dialogues.ts",
+    "Water-Emblem/src/core/data/loadData.ts",
+    "Water-Emblem/src/storage/saveLoad.ts",
+    "Water-Emblem/src/ui/SaveSlotsModal.tsx",
+    "Water-Emblem/tests/core/dataLoading.test.ts"
   ]
 }

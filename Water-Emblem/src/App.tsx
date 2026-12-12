@@ -1,17 +1,10 @@
 ﻿import React, { useState, useMemo, useEffect, useRef } from 'react';
-import talysMapRaw from '../data/maps/chapter_01_talys.json' with { type: 'json' };
-import galderMapRaw from '../data/maps/chapter_02_galder.json' with { type: 'json' };
-import devilMountainMapRaw from '../data/maps/chapter_03_devil_mountain.json' with { type: 'json' };
-import testMapRaw from '../data/maps/test_map_01.json' with { type: 'json' };
-import ch01Dialogues from '../data/dialogues/chapter_01_dialogues.json' with { type: 'json' };
-import ch02Dialogues from '../data/dialogues/chapter_02_dialogues.json' with { type: 'json' };
-import ch03Dialogues from '../data/dialogues/chapter_03_dialogues.json' with { type: 'json' };
 import itemsJson from '../data/items.json' with { type: 'json' };
 
 const ITEM_BY_ID = new Map((itemsJson.items as ItemDefinition[]).map((item) => [item.id, item]));
 import { defaultTerrainRegistry, getElevation } from './core/grid/terrain';
 import { calculateMovementRange } from './core/grid/pathfinding';
-import { MapData, Position } from './core/grid/types';
+import { Position } from './core/grid/types';
 import { TurnManager } from './core/turn/turnManager';
 import { CombatForecast, type ItemDefinition } from './core/combat/types';
 import { calculateCombatForecast, getManhattanDistance } from './core/combat/calculator';
@@ -48,7 +41,8 @@ import { eventLogLines, villageRewardText } from './ui/eventLog';
 import { evaluateChapterOutcome } from './core/chapter/types';
 import { carryUnitsToChapter, placeDeployedUnits } from './core/chapter/transition';
 import { saveGameState, loadGameState, buildNewGameSnapshot, type SaveGameData } from './storage/saveLoad';
-import { chapters, chapter01Data, ExtendedUnitState } from './core/data/chapterData';
+import { chapters, chapter01Data, chapterMaps, defaultMap, ExtendedUnitState } from './core/data/chapterData';
+import { chapterDialogues, defaultDialogues } from './core/data/dialogues';
 import { getAttackRange, getClassDefinition, reclassUnit, skillIdsOf } from './core/class/classRules';
 import { soundManager } from './audio/soundManager';
 import { TitleScreen } from './ui/TitleScreen';
@@ -89,31 +83,11 @@ import { CombatResultPopup } from './ui/CombatResultPopup';
 import { buildCombatPopup, type CombatPopupData } from './ui/combatPopupData';
 import { adoptTurnUnits, promotePlayerUnit, resolvePlayerAttack, toggleMounted, useHealingItem } from './core/turn/playerActions';
 
-const chapterMaps: Record<string, MapData> = {
-  chapter_01: talysMapRaw as MapData,
-  chapter_02: galderMapRaw as MapData,
-  chapter_03: devilMountainMapRaw as MapData,
-  test_chapter_01: testMapRaw as MapData,
-};
-
-interface ChapterDialogueData {
-  chapterId: string;
-  opening: DialogueLine[];
-  villages?: Record<string, DialogueLine[]>;
-  ending: DialogueLine[];
-}
-
-const chapterDialogues: Record<string, ChapterDialogueData> = {
-  chapter_01: ch01Dialogues as ChapterDialogueData,
-  chapter_02: ch02Dialogues as ChapterDialogueData,
-  chapter_03: ch03Dialogues as ChapterDialogueData,
-};
-
 export const App: React.FC = () => {
   const [currentChapterId, setCurrentChapterId] = useState<string>('chapter_01');
   const currentChapter = chapters[currentChapterId] ?? chapter01Data;
-  const mapData = chapterMaps[currentChapterId] ?? (talysMapRaw as MapData);
-  const currentDialogues = chapterDialogues[currentChapterId] ?? (ch01Dialogues as ChapterDialogueData);
+  const mapData = chapterMaps[currentChapterId] ?? defaultMap;
+  const currentDialogues = chapterDialogues[currentChapterId] ?? defaultDialogues;
   const chapterObjective = currentChapter.objective;
   const lordName = currentChapter.units.find(({ unit }) => unit.id === currentChapter.lordUnitId)?.unit.name ?? 'The lord';
 
@@ -291,11 +265,8 @@ export const App: React.FC = () => {
   }, [activeScreen, showStoryIntro, showPreparation, chapterOutcome, turnState.activePhase]);
 
   useEffect(() => {
-    (window as any).__WATER_EMBLEM_STATE__ = {
-      extendedUnits,
-      turnState,
-      currentChapterId,
-    };
+    // Read by the browser tests.
+    Object.assign(window, { __WATER_EMBLEM_STATE__: { extendedUnits, turnState, currentChapterId } });
   }, [extendedUnits, turnState, currentChapterId]);
 
   const loadChapter = (chapterId: string, carryoverUnits?: readonly ExtendedUnitState[]) => {

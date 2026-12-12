@@ -364,18 +364,22 @@ export async function saveGameState(snapshot: GameSnapshot, slot: SaveSlotId = S
   }
 }
 
+function timestampOf(value: unknown): number {
+  return isRecord(value) && typeof value.timestamp === 'number' ? value.timestamp : 0;
+}
+
 export async function loadGameState(slot: SaveSlotId = SAVE_SLOT): Promise<SaveGameData | null> {
   try {
     let record: unknown = await database.saves.get(slot);
     // Giữ đồng bộ hai chiều giữa slot1 và main cho khả năng tương thích ngược
     if (slot === 'slot1') {
       const mainRecord = await database.saves.get(SAVE_SLOT);
-      if (mainRecord && (!record || (mainRecord.timestamp ?? 0) >= ((record as any)?.timestamp ?? 0))) {
+      if (mainRecord && (!record || (mainRecord.timestamp ?? 0) >= timestampOf(record))) {
         record = mainRecord;
       }
     } else if (slot === SAVE_SLOT) {
       const slot1Record = await database.saves.get('slot1');
-      if (slot1Record && (!record || (slot1Record.timestamp ?? 0) >= ((record as any)?.timestamp ?? 0))) {
+      if (slot1Record && (!record || (slot1Record.timestamp ?? 0) >= timestampOf(record))) {
         record = slot1Record;
       }
     }

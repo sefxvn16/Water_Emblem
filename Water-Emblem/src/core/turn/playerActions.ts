@@ -1,4 +1,4 @@
-import type { ExtendedUnitState } from '../data/chapterData';
+import type { ChapterData, ExtendedUnitState } from '../data/chapterData';
 import type { GridUnit } from '../grid/types';
 import type { CombatForecast, CombatResult, ItemDefinition } from '../combat/types';
 import type { SeededRNG } from '../combat/rng';
@@ -38,8 +38,7 @@ export interface PlayerAttackInput {
   readonly rng: SeededRNG;
   readonly itemById: ReadonlyMap<string, ItemDefinition>;
   readonly items: readonly ItemDefinition[];
-  // Same loose chapter type resolveCombatConsequences takes.
-  readonly chapter: Parameters<typeof resolveCombatConsequences>[0]['chapter'];
+  readonly chapter: ChapterData;
   readonly dialogues: DialogueTable;
   readonly gold: number;
   readonly villageStates: Record<string, VillageState>;

@@ -14,6 +14,7 @@ import type { ChapterObjective } from '../chapter/types';
 import type { ItemDefinition, UnitCombatStats } from '../combat/types';
 import type { GridUnit, MapData, MoveType, Position, UnitFaction, WeaponRank } from '../grid/types';
 import { initialSupportPoints } from '../combat/support';
+import { parseMapData } from './loadData';
 import { SKILLS } from '../combat/skills';
 
 export interface InventoryEntry {
@@ -583,27 +584,42 @@ export function loadChapterData(
   return { id, name, mapId, lordUnitId, objective, units, optionalUnits, recruitments, carryoverUnitIds, deploymentSlots, villages, chests, doors, reinforcements, seizeReward };
 }
 
+// Maps are checked when loaded (PLAN item 58).
+const talysMap = parseMapData(talysMapJson, 'maps/chapter_01_talys');
+const galderMap = parseMapData(galderMapJson, 'maps/chapter_02_galder');
+const devilMountainMap = parseMapData(devilMountainMapJson, 'maps/chapter_03_devil_mountain');
+const testMap = parseMapData(testMapJson, 'maps/test_map_01');
+
+/** Maps by chapter id. */
+export const chapterMaps: Readonly<Record<string, MapData>> = {
+  chapter_01: talysMap,
+  chapter_02: galderMap,
+  chapter_03: devilMountainMap,
+  test_chapter_01: testMap,
+};
+export const defaultMap = talysMap;
+
 export const chapter01Data = loadChapterData(
   talysChapterJson,
-  talysMapJson as MapData,
+  talysMap,
   itemsJson.items as ItemDefinition[],
 );
 
 export const chapter02Data = loadChapterData(
   galderChapterJson,
-  galderMapJson as MapData,
+  galderMap,
   itemsJson.items as ItemDefinition[],
 );
 
 export const chapter03Data = loadChapterData(
   devilMountainChapterJson,
-  devilMountainMapJson as MapData,
+  devilMountainMap,
   itemsJson.items as ItemDefinition[],
 );
 
 export const testChapter01Data = loadChapterData(
   testChapterJson,
-  testMapJson as MapData,
+  testMap,
   itemsJson.items as ItemDefinition[],
 );
 
