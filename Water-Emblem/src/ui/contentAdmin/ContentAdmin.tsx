@@ -1,14 +1,21 @@
-// Content admin page, opened with `/?admin` or from the title screen (PLAN
-// item 183). Changes names and pictures without touching code: the result is a
-// content pack, saved in this browser and exported as a file for the repo.
-import React, { useMemo, useState } from 'react';
+// Content admin page at `/admin` (PLAN items 183, 210). Changes names, pictures and numbers
+// without touching code. On the hosted site the result is saved on the server (Cloudflare KV)
+// and every device gets it; with no server (local dev) it is saved in this browser only.
+import React, { useEffect, useMemo, useState } from 'react';
 import {
-  checkContentPack, countContentChanges, emptyContentPack, replaceInDialogues, setContentValue,
+  checkContentPack, countContentChanges, emptyContentPack, mergeContentPacks, replaceInDialogues, setContentValue,
   type ContentPack, type ContentSection,
 } from '../../core/content/contentPack';
 import {
-  CONTENT_STORAGE_KEY, activeContentPack, contentBase, contentBootProblem, defaultContentPack,
+  CONTENT_STORAGE_KEY, TUNING_STORAGE_KEY, activeContentPack, activeTuningPack, browserContentPack, contentBase,
+  contentBootProblem, defaultContentPack, tuningBase,
 } from '../../content/contentBoot';
+import {
+  checkTuningPack, countTuningChanges, emptyTuningPack, setTuningValue, type TuningPack, type TuningSection,
+} from '../../core/content/tuningPack';
+import { checkAdminPack, makeAdminPack } from '../../core/content/adminPack';
+import { TUNING_GROUPS, TuningTable, type ChangeNumber } from './TuningFields';
+import { loadServerRecord, restoreServerRecord, saveServerRecord, type SaveResult } from './adminServer';
 import { DS_COLORS } from '../designSystem';
 import { downloadText } from '../stageEditor/stageEditorData';
 import { SectionTable, type ChangeValue } from './ContentFields';
@@ -20,6 +27,8 @@ interface Tab {
   /** Rows are "chapterId/…": pick a chapter first. */
   readonly byChapter?: boolean;
   readonly hint?: string;
+  /** A numbers tab: the tuning section it shows. */
+  readonly tuning?: TuningSection;
 }
 
 const TABS: readonly Tab[] = [
@@ -33,7 +42,20 @@ const TABS: readonly Tab[] = [
   { id: 'speakers', label: 'Người nói', sections: ['speakers'], hint: 'Đổi một tên người nói trong mọi lời thoại.' },
   { id: 'dialogues', label: 'Hội thoại', sections: ['dialogues'], byChapter: true },
   { id: 'world', label: 'Bản đồ thế giới', sections: ['regions', 'images'] },
+  { id: 'n-characters', label: 'Chỉ số nhân vật', sections: ['characters'], tuning: 'characters' },
+  { id: 'n-classes', label: 'Chỉ số lớp', sections: ['classes'], tuning: 'classes' },
+  { id: 'n-items', label: 'Chỉ số vũ khí', sections: ['items'], tuning: 'items' },
+  { id: 'n-terrains', label: 'Chỉ số địa hình', sections: ['terrains'], tuning: 'terrains' },
 ];
+
+/** Where saves go: the hosted site's server, or (no server) this browser. */
+type Storage =
+  | { readonly kind: 'loading' }
+  | { readonly kind: 'browser' }
+  | { readonly kind: 'server'; readonly updatedAt: string | null; readonly updatedBy: string | null; readonly hasPrevious: boolean; readonly email: string };
+
+const fetcher = (input: string, init?: RequestInit) => window.fetch(input, init);
+const oldBrowserPack = browserContentPack;
 
 const panel: React.CSSProperties = { background: DS_COLORS.secondaryBg, border: `1px solid ${DS_COLORS.secondaryBorder}`, borderRadius: 6, padding: 10, display: 'flex', flexDirection: 'column', gap: 6 };
 const SECTION_TITLES: Partial<Record<ContentSection, string>> = { chapters: 'Chương', maps: 'Bản đồ', regions: 'Vùng', images: 'Ảnh bản đồ' };
@@ -51,11 +73,55 @@ export default function ContentAdmin() {
   const [replacement, setReplacement] = useState('');
   const [message, setMessage] = useState<string | null>(contentBootProblem);
   const [dirty, setDirty] = useState(false);
+  const [tuning, setTuning] = useState<TuningPack>(activeTuningPack);
+  const [groupIndex, setGroupIndex] = useState(0);
+  const [storage, setStorage] = useState<Storage>({ kind: 'loading' });
+  const [busy, setBusy] = useState(false);
   const tab = TABS.find((entry) => entry.id === tabId) ?? TABS[0]!;
 
+  useEffect(() => {
+    void loadServerRecord(fetcher).then((record) => {
+      if (!record) {
+        setStorage({ kind: 'browser' });
+        return;
+      }
+      setStorage({ kind: 'server', updatedAt: record.updatedAt, updatedBy: record.updatedBy, hasPrevious: record.hasPrevious, email: record.email });
+      if (record.pack === null) {
+        setPack(defaultContentPack);
+        setTuning(emptyTuningPack());
+        return;
+      }
+      const checked = checkAdminPack(record.pack, { content: contentBase, tuning: tuningBase });
+      if (checked.ok) {
+        setPack(mergeContentPacks(defaultContentPack, checked.pack.content));
+        setTuning(checked.pack.tuning);
+      } else {
+        setMessage(`Bản trên máy chủ không đọc được (${checked.error}). Đang hiện gói mặc định.`);
+      }
+    });
+  }, []);
+
   const check = useMemo(() => checkContentPack(pack, contentBase), [pack]);
+  const tuningCheck = useMemo(() => checkTuningPack(tuning, tuningBase), [tuning]);
   const problems = useMemo(() => new Map(check.problems.map((p) => [`${p.section}|${p.id}|${p.field}`, p.message])), [check]);
-  const changes = countContentChanges(pack);
+  const tuningProblems = useMemo(() => new Map(tuningCheck.problems.map((p) => [`${p.section}|${p.id}|${p.field}`, p.message])), [tuningCheck]);
+  const changes = countContentChanges(pack) + countTuningChanges(tuning);
+  const allOk = check.ok && tuningCheck.ok;
+  const allProblems = [...check.problems, ...tuningCheck.problems];
+
+  const onNumber: ChangeNumber = (section, id, field, value) => {
+    setTuning((current) => setTuningValue(current, tuningBase, section, id, field, value));
+    setDirty(true);
+  };
+  const afterServer = (result: SaveResult, done: string) => {
+    if (!result.ok) {
+      setMessage(result.message);
+      return;
+    }
+    setStorage((current) => current.kind === 'server' ? { ...current, updatedAt: result.updatedAt, updatedBy: current.email, hasPrevious: result.hasPrevious } : current);
+    setDirty(false);
+    setMessage(done);
+  };
 
   const onChange: ChangeValue = (section, id, field, value) => {
     setPack((current) => setContentValue(current, contentBase, section, id, field, value));
@@ -67,20 +133,54 @@ export default function ContentAdmin() {
     setMessage(text);
   };
 
-  const save = () => {
-    if (!check.ok) return;
+  const save = async () => {
+    if (!allOk || storage.kind === 'loading') return;
+    if (storage.kind === 'server') {
+      setBusy(true);
+      const result = await saveServerRecord(fetcher, makeAdminPack(pack, tuning), storage.updatedAt);
+      setBusy(false);
+      afterServer(result, `Đã lưu ${changes} thay đổi lên máy chủ. Game trên mọi máy nhận bản này khi mở lại (có thể chậm tới 1 phút).`);
+      if (result.ok) {
+        window.localStorage.removeItem(CONTENT_STORAGE_KEY);
+        window.localStorage.removeItem(TUNING_STORAGE_KEY);
+      }
+      return;
+    }
     try {
       window.localStorage.setItem(CONTENT_STORAGE_KEY, JSON.stringify(pack));
+      if (countTuningChanges(tuning) > 0) window.localStorage.setItem(TUNING_STORAGE_KEY, JSON.stringify(tuning));
+      else window.localStorage.removeItem(TUNING_STORAGE_KEY);
       setDirty(false);
-      setMessage(`Đã lưu ${countContentChanges(pack)} thay đổi. Mở lại game để thấy.`);
+      setMessage(`Đã lưu ${changes} thay đổi. Mở lại game để thấy.`);
     } catch {
       setMessage('Bộ nhớ trình duyệt đầy, chưa lưu được. Hãy dùng ảnh nhỏ hơn hoặc bớt ảnh.');
     }
   };
 
+  const restore = async () => {
+    setBusy(true);
+    const result = await restoreServerRecord(fetcher);
+    setBusy(false);
+    if (result.ok) {
+      const checked = checkAdminPack(result.pack, { content: contentBase, tuning: tuningBase });
+      if (checked.ok) {
+        setPack(mergeContentPacks(defaultContentPack, checked.pack.content));
+        setTuning(checked.pack.tuning);
+      }
+    }
+    afterServer(result, 'Đã quay về bản lưu trước đó.');
+  };
+
   const importFile = async (file: File) => {
     try {
-      const result = checkContentPack(JSON.parse(await file.text()), contentBase);
+      const raw: unknown = JSON.parse(await file.text());
+      const whole = checkAdminPack(raw, { content: contentBase, tuning: tuningBase });
+      if (whole.ok) {
+        setTuning(whole.pack.tuning);
+        replacePack(whole.pack.content, `Đã nạp ${countContentChanges(whole.pack.content) + countTuningChanges(whole.pack.tuning)} thay đổi từ file. Bấm Lưu để dùng trong game.`);
+        return;
+      }
+      const result = checkContentPack(raw, contentBase);
       if (!result.ok) {
         const first = result.problems[0];
         setMessage(`Không nhập được file: ${result.error ?? `${first?.section} ${first?.id} ${first?.field}: ${first?.message}`}`);
@@ -108,25 +208,36 @@ export default function ContentAdmin() {
     <div style={{ minHeight: '100vh', background: DS_COLORS.navyDark, color: DS_COLORS.text, padding: 16, fontFamily: 'system-ui, sans-serif', display: 'flex', flexDirection: 'column', gap: 12 }}>
       <h1 style={{ margin: 0, fontSize: 22, color: DS_COLORS.goldText }}>Quản trị nội dung</h1>
       <p style={{ margin: 0, fontSize: 13, color: DS_COLORS.muted }}>
-        Đổi tên và hình ảnh mà không sửa code. Mã (cột Mã) không bao giờ đổi, nên bản lưu game cũ vẫn mở được.
-        Muốn mọi máy dùng chung: Xuất file rồi thay file <code>data/content/content_pack.json</code> trong repo bằng file đó.
+        Đổi tên, hình ảnh và chỉ số mà không sửa code. Mã (cột Mã) không bao giờ đổi, nên bản lưu game cũ vẫn mở được.
+      </p>
+      <p style={{ margin: 0, fontSize: 13 }} aria-label="Nơi lưu">
+        {storage.kind === 'loading' && 'Đang hỏi máy chủ…'}
+        {storage.kind === 'browser' && 'Không có máy chủ: thay đổi chỉ lưu trong trình duyệt này. Muốn mọi máy dùng chung tên và ảnh: Xuất file rồi thay data/content/content_pack.json trong repo.'}
+        {storage.kind === 'server' && `Lưu trên máy chủ, mọi máy dùng chung. ${storage.updatedAt ? `Lần lưu gần nhất: ${new Date(storage.updatedAt).toLocaleString('vi-VN')}${storage.updatedBy ? ` (${storage.updatedBy})` : ''}.` : 'Chưa có bản lưu nào trên máy chủ.'}`}
       </p>
 
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-        <button type="button" disabled={!check.ok} onClick={save}>Lưu</button>
+        <button type="button" disabled={!allOk || busy || storage.kind === 'loading'} onClick={() => void save()}>Lưu</button>
+        {storage.kind === 'server' && storage.hasPrevious && (
+          <button type="button" disabled={busy} onClick={() => void restore()}>Quay về bản lưu trước</button>
+        )}
+        {storage.kind === 'server' && oldBrowserPack && (
+          <button type="button" onClick={() => replacePack(mergeContentPacks(defaultContentPack, oldBrowserPack), 'Đã nạp bản cũ lưu trong trình duyệt này. Bấm Lưu để đưa lên máy chủ.')}>Nạp bản cũ trong trình duyệt</button>
+        )}
         <button type="button" onClick={() => downloadText('content_pack.json', `${JSON.stringify(pack, null, 2)}\n`)}>Xuất file</button>
+        <button type="button" onClick={() => downloadText('water_emblem_admin.json', `${JSON.stringify(makeAdminPack(pack, tuning), null, 2)}\n`)}>Xuất bản đầy đủ</button>
         <label style={{ fontSize: 13 }}>Nhập file
           <input type="file" accept="application/json,.json" aria-label="Nhập file gói nội dung"
             onChange={(e) => { const file = e.target.files?.[0]; e.target.value = ''; if (file) void importFile(file); }} />
         </label>
         <button type="button" onClick={() => replacePack(defaultContentPack, 'Đã về gói mặc định của repo. Bấm Lưu để dùng.')}>Về gói mặc định</button>
-        <button type="button" onClick={() => replacePack(emptyContentPack(), 'Đã bỏ mọi thay đổi (về tên và ảnh gốc). Bấm Lưu để dùng.')}>Bỏ mọi thay đổi</button>
+        <button type="button" onClick={() => { setTuning(emptyTuningPack()); replacePack(emptyContentPack(), 'Đã bỏ mọi thay đổi (về tên, ảnh và chỉ số gốc). Bấm Lưu để dùng.'); }}>Bỏ mọi thay đổi</button>
         <a href="/" style={{ color: DS_COLORS.goldText }}>Về game</a>
       </div>
 
-      <div role="status" style={{ ...panel, borderColor: check.ok ? DS_COLORS.hpRemaining : DS_COLORS.enemy }}>
-        <span>{check.ok ? `Hợp lệ · ${changes} thay đổi${dirty ? ' · chưa lưu' : ''}` : `Có ${check.problems.length} lỗi, sửa xong mới lưu được`}</span>
-        {!check.ok && check.problems.slice(0, 5).map((p) => (
+      <div role="status" style={{ ...panel, borderColor: allOk ? DS_COLORS.hpRemaining : DS_COLORS.enemy }}>
+        <span>{allOk ? `Hợp lệ · ${changes} thay đổi${dirty ? ' · chưa lưu' : ''}` : `Có ${allProblems.length} lỗi, sửa xong mới lưu được`}</span>
+        {!allOk && allProblems.slice(0, 5).map((p) => (
           <span key={`${p.section}|${p.id}|${p.field}`} style={{ color: DS_COLORS.enemy, fontSize: 13 }}>{p.section} · {p.id} · {p.field}: {p.message}</span>
         ))}
         {message && <span style={{ fontSize: 13 }}>{message}</span>}
@@ -135,7 +246,7 @@ export default function ContentAdmin() {
       <nav role="tablist" style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
         {TABS.map((entry) => (
           <button key={entry.id} type="button" role="tab" aria-selected={entry.id === tab.id}
-            onClick={() => { setTabId(entry.id); setQuery(''); }}
+            onClick={() => { setTabId(entry.id); setQuery(''); setGroupIndex(0); }}
             style={{ fontWeight: entry.id === tab.id ? 700 : 400 }}>{entry.label}</button>
         ))}
       </nav>
@@ -162,7 +273,24 @@ export default function ContentAdmin() {
             </>
           )}
         </div>
-        {tab.sections.map((section) => (
+        {tab.tuning && (
+          <div role="group" aria-label="Nhóm chỉ số" style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
+            {TUNING_GROUPS[tab.tuning].map((group, index) => (
+              <button key={group.label} type="button" aria-pressed={index === groupIndex} onClick={() => setGroupIndex(index)}
+                style={{ fontWeight: index === groupIndex ? 700 : 400 }}>{group.label}</button>
+            ))}
+          </div>
+        )}
+        {tab.tuning && TUNING_GROUPS[tab.tuning][groupIndex]?.hint && (
+          <span style={{ fontSize: 13, color: DS_COLORS.muted }}>{TUNING_GROUPS[tab.tuning][groupIndex]!.hint}</span>
+        )}
+        {tab.tuning && (
+          <div style={{ overflowX: 'auto' }}>
+            <TuningTable section={tab.tuning} group={TUNING_GROUPS[tab.tuning][groupIndex] ?? TUNING_GROUPS[tab.tuning][0]!}
+              ids={idsFor(tab.sections[0]!)} pack={tuning} base={tuningBase} names={contentBase} problems={tuningProblems} onChange={onNumber} />
+          </div>
+        )}
+        {!tab.tuning && tab.sections.map((section) => (
           <section key={section}>
             {tab.sections.length > 1 && <h2 style={{ fontSize: 16, color: DS_COLORS.goldText, margin: '8px 0 4px' }}>{SECTION_TITLES[section] ?? section}</h2>}
             <SectionTable section={section} ids={idsFor(section)} pack={pack} base={contentBase} problems={problems} onChange={onChange}

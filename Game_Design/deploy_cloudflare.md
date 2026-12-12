@@ -65,6 +65,33 @@ Lưu ý:
 - Cổng chỉ bảo vệ bản chạy trên Cloudflare. Ai đọc được repo GitHub vẫn tự dựng và chạy game trên máy mình.
 - Các bản preview của nhánh khác cũng bị chuyển về `we.darkoi.com` (địa chỉ trả về duy nhất đã đăng ký), nên không xem riêng được bản preview khi bật cổng.
 
+## Phần 4. Trang quản trị trên web (PLAN mục 210)
+
+Trang `https://we.darkoi.com/admin` cho bạn tự sửa tên, ảnh, lời thoại và chỉ số (nhân vật, lớp, vũ khí, địa hình). Bản lưu nằm trên Cloudflare nên mọi máy chơi đều thấy. Trang này không qua đăng nhập Darkoi mà do Cloudflare Access giữ; máy chủ của game tự kiểm lại vé Access ở mỗi lần đọc và ghi, thiếu cấu hình thì từ chối (503).
+
+Việc cần làm một lần, trên dashboard Cloudflare:
+
+1. Tạo chỗ lưu: **Storage & databases** > **Workers KV** > **Create instance**, đặt tên ví dụ `water-emblem-admin`.
+2. Gắn vào dự án: **Workers & Pages** > `water-emblem` > **Settings** > **Bindings** > **Add** > **KV namespace**. Tên biến: `WE_ADMIN_KV`; chọn namespace vừa tạo. Làm cho môi trường Production.
+3. Tạo ứng dụng Access: **Zero Trust** > **Access controls** > **Applications** > **Create new application** > **Self-hosted and private**. Thêm hai địa chỉ (**Add public hostname**): `we.darkoi.com` với path `admin`, và `we.darkoi.com` với path `api/admin`. Path bao luôn các trang con của nó.
+4. Policy: một policy **Allow**, rule **Emails** = email của bạn, không thêm gì khác.
+5. Lấy mã AUD: mở ứng dụng vừa tạo > **Edit** > **Additional settings** > **Application Audience (AUD) Tag**, chép lại.
+6. Lấy tên nhóm: địa chỉ dạng `https://<tên-nhóm>.cloudflareaccess.com`, xem trong **Zero Trust** > **Settings** (tôi chưa kiểm được vị trí chính xác trên dashboard).
+7. **Workers & Pages** > `water-emblem` > **Settings** > **Variables and Secrets**, Production, thêm:
+   - `TEAM_DOMAIN`: `https://<tên-nhóm>.cloudflareaccess.com`
+   - `POLICY_AUD`: mã AUD ở bước 5
+   - `ADMIN_EMAILS`: email được sửa, cách nhau bằng dấu phẩy; phải trùng email trong policy.
+8. Giữ **Fail closed** như phần 3. Gộp nhánh và để Cloudflare dựng lại (binding và biến chỉ có tác dụng từ lần dựng sau).
+9. Thử: mở `https://we.darkoi.com/admin` ở cửa sổ ẩn danh, phải gặp trang đăng nhập Access; vào xong, đổi một chỉ số, bấm **Lưu**, mở game ở máy khác thấy số mới. Mở `https://we.darkoi.com/api/admin/content` bằng một email khác phải bị chặn.
+
+Lưu ý:
+- Gói miễn phí của Workers KV cho 1.000 lần ghi mỗi ngày; mỗi lần bấm Lưu tốn 2 lần ghi (bản mới và bản trước). Một bản tối đa 20 MB.
+- KV cần tới khoảng 60 giây để bản mới tới mọi nơi; lần mở game ngay sau khi lưu có thể còn thấy bản cũ.
+- Nút **Quay về bản lưu trước** đổi chỗ bản hiện tại và bản lưu trước, chỉ giữ một bản trước.
+- Chỉ số mới áp dụng cho quân vào trận từ đó; quân đã nằm trong bản lưu ván cũ giữ số cũ.
+- Hai người cùng sửa: ai lưu sau sẽ được báo có bản mới hơn và phải tải lại trước khi lưu, không ghi đè lên nhau.
+- Nếu trước đây đã sửa trong trình duyệt (bản cũ chỉ ở máy đó), nút **Nạp bản cũ trong trình duyệt** đưa bản đó lên trang để lưu lên Cloudflare.
+
 ## Nguồn
 
 - Fail open / closed và `_routes.json`: https://developers.cloudflare.com/pages/functions/routing/
@@ -76,3 +103,7 @@ Lưu ý:
 - Khoá địa chỉ `*.pages.dev`: https://developers.cloudflare.com/pages/platform/known-issues/
 - Rule Emails trong Access policy: https://developers.cloudflare.com/cloudflare-one/access-controls/policies/
 - One-time PIN: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/one-time-pin/
+- Kiểm vé Access (JWT) ở máy chủ: https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/
+- Path trong ứng dụng Access: https://developers.cloudflare.com/cloudflare-one/access-controls/policies/app-paths/
+- Workers KV, binding cho Pages: https://developers.cloudflare.com/pages/functions/bindings/#kv-namespaces
+- Hạn mức Workers KV: https://developers.cloudflare.com/kv/platform/limits/

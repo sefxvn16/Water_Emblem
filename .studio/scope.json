@@ -1,20 +1,33 @@
 {
-  "task_id": "darkoi-login",
-  "plan_items": [184],
+  "task_id": "admin-page",
+  "plan_items": [
+    210
+  ],
   "declared_by": "claude",
   "declared_at": "2026-12-12",
   "allow": [
     "PLAN.md",
     "Game_Design/deploy_cloudflare.md",
+    "Water-Emblem/package.json",
+    "Water-Emblem/package-lock.json",
     "Water-Emblem/functions/_middleware.ts",
-    "Water-Emblem/server/darkoiGate.ts",
-    "Water-Emblem/server/darkoiAccounts.ts",
-    "Water-Emblem/server/sealedCookie.ts",
-    "Water-Emblem/server/gatePages.ts",
-    "Water-Emblem/src/account/accountWatch.ts",
+    "Water-Emblem/functions/api/content.ts",
+    "Water-Emblem/server/accessAuth.ts",
+    "Water-Emblem/server/adminApi.ts",
+    "Water-Emblem/server/contentApi.ts",
     "Water-Emblem/src/main.tsx",
-    "Water-Emblem/tsconfig.json",
-    "Water-Emblem/tests/core/darkoiGate.test.ts",
-    "Water-Emblem/tests/core/accountWatch.test.ts"
+    "Water-Emblem/src/appMain.tsx",
+    "Water-Emblem/src/content/adminPaths.ts",
+    "Water-Emblem/src/content/contentBoot.ts",
+    "Water-Emblem/src/content/contentSources.ts",
+    "Water-Emblem/src/content/serverPack.ts",
+    "Water-Emblem/src/core/content/adminPack.ts",
+    "Water-Emblem/src/core/content/tuningPack.ts",
+    "Water-Emblem/src/ui/contentAdmin/ContentAdmin.tsx",
+    "Water-Emblem/src/ui/contentAdmin/TuningFields.tsx",
+    "Water-Emblem/src/ui/contentAdmin/adminServer.ts",
+    "Water-Emblem/tests/core/adminApi.test.ts",
+    "Water-Emblem/tests/core/tuningPack.test.ts",
+    "Water-Emblem/tests/core/serverPack.test.ts"
   ]
 }
