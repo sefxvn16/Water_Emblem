@@ -13,7 +13,7 @@ Di chuyển dùng lưới ô vuông với chi phí địa hình, ô bị chiếm
 Các ô đang có lấy bonus từ [bảng địa hình FE11](https://serenesforest.net/shadow-dragon/classes/terrain-data/): Forest +10 Avoid/0 Def, Mountain +20/1, Peak 0/0, Fort +15/1 và hồi 20%, Gate +20/2 và hồi 20%, Sea +20/0. Bonus Def chỉ chống đòn vật lý; phi binh không nhận Avoid/Def địa hình nhưng vẫn được hồi HP. Khi bắt đầu phase của phe tương ứng, quân đứng trên Fort/Gate hồi 20% HP tối đa; vì nguồn bảng không quy định làm tròn, Water Emblem **tạm chốt** làm tròn lên, không vượt HP tối đa. [Sổ tay Nintendo FE11](https://www.nintendo.com/eu/media/downloads/games_8/emanuals/nintendo_ds_21/Manual_NintendoDS_FireEmblemShadowDragon_EN.pdf) xác nhận hồi HP khi bắt đầu Player Phase. Chi phí Forest/Mountain/River/Sea áp theo `sourceClass` FE11 khi có đối ứng; class FE12 và ô mới chưa có bảng riêng dùng `MoveType` làm phương án tạm.
 
 - V05: đánh kẹp khi hai đồng minh đặt hai phía của mục tiêu. Chờ chốt cách xác định “hai phía” trên lưới, ai được bồi đòn, sát thương và giới hạn mỗi giao tranh. Đây không phải Chain Attack tự động của Battle Style Backup.
-- V07: cao độ ảnh hưởng chiến đấu. Bản 3D cũ dự kiến các mức 0–2, nhưng lợi thế tầm bắn, hit, damage và khả năng đi lên/xuống **chưa chốt**. Cao độ trang trí không tự phát sinh bonus gameplay.
+- V07 (lợi thế cao độ): **đã bỏ** 2026-12-12 theo chốt của chủ dự án. Cao độ không ảnh hưởng chiến đấu hay di chuyển; số `elevations` trong bản đồ chỉ còn để vẽ khối trong bản 3D (đang gác).
 - V08: bẫy và chặn lối. Chờ chốt loại bẫy, cách đặt/nhìn thấy/kích hoạt, thời gian tồn tại và AI có được biết bẫy hay không.
 - B01: vùng nguy hiểm là hợp tầm địch có thể đánh ở trạng thái hiện tại, dùng cùng luật di chuyển/tầm đánh thực; UI chỉ đọc kết quả này. Cần quy định cách biểu diễn khi còn Fog of War nếu sau này được chọn.
 
@@ -29,7 +29,7 @@ Dữ liệu vũ khí bản thử hiện dùng số FE11 cho 17 vũ khí có đ�
 - C01: Sword > Axe > Lance > Sword. Đề án cũ còn ghi Arts > Bow/Tome/Dagger, +15 Hit, +1 Damage và Break; chủ dự án chỉ chọn **tam giác vũ khí**, nên các phần thêm đó chưa được chốt.
 - C03: vũ khí khắc class như cung với đơn vị bay hoặc vũ khí chuyên dụng với giáp/kỵ binh. Danh sách cặp khắc, hệ số và thứ tự nhân hệ số **chờ chốt**.
 - C10: trượng có tác dụng hỗ trợ ngoài hồi HP. Cần chốt tập hiệu ứng, tầm, số lần dùng, đối tượng hợp lệ, độ chính xác và thời điểm tác dụng. Đề án cũ chưa mô tả đủ.
-- V05, V07, V08 có thể thay dự báo và kết quả. Thứ tự ưu tiên giữa đòn chính, đánh kẹp, bẫy và hiệu ứng trượng **chờ chốt**; không tự suy diễn từ FE hoặc Triangle Strategy.
+- V05, V08 có thể thay dự báo và kết quả. Thứ tự ưu tiên giữa đòn chính, đánh kẹp, bẫy và hiệu ứng trượng **chờ chốt**; không tự suy diễn từ FE hoặc Triangle Strategy.
 
 ### Độ bền vũ khí (PLAN mục 84, chốt 2026-11-19)
 
@@ -148,7 +148,7 @@ Nguồn tham khảo: `../reports/bao_cao_nghien_cuu_co_che_tactical_rpg.md`. Bá
 
 - **C12 Phá vật che chắn (mục 101) — ĐÃ GỠ BỎ** theo lệnh chủ dự án 2026-11-19 ("bỏ. không có cơ chế này"; PLAN mục 143): chủ không nhớ đã duyệt C12, chi tiết "ô nào phá được" chưa từng được chốt. Toàn bộ code (`src/core/chapter/objects.ts`), cờ `destructible`/`maxHp` trên `wall`, trường save `objectStates` và test liên quan đã xóa; tường là ô không đi qua được như thường. Save cũ còn trường `objectStates` vẫn nạp được (trường bị bỏ qua khi nạp).
 - **V05 Đánh kẹp (mục 103):** khi quân ta đánh địch mà có quân ta khác đứng kề phía đối diện của địch (so với quân đánh) thì quân đánh được **+15 Hit, +10 Crit** [Giả định]. Áp dụng cả hai phía giao tranh theo đồng minh của từng phía.
-- **V07 Lợi thế cao độ (mục 104):** cao độ ô lấy từ `elevations` của bản đồ; chênh cao độ cho **±10 Hit mỗi bậc, tối đa ±20** [Giả định] (cao hơn đánh trúng hơn, thấp hơn bị trừ tương ứng).
+- **V07 Lợi thế cao độ (mục 104):** **đã bỏ** 2026-12-12 theo chốt của chủ dự án (PLAN mục 70). Game và AI không còn đưa cao độ vào dự báo; hàm tính cũ còn trong code chỉ vì test khóa của mục 104 vẫn gọi nó.
 - **V08 Bẫy (mục 105):** chương khai báo `traps` (ô + sát thương). Quân kết thúc di chuyển trên ô bẫy thì bẫy kích hoạt 1 lần, gây sát thương cố định nhưng **không giảm HP dưới 1** [Giả định]; bẫy đã kích hoạt lưu trong save (`triggeredTraps`).
 
 ## Đợt B cơ chế đã chốt (2026-11-19, PLAN mục 102/110/111)

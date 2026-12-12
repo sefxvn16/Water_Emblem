@@ -1,6 +1,7 @@
 {
-  "task_id": "188-name-ids",
+  "task_id": "189-drop-elevation",
   "plan_items": [
+    70,
     183,
     210,
     211
@@ -64,7 +65,14 @@
     "Water-Emblem/data/dialogues/chapter_03_dialogues.json",
     "Water-Emblem/src/core/chapter/events.ts",
     "Water-Emblem/src/core/data/loadData.ts",
-    "Water-Emblem/tests/core/nameIds.test.ts"
+    "Water-Emblem/tests/core/nameIds.test.ts",
+    "Game_Design/battle.md",
+    "Game_Design/decisions.md",
+    "Game_Design/characters.md",
+    "Game_Design/stage_format.md",
+    "Water-Emblem/src/app/useActionCore.ts",
+    "Water-Emblem/src/core/ai/decision.ts",
+    "Water-Emblem/src/core/combat/calculator.ts"
   ],
   "note": "The 8 login files come from base branch cs/darkoi-login (PLAN item 184), unchanged here; listed so the check against main passes. Owner approved 2026-12-12."
 }

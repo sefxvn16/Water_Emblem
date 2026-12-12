@@ -19,7 +19,8 @@ Chỉ giữ hình ảnh, bản đồ và nhân vật của FE3; mạch chương 
 | Mã | Cơ chế | File sở hữu |
 |---|---|---|
 | C01, C03, C10 | Tam giác vũ khí; vũ khí khắc class; trượng hỗ trợ | `battle.md` |
-| V04, V05, V07, V08 | Canto; đánh kẹp; lợi thế cao độ; bẫy/chặn lối | `battle.md` |
+| V04, V05, V08 | Canto; đánh kẹp; bẫy/chặn lối | `battle.md` |
+| V07 | Lợi thế cao độ: **đã bỏ** 2026-12-12 theo chốt của chủ dự án | `battle.md` |
 | B01–B03 | Vùng nguy hiểm; đường mục tiêu địch; đòn báo trước | `battle.md`, hiển thị ở `art_ui.md` |
 | B04–B06 | Viện binh báo trước; bảo vệ mục tiêu; thoát bản đồ | `campaign.md` |
 | B09–B11 | Thu phục trong trận; vai trò AI; boss nhiều pha | `characters.md`, `battle.md`, `campaign.md` theo quy tắc chung/sự kiện |
@@ -68,7 +69,7 @@ Nguồn: chủ dự án chốt sau bản đề xuất tổng hợp cơ chế FE3
 | C01, C03, Hit/Avoid/Crit | Phương án nền FE11/FE12 được **tạm chốt**; 17 vũ khí FE11 đã đồng bộ số và class đã có catalog; rank khởi đầu đã được kiểm khi nạp và combat, nhưng `galder_pirate` D là mức tối thiểu suy ra từ Hand Axe. Support FE11 dùng điểm/ngưỡng theo chương cho 11 quan hệ; bonus class FE11 đã áp dụng cho Sniper, Blade Dancer, Berserker và Marauder. Cần đối chiếu tiếp rank generic và quan hệ ngoài nhóm hiện có. |
 | EXP, level-up và growth sau reclass | Chủ dự án yêu cầu thêm EXP và growth hiện đại. Đã có EXP, level, giới hạn 30/60 và 1RN theo FE8; đã nạp growth cá nhân cho 15 nhân vật và growth class cho 35 class có đối ứng FE11, tính lại tỷ lệ hiệu dụng khi đổi class; chưa có dynamic adjustment của FE11. Phần tung 1RN vẫn theo FE8, tạo cơ chế lai đã ghi nguồn. |
 | RNG và support bổ sung | 2RN hiện được dùng nhất quán cả combat và điểm sát thương kỳ vọng AI; support dùng 11 quan hệ FE11 đã đối chiếu. Hybrid RN và anti-screwage chưa được đưa vào chỉ vì xuất hiện trong đề án. |
-| V04, V05, V07, V08 | Cần giới hạn Canto, vị trí kích hoạt đánh kẹp, cao độ, số loại bẫy; bản đồ FE3 gốc không tự có các dữ liệu này. |
+| V04, V05, V08 | Cần giới hạn Canto, vị trí kích hoạt đánh kẹp, số loại bẫy; bản đồ FE3 gốc không tự có các dữ liệu này. |
 | B02, B03, B10 | Cần quyết định địch công bố mục tiêu dự kiến hay hành động đã khóa, và lúc nào được đổi ý; AI không được dùng thông tin bị che. |
 | B09, N11 | Cần xác định nhân vật nào có thể chiêu mộ, điều kiện, tỉ lệ và hậu quả với câu chuyện. |
 | N03, N04 | Cây class và hướng FE11 cho Master Seal/reclass đã **tạm chốt**; item, kho đồ, UI promotion và growth cá nhân + class đã có và được kiểm một phần trên Chromium. Reclass và giới hạn số class chưa có; mapping của class Water Emblem vào các nhóm FE11 cần chốt khi triển khai. Chỉ đánh PASS sau khi kiểm đủ luồng. |

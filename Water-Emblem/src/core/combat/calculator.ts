@@ -183,8 +183,9 @@ export function calculateCombatSide(
     : Math.max(0, attackPower - defense + (skillMods?.damage ?? 0) + (opponentSkillMods?.damageTaken ?? 0));
 
   // Tính Hit
-  // PLAN item 104 (V07): height advantage — Hit per elevation level,
-  // capped (values in data/balance.json, PLAN item 134).
+  // PLAN item 104 (V07): height advantage — Hit per elevation level, capped (data/balance.json).
+  // The owner dropped this rule 2026-12-12 (PLAN item 70): the game no longer passes elevations,
+  // so heightDiff is 0 in play. Kept only because the locked tests of item 104 still call it.
   const heightBonus = Math.max(-balanceConfig.height.maxHitBonus, Math.min(balanceConfig.height.maxHitBonus, heightDiff * balanceConfig.height.hitPerLevel));
   // PLAN item 103 (V05): pincer — an ally of the attacker stands on the
   // far side of the opponent (bonus in data/balance.json).

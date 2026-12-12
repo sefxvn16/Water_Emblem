@@ -25,7 +25,7 @@ Màn mẫu: `Water-Emblem/data/stages/sample_ben_do.stage.json` (Bến đò Than
 | `name` | có | Tên hiển thị |
 | `width`, `height` | có | Số cột, số hàng (số nguyên dương) |
 | `grid` | có | Mảng `height` hàng, mỗi hàng `width` ô. Ô ghi mã địa hình trong `data/terrains.json`: `plains`, `road`, `bridge`, `rubble`, `forest`, `mountain`, `sand`, `river`, `sea`, `peak`, `cliff`, `wall`, `gate`, `castle`, `fort`, `village`, `house`, `shop`, `chest`, `door`, `arena`, `ballista` |
-| `elevations` | không | Bảng cao độ cùng kích thước `grid`. Bỏ trống thì cao độ lấy theo loại địa hình (PLAN mục 70) |
+| `elevations` | không | Bảng cao độ cùng kích thước `grid`, chỉ dùng để vẽ khối trong bản 3D (đang gác). Không ảnh hưởng chiến đấu: luật lợi thế cao độ (V07) đã bỏ 2026-12-12. Bỏ trống thì bản đồ phẳng |
 
 Tọa độ tính từ góc trên trái: `x` là cột (0 ở bên trái), `y` là hàng (0 ở trên cùng).
 

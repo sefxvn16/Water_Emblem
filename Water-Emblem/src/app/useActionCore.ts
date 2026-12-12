@@ -1,4 +1,4 @@
-import { defaultTerrainRegistry, getElevation } from '../core/grid/terrain';
+import { defaultTerrainRegistry } from '../core/grid/terrain';
 import { Position } from '../core/grid/types';
 import { type ItemDefinition } from '../core/combat/types';
 import { calculateCombatForecast, getManhattanDistance } from '../core/combat/calculator';
@@ -82,7 +82,7 @@ export function useActionCore(g: GameStateApi & ChapterLoadingApi & BoardDerived
       attackerTerrain,
       defenderTerrain,
       allGridUnits,
-      { attacker: getElevation(mapData, pos), defender: getElevation(mapData, target.unit.position) },
+      undefined, // height advantage (V07) dropped by the owner 2026-12-12 (PLAN item 70)
       { attacker: attackerMods, defender: defenderMods },
       {
         attackerHasLight: holds(selectedExtUnit, 'lightsphere'),

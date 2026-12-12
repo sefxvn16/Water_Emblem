@@ -17,7 +17,7 @@ Quy tắc làm việc, kiến trúc và định dạng mục: theo `AGENTS.md`. 
 - `src/core/` (14 file) không import React/Three/Dexie. Tuy vậy luật chơi vẫn nằm trong `src/App.tsx` (2.339 dòng, 26 `useState`): vòng lượt địch, loot, thăm làng, chiếm thành, chiêu mộ, thoại boss, 12 chỗ hard-code ID nhân vật, 5 chỗ `any`, có chỗ sửa trực tiếp state. Lưới 2D được vẽ inline trong `App.tsx`. XState có trong dependency nhưng không được dùng.
 - Test e2e chương 1–3 là bot heuristic tự chơi; đợt sửa ngày 2026-11-16 đã chỉnh heuristic của bot để test qua. Test tọa độ bản đồ lấy kỳ vọng chép từ JSON.
 - PASS của mục cũ 42 và 45 không đủ bằng chứng: `Game_Design/campaign.md` chỉ có quy trình đối chiếu, không có bảng đối chiếu từng ô; mục 45 ghi gate PASS nhưng gate chạy lại cho FAIL. Hai mục này được thay bằng mục 51–53.
-- Cơ chế Đã chọn chưa có trong code: Canto, đánh kẹp, lợi thế cao độ, bẫy, phá vật che, viện binh báo trước, thoát bản đồ, đường mục tiêu địch, đòn báo trước, kỹ năng, độ khó, boss nhiều pha, reclass.
+- Cơ chế Đã chọn chưa có trong code: Canto, đánh kẹp, bẫy, phá vật che, viện binh báo trước, thoát bản đồ, đường mục tiêu địch, đòn báo trước, kỹ năng, độ khó, boss nhiều pha, reclass.
 - Repo có hàng chục thư mục `_backup/` trong `Water-Emblem/src`, `data`, `tests`; các thư mục `New folder`, `scratch`, `dist`, `test-results` ở gốc; hai file bàn giao rời nhau. `public/models/Original/` (khoảng 978 MB) sẽ được chủ dự án dời ra ngoài repo; hiện `src/ui/WorldMapModal.tsx:50` còn nạp ảnh từ thư mục đó.
 
 ## Giai đoạn 0: Dọn nền
@@ -112,9 +112,9 @@ Mỗi mục trong giai đoạn này giữ nguyên hành vi game: trước và sa
 
 Mỗi cơ chế phải được chốt luật trong `Game_Design/battle.md` hoặc `campaign.md` trước khi code, và làm sau giai đoạn 2.
 
-- [ ] 61. Chốt và triển khai nhóm vị trí: Canto (V04), đánh kẹp (V05), lợi thế cao độ (V07), bẫy/chặn lối (V08), phá vật che (C12).
+- [ ] 61. Chốt và triển khai nhóm vị trí: Canto (V04), đánh kẹp (V05), bẫy/chặn lối (V08), phá vật che (C12). (V07 lợi thế cao độ đã bỏ 2026-12-12, xem mục 70.)
   - Tiêu chí xong: Luật được ghi trong `battle.md` với nguồn; unit test cho từng cơ chế; hiển thị trên 2D; chơi kiểm ít nhất một tình huống mỗi cơ chế.
-  - Kết quả: CHỜ NGƯỜI DÙNG: Cần chốt giới hạn Canto, vị trí kích hoạt đánh kẹp, số bậc cao độ, loại bẫy và ô phá được (đang ghi Chờ chốt trong `decisions.md`).
+  - Kết quả: CHỜ NGƯỜI DÙNG: Cần chốt giới hạn Canto, vị trí kích hoạt đánh kẹp, loại bẫy và ô phá được (đang ghi Chờ chốt trong `decisions.md`).
   - Kiểm bởi: tôi
 
 - [ ] 62. Chốt và triển khai thông tin địch: đường mục tiêu (B02), đòn báo trước (B03), vai trò AI (B10).
@@ -142,9 +142,10 @@ Mỗi cơ chế phải được chốt luật trong `Game_Design/battle.md` ho�
   - Kết quả: PASS: (a) `evaluateChapterOutcome` bắt buộc `seizeCommandUsed` và `lordUnitId`, bỏ fallback; `tests/core/chapter.test.ts` chỉ thêm tham số `'marth'` (chủ dự án duyệt 2026-11-17), không đổi assertion; (b) `tests/core/chapterEventsExtra.test.ts` 6 test (bossStartEvent, item thưởng không tồn tại, cướp làng đã phá, quân không cướp đứng trên làng); (c) `tests/core/saveLoadLord.test.ts` 2 test lord khác `marth`; (d) giữ cướp làng theo `aiRole`, ghi trong `Game_Design/battle.md`. Commit `735d112`, `86f3a9f`; Vitest 132/132, build PASS, Playwright 20/20; review PASS WITH NOTES.
   - Kiểm bởi: subagent
 
-- [ ] 70. Thiết kế cao độ cho cơ chế lợi thế cao độ (V07) sau khi đặt cao độ FE3 về 0.
-  - Tiêu chí xong: Ngày 2026-11-17 cao độ Chương 1–4 được đặt về 0 vì FE3 không có dữ liệu cao độ (luật chơi không đọc cao độ; `boardView` chép sang mô hình, 3D dùng để dựng độ cao ô nên đồi Ch1 nay phẳng trong 3D). Cần: chốt luật V07 trong `battle.md`, quy tắc gán cao độ (ví dụ theo loại địa hình hoặc thiết kế tay) và ghi rõ đây là dữ liệu tự thiết kế, không phải FE3; sửa `Game_Design/art_ui.md` dòng 7 và `overview.md` dòng 18 đang mô tả "cao độ 0–2" cho khớp.
-  - Kết quả: CHỜ NGƯỜI DÙNG: TẠM GÁC, nhánh `cs/70-elevation-rule` không gộp. Chủ dự án 2026-12-12 hỏi "tôi có làm cao độ đâu?". Nguồn: mã V07 (lợi thế cao độ) nằm trong danh sách cơ chế chủ dự án chọn ngày 2026-11-13 (`Game_Design/decisions.md`); mục 104 làm luật ±10 Hit mỗi bậc [Giả định]; mục 70 do phiên AI thêm 2026-11-17 sau khi đặt cao độ bản đồ FE3 về 0. Chưa ai thiết kế cao độ bản đồ; chương 1–3 đều phẳng nên luật V07 hiện không có tác dụng. Chờ chủ dự án chọn giữ V07 (cao độ vẽ sau trong trình sửa màn) hay bỏ hẳn.
+- [ ] 70. Bỏ luật lợi thế cao độ (V07) theo chốt của chủ dự án.
+  - Nguồn: Chủ dự án 2026-12-12: "Bỏ luật cao độ, tôi chốt rồi mà." (trước đó 2026-12-12: "tôi có làm cao độ đâu?"). V07 nằm trong danh sách cơ chế chọn ngày 2026-11-13; mục 104 làm luật ±10 Hit mỗi bậc [Giả định]; chưa ai thiết kế cao độ bản đồ, chương 1–4 đều phẳng.
+  - Tiêu chí xong: Game và AI không còn đưa cao độ vào dự báo chiến đấu (`src/app/useActionCore.ts`, `src/core/ai/decision.ts`); `Game_Design` (battle, decisions, characters, stage_format) và PLAN ghi V07 đã bỏ; nhánh `cs/70-elevation-rule` không gộp. Test khóa của mục 104 vẫn qua vì hàm tính cũ trong `calculator.ts` được giữ nguyên.
+  - Kết quả: ĐANG LÀM: 2026-12-12 trên nhánh `cs/189-drop-elevation`. Số `elevations` trong file bản đồ giữ lại vì bản 3D (đang gác) và test khóa còn đọc; tất cả bản đồ chương đều bằng 0.
   - Kiểm bởi: tôi
 
 - [x] 71. Màn trận 2D toàn màn hình theo bố cục FE3 (chủ dự án yêu cầu 2026-11-17).
@@ -386,6 +387,7 @@ Mỗi cơ chế phải được chốt luật trong `Game_Design/battle.md` ho�
 - [x] 104. V07 Lợi thế cao độ: địa hình cao thấp ảnh hưởng chiến đấu.
   - Nguồn: cơ chế đã chọn V07. Mức cao độ + thưởng chốt khi làm, ghi [Giả định].
   - Tiêu chí xong: (1) Địa hình có cao độ; quân ở cao hơn được thưởng Hit/Avoid (hoặc theo chốt khi làm) khi đánh quân thấp hơn và ngược lại; dự báo hiển thị đúng. (2) Test Vitest + Playwright. (3) Gate Result: PASS.
+  - Ghi chú 2026-12-12: luật này đã bỏ theo chốt của chủ dự án (mục 70); game và AI không còn truyền cao độ.
   - Kết quả: PASS: đã làm trên nhánh `cs/group-b-mechanics`. `getElevation` đọc `elevations` của bản đồ; dự báo cộng ±10 Hit/bậc cao độ, tối đa ±20 [Giả định]; App + AI đều truyền cao độ. Kiểm chứng: Vitest 37 file/243 test PASS. Gate đầy đủ 2026-11-19 trên `991795e`: Result: PASS (test PASS, build PASS, integration PASS) sau khi ghi lại 3 fixture chapterReplay bằng tools/e2e_record (chủ duyệt 2026-11-19; fixture cũ ghi trước đợt cơ chế 101-124 nên chuỗi nước đi không còn khớp; phát lại PASS 2 lần liên tiếp theo README của công cụ).
   - Kiểm bởi: tôi
 

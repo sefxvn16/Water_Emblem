@@ -1,6 +1,6 @@
 import balanceConfig from '../../../data/balance.json' with { type: 'json' };
 import { calculateMovementRange } from '../grid/pathfinding';
-import { getElevation, TerrainRegistry } from '../grid/terrain';
+import { TerrainRegistry } from '../grid/terrain';
 import { GridUnit, MapData, Position } from '../grid/types';
 import {
   calculateCombatForecast,
@@ -250,7 +250,7 @@ export function evaluateAITurn(
             attackerTerrainId,
             defenderTerrainId,
             projectedUnits,
-            { attacker: getElevation(map, tile), defender: getElevation(map, target.position) },
+            undefined, // height advantage (V07) dropped by the owner 2026-12-12 (PLAN item 70)
             context.unitSkillsMap ? {
               attacker: getSkillModifiers(context.unitSkillsMap.get(enemyUnit.id) ?? [], projectedAttacker, enemyStats, weapon, targetWeapon, true, projectedUnits, context.unitSkillsMap, context.unitLevelsMap?.get(enemyUnit.id) ?? 0),
               defender: getSkillModifiers(context.unitSkillsMap.get(target.id) ?? [], target, targetStats, targetWeapon, weapon, false, projectedUnits, context.unitSkillsMap, context.unitLevelsMap?.get(target.id) ?? 0),
