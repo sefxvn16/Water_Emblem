@@ -1,9 +1,17 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 
+// The hosted build reads the admin record before the game loads (src/mainHosted.tsx, PLAN item 210).
+// Dev and the browser tests keep src/main.tsx, which loads the game at once.
+const hostedEntry: Plugin = {
+  name: 'water-emblem-hosted-entry',
+  apply: 'build',
+  transformIndexHtml: { order: 'pre', handler: (html) => html.replace('/src/main.tsx', '/src/mainHosted.tsx') },
+};
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), hostedEntry],
   resolve: {
     alias: {
       '@core': path.resolve(import.meta.dirname, './src/core'),

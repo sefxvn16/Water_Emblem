@@ -56,7 +56,8 @@
     "Water-Emblem/src/ui/worldMapImages.ts",
     "Water-Emblem/tests/browser/contentAdminTexts.spec.ts",
     "Water-Emblem/tests/core/contentPackMore.test.ts",
-    "Water-Emblem/src/content/serverPackBoot.ts"
+    "Water-Emblem/vite.config.ts",
+    "Water-Emblem/src/mainHosted.tsx"
   ],
   "note": "The 8 login files come from base branch cs/darkoi-login (PLAN item 184), unchanged here; listed so the check against main passes. Owner approved 2026-12-12."
 }
