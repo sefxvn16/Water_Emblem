@@ -16,6 +16,7 @@ import {
 import { checkAdminPack, makeAdminPack } from '../../core/content/adminPack';
 import { TUNING_GROUPS, TuningTable, type ChangeNumber } from './TuningFields';
 import { loadServerRecord, restoreServerRecord, saveServerRecord, type SaveResult } from './adminServer';
+import { ADMIN_HOME_URL } from '../../content/adminPaths';
 import { DS_COLORS } from '../designSystem';
 import { downloadText } from '../stageEditor/stageEditorData';
 import { SectionTable, type ChangeValue } from './ContentFields';
@@ -212,7 +213,10 @@ export default function ContentAdmin() {
 
   return (
     <div style={{ minHeight: '100vh', background: DS_COLORS.navyDark, color: DS_COLORS.text, padding: 16, fontFamily: 'system-ui, sans-serif', display: 'flex', flexDirection: 'column', gap: 12 }}>
-      <h1 style={{ margin: 0, fontSize: 22, color: DS_COLORS.goldText }}>Quản trị nội dung</h1>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+        <h1 style={{ margin: 0, fontSize: 22, color: DS_COLORS.goldText }}>Quản trị nội dung</h1>
+        <a href={ADMIN_HOME_URL} style={{ color: DS_COLORS.goldText, fontSize: 14, padding: '10px 4px' }}>← Trang quản trị chung</a>
+      </div>
       <p style={{ margin: 0, fontSize: 13, color: DS_COLORS.muted }}>
         Đổi tên, hình ảnh và chỉ số mà không sửa code. Mã (cột Mã) không bao giờ đổi, nên bản lưu game cũ vẫn mở được.
       </p>

@@ -9,3 +9,6 @@ export const ADMIN_RESTORE_API = '/api/admin/content/restore';
 export function isAdminPath(pathname: string): boolean {
   return pathname === ADMIN_PATH || pathname.startsWith(`${ADMIN_PATH}/`) || pathname === '/api/admin' || pathname.startsWith('/api/admin/');
 }
+
+/** Shared admin home for every Darkoi game, built in the Master-site repo. */
+export const ADMIN_HOME_URL = 'https://ad.darkoi.com';
