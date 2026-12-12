@@ -1,8 +1,9 @@
 {
-  "task_id": "187-admin-content-more",
+  "task_id": "188-name-ids",
   "plan_items": [
     183,
-    210
+    210,
+    211
   ],
   "declared_by": "claude",
   "declared_at": "2026-12-12",
@@ -57,7 +58,13 @@
     "Water-Emblem/tests/browser/contentAdminTexts.spec.ts",
     "Water-Emblem/tests/core/contentPackMore.test.ts",
     "Water-Emblem/vite.config.ts",
-    "Water-Emblem/src/mainHosted.tsx"
+    "Water-Emblem/src/mainHosted.tsx",
+    "Water-Emblem/data/dialogues/chapter_01_dialogues.json",
+    "Water-Emblem/data/dialogues/chapter_02_dialogues.json",
+    "Water-Emblem/data/dialogues/chapter_03_dialogues.json",
+    "Water-Emblem/src/core/chapter/events.ts",
+    "Water-Emblem/src/core/data/loadData.ts",
+    "Water-Emblem/tests/core/nameIds.test.ts"
   ],
   "note": "The 8 login files come from base branch cs/darkoi-login (PLAN item 184), unchanged here; listed so the check against main passes. Owner approved 2026-12-12."
 }

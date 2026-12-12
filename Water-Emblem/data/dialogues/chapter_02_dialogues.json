@@ -3,21 +3,25 @@
   "opening": [
     {
       "speaker": "Ogma",
+      "speakerId": "ogma",
       "avatarUrl": "/avatars/ogma.png",
       "text": "Prince Marth! I am Ogma, captain of the mercenaries sent by King Mostyn of Talys. Joining me are three skilled axe fighters: Barst, Bord, and Cord."
     },
     {
       "speaker": "Marth",
+      "speakerId": "marth",
       "avatarUrl": "/avatars/marth.png",
       "text": "Having you and the Talys warriors at our side is worth ten thousand soldiers. What is the situation at the port of Galder, Ogma?"
     },
     {
       "speaker": "Ogma",
+      "speakerId": "ogma",
       "avatarUrl": "/avatars/ogma.png",
       "text": "Galder has fallen into the hands of Gomer's pirate horde, dividing the terrain with deep waters and treacherous bridges. What is worse, Grustian cavaliers patrol the area searching for you. We must proceed with extreme caution!"
     },
     {
       "speaker": "Marth",
+      "speakerId": "marth",
       "avatarUrl": "/avatars/marth.png",
       "text": "Understood. Keep our formation tight across the narrow bridges and advance on Gomer's stronghold!"
     }
@@ -25,31 +29,37 @@
   "recruit_castor": [
     {
       "speaker": "Caeda",
+      "speakerId": "caeda",
       "avatarUrl": "/avatars/caeda.png",
       "text": "Castor?! Is that you over there, Castor the hunter from Talys?!"
     },
     {
       "speaker": "Castor",
+      "speakerId": "castor",
       "avatarUrl": "/avatars/castor.png",
       "text": "Ah... Princess Caeda?! Princess... please, do not look at me with such eyes..."
     },
     {
       "speaker": "Caeda",
+      "speakerId": "caeda",
       "avatarUrl": "/avatars/caeda.png",
       "text": "Why is an honest man like you taking up a bow for these merciless pirates? Did something happen to you?"
     },
     {
       "speaker": "Castor",
+      "speakerId": "castor",
       "avatarUrl": "/avatars/castor.png",
       "text": "My mother... she is bedridden with a grave illness. We are desperately poor, and I had no money for her medicine, so I was driven to take their coin... I am ashamed to call myself a man!"
     },
     {
       "speaker": "Caeda",
+      "speakerId": "caeda",
       "avatarUrl": "/avatars/caeda.png",
       "text": "It was out of devotion to your mother... Castor, take this gold to buy medicine and care for her. Never consort with thieves again. Join Prince Marth's ranks and fight with us for justice!"
     },
     {
       "speaker": "Castor",
+      "speakerId": "castor",
       "avatarUrl": "/avatars/castor.png",
       "text": "Princess... your mercy knows no bounds! You have saved my mother's life. From this moment onward, my bow and my life belong to you and Prince Marth!"
     }
@@ -80,16 +90,19 @@
   "ending": [
     {
       "speaker": "Marth",
+      "speakerId": "marth",
       "avatarUrl": "/avatars/marth.png",
       "text": "The port of Galder is liberated! I thank every warrior for their courage and sacrifice."
     },
     {
       "speaker": "Jagen",
+      "speakerId": "jagen",
       "avatarUrl": "/avatars/jagen.png",
       "text": "Sire, this victory will inspire all who hear of it. But ahead lies the treacherous pass of Devil Mountain, teeming with ambushes before we can reach Duke Hardin in Aurelis."
     },
     {
       "speaker": "Marth",
+      "speakerId": "marth",
       "avatarUrl": "/avatars/marth.png",
       "text": "Though our path be perilous, we shall not waver. Form up our lines, everyone—we enter Devil Mountain!"
     }

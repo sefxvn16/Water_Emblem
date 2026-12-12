@@ -66,7 +66,9 @@ export interface ChapterDialogues {
 function line(value: unknown, label: string): DialogueLine {
   const data = record(value, label);
   if (data.avatarUrl !== undefined && typeof data.avatarUrl !== 'string') throw new Error(`${label}.avatarUrl must be a string`);
-  return { speaker: text(data.speaker, `${label}.speaker`), text: text(data.text, `${label}.text`), avatarUrl: data.avatarUrl ?? '' };
+  if (data.speakerId !== undefined && typeof data.speakerId !== 'string') throw new Error(`${label}.speakerId must be a string`);
+  const out = { speaker: text(data.speaker, `${label}.speaker`), text: text(data.text, `${label}.text`), avatarUrl: data.avatarUrl ?? '' };
+  return data.speakerId === undefined ? out : { ...out, speakerId: data.speakerId };
 }
 
 function lines(value: unknown, label: string): DialogueLine[] {

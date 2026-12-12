@@ -3,21 +3,25 @@
   "opening": [
     {
       "speaker": "Caeda",
+      "speakerId": "caeda",
       "avatarUrl": "/avatars/caeda.png",
       "text": "Marth! You must save Talys Castle! Galder pirates launched a surprise assault on the castle! My father and his guards are besieged inside and in grave peril..."
     },
     {
       "speaker": "Marth",
+      "speakerId": "marth",
       "avatarUrl": "/avatars/marth.png",
       "text": "What?! The Galder pirates dare attack the castle?! King Mostyn and the people of Talys sheltered us in our darkest hour. I will not let harm befall them!"
     },
     {
       "speaker": "Jagen",
+      "speakerId": "jagen",
       "avatarUrl": "/avatars/jagen.png",
       "text": "Sire, we Altean knights stand ready to draw our swords! However, our forces are few and our supplies limited. We should visit the villages for aid and acquire provisions from the armory."
     },
     {
       "speaker": "Marth",
+      "speakerId": "marth",
       "avatarUrl": "/avatars/marth.png",
       "text": "Right! Knights of Altea, move out! Our destination is Talys Castle. We must rescue the King and drive off the pirates!"
     }
@@ -60,6 +64,7 @@
     },
     {
       "speaker": "Marth",
+      "speakerId": "marth",
       "avatarUrl": "/avatars/marth.png",
       "text": "It is our duty, Your Majesty. We could never repay the kindness and shelter you provided us. Now that Dolhr and Grust ravage the realm, we must set forth to the continent of Aurelis to join the liberation army."
     },
@@ -70,6 +75,7 @@
     },
     {
       "speaker": "Marth",
+      "speakerId": "marth",
       "avatarUrl": "/avatars/marth.png",
       "text": "Thank you from the bottom of my heart, Your Majesty. Knights of Altea, march forward to the port of Galder!"
     }

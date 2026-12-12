@@ -12,6 +12,8 @@ export type DoorState = 'opened';
 
 export interface DialogueLine {
   readonly speaker: string;
+  /** Character id of the speaker, when the speaker is a character: renames follow the id. */
+  readonly speakerId?: string;
   readonly avatarUrl: string;
   readonly text: string;
 }

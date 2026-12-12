@@ -178,6 +178,7 @@ export function applyContentPack(pack: ContentPack, sources: ContentSources): vo
     if (change?.ruler !== undefined) row.ruler = change.ruler;
     if (change?.description !== undefined) row.description = change.description;
     if (change?.notable !== undefined) row.notableCharacters = change.notable.split(',').map((name) => name.trim()).filter((name) => name !== '');
+    else if (Array.isArray(row.notableCharacters)) row.notableCharacters = row.notableCharacters.map((name) => renamed.get(str(name)) ?? name);
     if (!sources.regionPortraits || (change?.figure === undefined && change?.portrait === undefined)) continue;
     const old = sources.regionPortraits[str(row.id)] ?? { image: '', title: '' };
     sources.regionPortraits[str(row.id)] = { image: change.portrait ?? old.image, title: change.figure ?? old.title };
@@ -186,10 +187,12 @@ export function applyContentPack(pack: ContentPack, sources: ContentSources): vo
     for (const [path, line] of dialogueLines(file)) {
       const own = pack.dialogues[`${chapterId}/${path}`];
       const speaker = str(line.speaker);
-      const newSpeaker = own?.speaker ?? pack.speakers[speaker]?.name ?? renamed.get(speaker);
+      // A line that names its character by id follows that character; older lines match the shipped name.
+      const character = typeof line.speakerId === 'string' ? pack.characters[line.speakerId] : undefined;
+      const newSpeaker = own?.speaker ?? pack.speakers[speaker]?.name ?? character?.name ?? renamed.get(speaker);
       if (newSpeaker !== undefined) line.speaker = newSpeaker;
       if (own?.text !== undefined) line.text = own.text;
-      const avatar = avatarSwap.get(str(line.avatarUrl));
+      const avatar = character?.avatar ?? avatarSwap.get(str(line.avatarUrl));
       if (avatar !== undefined) line.avatarUrl = avatar;
     }
   }
