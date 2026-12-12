@@ -115,7 +115,7 @@ async function restore(request: Request, store: AdminStore, email: string, now: 
 }
 
 /** Files the admin page loads from outside /admin: the built scripts and the game's pictures. */
-export const ADMIN_ASSET_PREFIXES = ['/assets/', '/avatars/', '/maps/', '/icons/'] as const;
+export const ADMIN_ASSET_PREFIXES = ['/assets/', '/avatars/', '/maps/', '/icons/', '/audio/'] as const;
 
 /**
  * The admin page's scripts and pictures sit outside /admin, behind the player sign-in.
