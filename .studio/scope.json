@@ -10,10 +10,6 @@
     "Game_Design/battle.md",
     "Game_Design/art_ui.md",
     "Water-Emblem/data/balance.json",
-    "Water-Emblem/data/maps/chapter_01_talys.json",
-    "Water-Emblem/data/maps/chapter_02_galder.json",
-    "Water-Emblem/data/maps/chapter_03_devil_mountain.json",
-    "Water-Emblem/data/maps/chapter_04_champions_of_aurelis.json",
     "Water-Emblem/src/core/grid/terrain.ts",
     "Water-Emblem/src/core/grid/boardView.ts",
     "Water-Emblem/tests/core/elevationRule.test.ts"
