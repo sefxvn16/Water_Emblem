@@ -9,7 +9,7 @@ import ch03Dialogues from '../data/dialogues/chapter_03_dialogues.json' with { t
 import itemsJson from '../data/items.json' with { type: 'json' };
 
 const ITEM_BY_ID = new Map((itemsJson.items as ItemDefinition[]).map((item) => [item.id, item]));
-import { defaultTerrainRegistry, getElevation, healUnitsOnTerrain } from './core/grid/terrain';
+import { defaultTerrainRegistry, getElevation } from './core/grid/terrain';
 import { calculateMovementRange } from './core/grid/pathfinding';
 import { MapData, Position } from './core/grid/types';
 import { TurnManager } from './core/turn/turnManager';
@@ -23,20 +23,19 @@ import {
   getUsableWeapons,
 } from './core/combat/equip';
 import { defaultRNG } from './core/combat/rng';
-import { evaluateAITurn, type AIDecision } from './core/ai/decision';
 import { ThreeScene } from './renderer/ThreeScene';
 import { Grid2D, type UnitDisplay } from './renderer/Grid2D';
 import { isFastAnimation, runMovementAnimation, type ActiveMovingUnit } from './renderer/movementAnimation';
 import { buildBoardView } from './core/grid/boardView';
 import { resolveCombatConsequences } from './core/combat/combatResolution';
 import { computeDangerZone, computeInspectedEnemyThreatKeys } from './core/simulation/enemyTurnSimulation';
+import { runEnemyPhase } from './core/turn/enemyPhase';
 import {
   bossStartEvent,
   canOpenChest,
   canOpenDoor,
   openChest,
   openDoor,
-  pillageVillage,
   recruit,
   seize,
   visitVillage,
@@ -76,10 +75,10 @@ import { CONVOY_SLOTS, depositToConvoy, sendToConvoy, withdrawFromConvoy } from 
 import { ShopWindow } from './ui/ShopWindow';
 import { ArenaWindow } from './ui/ArenaWindow';
 import { ARENA_TIERS, canEnterArena, generateArenaOpponent, runArenaFight, type ArenaFightOutcome, type ArenaTier } from './core/combat/arena';
-import { announcedReinforcements, dueReinforcements, spawnReinforcements } from './core/chapter/reinforcements';
+import { announcedReinforcements } from './core/chapter/reinforcements';
 import { applyDifficulty, type Difficulty } from './core/chapter/difficulty';
 import { getSkillModifiers } from './core/combat/skills';
-import { canTransform, imitateUnit, tickSpecialStates, transformUnit } from './core/combat/transform';
+import { canTransform, imitateUnit, transformUnit } from './core/combat/transform';
 import { buyItem, getShopStock, sellItem, sellValue } from './core/data/shop';
 import { applyStaffUse, applyWarpUse, getStaffTargets, getUsableStaves, getWarpDestinations, isHealStaff, isWarpStaff } from './core/combat/staff';
 import type { InventoryEntry } from './core/data/chapterData';
@@ -1619,109 +1618,65 @@ export const App: React.FC = () => {
     setIsProcessingAI(true);
     const fastPlayback = isFastAnimation();
     const sleep = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, fastPlayback ? 0 : ms));
-    const animateEnemyMove = async (enemy: ExtendedUnitState, dest: Position) => {
+    const scrollToTile = (pos: Position) => {
+      document.querySelector(`[data-testid="tile-${pos.x}-${pos.y}"]`)?.scrollIntoView({ behavior: fastPlayback ? 'auto' : 'smooth', block: 'center', inline: 'center' });
+    };
+    // PLAN item 54: the whole enemy phase is resolved by the core first; this
+    // function only plays it back (walk, popup, sounds, log) step by step.
+    const phase = runEnemyPhase(extendedUnits, {
+      mapData,
+      terrains: defaultTerrainRegistry,
+      chapter: currentChapter,
+      chapterObjective,
+      items: itemsJson.items as ItemDefinition[],
+      itemById: ITEM_BY_ID,
+      dialogues: currentDialogues,
+      rng: defaultRNG,
+      turnNumber: turnState.turnNumber,
+      openedDoors: openedDoorKeys,
+      gold,
+      villageStates,
+      chestStates,
+      spawnedReinforcements,
+    });
+    const withPosition = (board: readonly ExtendedUnitState[], unitId: string, pos: Position): ExtendedUnitState[] =>
+      board.map((entry) => (entry.unit.id === unitId ? { ...entry, unit: { ...entry.unit, position: { ...pos } } } : entry));
+    const animateEnemyMove = async (board: readonly ExtendedUnitState[], enemy: ExtendedUnitState, dest: Position) => {
       if (enemy.unit.position.x === dest.x && enemy.unit.position.y === dest.y) return;
       const range = calculateMovementRange(enemy.unit, {
         map: mapData,
         terrains: defaultTerrainRegistry,
-        units: phaseUnits.map((u) => u.unit),
+        units: board.map((u) => u.unit),
         openedDoors: openedDoorKeys,
       });
       const path = range.get(`${dest.x},${dest.y}`)?.path;
       if (path && path.length > 1) {
         await new Promise<void>((resolve) => {
           runMovementAnimation(path, enemy.unit.moveType, soundManager, (pos) => setActiveMovingUnit({ unitId: enemy.unit.id, pos }), () => {
-            enemy.unit.position = { ...dest };
-            setExtendedUnits([...phaseUnits]);
+            setExtendedUnits(withPosition(board, enemy.unit.id, dest));
             setActiveMovingUnit(null);
             resolve();
           });
         });
       } else {
-        enemy.unit.position = { ...dest };
-        setExtendedUnits([...phaseUnits]);
+        setExtendedUnits(withPosition(board, enemy.unit.id, dest));
       }
     };
-    const scrollToTile = (pos: Position) => {
-      document.querySelector(`[data-testid="tile-${pos.x}-${pos.y}"]`)?.scrollIntoView({ behavior: fastPlayback ? 'auto' : 'smooth', block: 'center', inline: 'center' });
-    };
-    let phaseUnits = healUnitsOnTerrain(
-      extendedUnits.map((entry) => ({ ...entry, unit: { ...entry.unit }, stats: { ...entry.stats } })),
-      'enemy', mapData, defaultTerrainRegistry,
-    );
-    const activeEnemies = phaseUnits.filter((u) => u.unit.faction === 'enemy' && !u.unit.isDead);
-    const statsMap = new Map(phaseUnits.map((u) => [u.unit.id, u.stats]));
-    const weaponsMap = new Map(phaseUnits.map((u) => [u.unit.id, u.weapon]));
-    let nextVillageStates: Record<string, VillageState> = { ...villageStates };
 
-    const logs: string[] = [`🔴 ENEMY PHASE (Turn ${turnState.turnNumber})`];
-
-    for (const enemy of activeEnemies) {
-      const openingMove = enemy.openingMove;
-      const isOpeningMoveActive = openingMove && (turnState.turnNumber === (openingMove.turn ?? 1));
-      let decision: AIDecision;
-
-      if (isOpeningMoveActive) {
-        const target = openingMove.targetPosition;
-        if (enemy.unit.position.x !== target.x || enemy.unit.position.y !== target.y) {
-          decision = { type: 'move_only', movePosition: target };
-        } else {
-          decision = { type: 'wait' };
-        }
-        if (openingMove.nextAiRole) {
-          enemy.aiRole = openingMove.nextAiRole;
-        }
-      } else {
-        decision = evaluateAITurn(enemy.unit, enemy.aiRole ?? 'pursue', {
-        map: mapData,
-        terrains: defaultTerrainRegistry,
-        units: phaseUnits.map((u) => u.unit),
-        unitStatsMap: statsMap,
-        unitWeaponsMap: weaponsMap,
-        unitSkillsMap: new Map(phaseUnits.map((u) => [u.unit.id, skillIdsOf(u)])),
-        unitLevelsMap: new Map(phaseUnits.map((u) => [u.unit.id, u.level])),
-        sphereHolders: {
-          light: new Set(phaseUnits.filter((u) => u.inventory.some((i) => i.itemId === 'lightsphere')).map((u) => u.unit.id)),
-          dark: new Set(phaseUnits.filter((u) => u.inventory.some((i) => i.itemId === 'darksphere')).map((u) => u.unit.id)),
-        },
-        villageTargets: currentChapter.villages?.filter(
-          (v) => (nextVillageStates[v.id] ?? 'intact') === 'intact',
-        ).map((v) => v.position),
-        chestTargets: (currentChapter.chests ?? [])
-          .filter((c) => chestStates[c.id] !== 'opened')
-          .map((c) => c.position),
-        patrolTargets: enemy.patrolPoints,
-        turnNumber: turnState.turnNumber,
-        openedDoors: openedDoorKeys,
-        unitInventoriesMap: new Map(phaseUnits.map((u) => [u.unit.id, u.inventory])),
-        itemsCatalog: ITEM_BY_ID,
-        });
-      }
-
-      if (decision.type === 'attack') {
-        if (decision.weapon.id !== enemy.weapon?.id) {
-          logs.push(`  ⚔️ ${enemy.unit.name} switches to ${decision.weapon.name}!`);
-          enemy.weapon = decision.weapon;
-          const me = phaseUnits.find((u) => u.unit.id === enemy.unit.id);
-          if (me) me.weapon = decision.weapon;
-          weaponsMap.set(enemy.unit.id, decision.weapon);
-        }
+    const logs: string[] = [...phase.logs.slice(0, 1)];
+    setExtendedUnits([...phase.startUnits]);
+    for (const step of phase.steps) {
+      const enemy = step.unitsBefore.find((u) => u.unit.id === step.enemy.unit.id) ?? step.enemy;
+      const { decision } = step;
+      if (decision.type !== 'wait') {
         scrollToTile(enemy.unit.position);
-        await animateEnemyMove(enemy, decision.movePosition);
-        await sleep(200);
-        logs.push(`🔴 ${enemy.unit.name} moves to (${decision.movePosition.x},${decision.movePosition.y}) and attacks ${decision.targetUnit.name}!`);
-
-        const targetEntry = phaseUnits.find((u) => u.unit.id === decision.targetUnit.id);
-        const hpBefore = { attacker: enemy.stats.hp, defender: targetEntry?.stats.hp ?? 0 };
-        const result = executeCombat(decision.forecast, defaultRNG);
-        // PLAN item 133: executeCombat is pure — write the post-combat HP
-        // from the result back into the phase units (previously the HP
-        // arrived via mutation of the shared forecast stats objects).
-        const attackerEntry = phaseUnits.find((u) => u.unit.id === enemy.unit.id);
-        if (attackerEntry) attackerEntry.stats.hp = result.forecast.attacker.stats.hp;
-        if (targetEntry) targetEntry.stats.hp = result.forecast.defender.stats.hp;
+        await animateEnemyMove(step.unitsBefore, enemy, step.movePosition);
+        await sleep(decision.type === 'move_only' ? 100 : 200);
+      }
+      if (decision.type === 'attack' && step.combatResult && step.rawCombatResult && step.hpBefore) {
+        const targetEntry = step.unitsBefore.find((u) => u.unit.id === decision.targetUnit.id);
         if (targetEntry) {
-          const popup = buildCombatPopup(++popupIdRef.current, enemy, targetEntry, hpBefore, result);
+          const popup = buildCombatPopup(++popupIdRef.current, { ...enemy, weapon: decision.weapon }, targetEntry, step.hpBefore, step.rawCombatResult);
           setPopupQueue((queue) => [...queue, popup]);
           // PLAN item 140: hold the phase on this combat's popup until it
           // is dismissed (click or the 2.5s auto-dismiss), FE-style.
@@ -1730,137 +1685,41 @@ export const App: React.FC = () => {
           }
           await sleep(150);
         }
-        // PLAN item 135: Combat consequences handled by the stateless simulation layer
-        const resolution = resolveCombatConsequences({
-          units: phaseUnits,
-          result,
-          rng: defaultRNG,
-          itemById: ITEM_BY_ID,
-          itemsList: itemsJson.items as any,
-          chapter: currentChapter,
-          dialogues: currentDialogues as any,
-          gold,
-          villageStates: nextVillageStates,
-        });
-
-        for (const cue of resolution.soundCues) {
+        for (const cue of step.soundCues) {
           if (cue.type === 'weapon') soundManager.playWeaponHit(cue.weaponType ?? 'axe');
           else soundManager.playSfx(cue.type);
         }
-
-        logs.push(...resolution.logs);
-        if (resolution.defeatEvents.length > 0) {
-          logs.push(...eventLogLines(resolution.defeatEvents, '  '));
-          queueOverflows(resolution.defeatEvents);
-        }
-        nextVillageStates = resolution.villageStates;
-        phaseUnits = resolution.units;
-        for (const entry of phaseUnits) statsMap.set(entry.unit.id, entry.stats);
-        for (const entry of phaseUnits) weaponsMap.set(entry.unit.id, entry.weapon);
+        if (step.combatResult.defeatEvents.length > 0) queueOverflows(step.combatResult.defeatEvents);
       } else if (decision.type === 'staff') {
-        scrollToTile(enemy.unit.position);
-        await animateEnemyMove(enemy, decision.movePosition);
-        await sleep(200);
-        logs.push(`🟢 ${enemy.unit.name} moves to (${decision.movePosition.x},${decision.movePosition.y}) and casts ${decision.staff.name} on ${decision.targetUnit.name}!`);
         soundManager.playSfx('heal');
-
-        const staffResult = applyStaffUse(
-          phaseUnits,
-          enemy.unit.id,
-          decision.targetUnit.id,
-          decision.staff.id,
-          ITEM_BY_ID,
-          defaultRNG,
-        );
-        if (staffResult) {
-          phaseUnits = staffResult.units;
-          logs.push(...staffResult.messages);
-          for (const entry of phaseUnits) statsMap.set(entry.unit.id, entry.stats);
-        } else {
-          const targetEntry = phaseUnits.find((u) => u.unit.id === decision.targetUnit.id);
-          if (targetEntry) {
-            targetEntry.stats.hp = Math.min(targetEntry.stats.maxHp, targetEntry.stats.hp + decision.healAmount);
-            logs.push(`  ✨ ${targetEntry.unit.name} recovered ${decision.healAmount} HP!`);
-          }
-        }
         await sleep(200);
-      } else if (decision.type === 'move_only') {
-        scrollToTile(enemy.unit.position);
-        await animateEnemyMove(enemy, decision.movePosition);
-        await sleep(100);
-        logs.push(`🔴 ${enemy.unit.name} advances towards (${decision.movePosition.x},${decision.movePosition.y}).`);
-      } else {
-        logs.push(`🔴 ${enemy.unit.name} holds position on guard.`);
       }
-
-      if (decision.type === 'move_only' || decision.type === 'attack' || decision.type === 'staff') {
-        const raid = pillageVillage({ units: phaseUnits, gold, villageStates: nextVillageStates }, enemy.unit.id, currentChapter);
-        nextVillageStates = { ...raid.state.villageStates };
-        logs.push(...eventLogLines(raid.events));
-      }
-
-      // PLAN item 110: a thief standing on a chest loots it.
-      if (enemy.aiRole === 'thief' && !enemy.unit.isDead) {
-        const chest = (currentChapter.chests ?? []).find((c) =>
-          chestStates[c.id] !== 'opened'
-          && c.position.x === enemy.unit.position.x && c.position.y === enemy.unit.position.y);
-        if (chest) {
-          setChestStates((prev) => ({ ...prev, [chest.id]: 'opened' }));
-          logs.push(`  💰 ${enemy.unit.name} loots the chest!`);
-        }
-      }
-
-      enemy.unit.hasActed = true;
-      setExtendedUnits([...phaseUnits]);
-      if (evaluateChapterOutcome(phaseUnits.map((u) => u.unit), chapterObjective, false, currentChapter.lordUnitId, { turnNumber: turnState.turnNumber }) !== 'ongoing') break;
+      logs.push(...step.logs);
+      if (step.combatResult) logs.push(...eventLogLines(step.combatResult.defeatEvents, '  '));
+      if (step.pillageEvents) logs.push(...eventLogLines(step.pillageEvents));
+      if (step.lootedChestId) setChestStates({ ...step.chestStates });
+      setExtendedUnits([...step.unitsAfter]);
     }
 
-    setVillageStates(nextVillageStates);
-
-    // PLAN item 94: reinforcements arrive at the end of the enemy phase
-    // and do not act on the turn they appear.
-    let nextSpawnedReinforcements = spawnedReinforcements;
-    for (const group of dueReinforcements(currentChapter, turnState.turnNumber, spawnedReinforcements)) {
-      const spawned = spawnReinforcements(phaseUnits, group, mapData, defaultTerrainRegistry);
-      phaseUnits = spawned.units;
-      nextSpawnedReinforcements = [...nextSpawnedReinforcements, group.id];
-      if (spawned.spawned.length > 0) {
-        logs.push(`⚔️ Enemy reinforcements have arrived! (${spawned.spawned.length} units)`);
-      }
+    setVillageStates(phase.villageStates);
+    if (phase.spawnedReinforcements.length !== spawnedReinforcements.length) {
+      setSpawnedReinforcements(phase.spawnedReinforcements);
     }
-    if (nextSpawnedReinforcements !== spawnedReinforcements) {
-      setSpawnedReinforcements(nextSpawnedReinforcements);
-    }
-
+    const announcements = new Set(phase.announcements);
+    logs.push(...phase.endLogs.filter((line) => !announcements.has(line)));
     setCombatLog((prev) => [...logs, ...prev].slice(0, 30));
+    if (phase.chapterOutcome !== 'ongoing') setChapterOutcome(phase.chapterOutcome);
 
-    // Kiểm tra kết quả chương sau lượt địch
-    const outcome = evaluateChapterOutcome(phaseUnits.map((u) => u.unit), chapterObjective, false, currentChapter.lordUnitId, { turnNumber: turnState.turnNumber });
-    if (outcome !== 'ongoing') setChapterOutcome(outcome);
-
-    // Chuyển lại về Player Phase
-    if (outcome === 'ongoing') {
+    if (phase.returnsToPlayer) {
       soundManager.playSfx('player_phase');
       turnManager.switchPhase('player_phase');
-      phaseUnits = healUnitsOnTerrain(phaseUnits, 'player', mapData, defaultTerrainRegistry);
-      // PLAN items 121/124: tick transformation/imitation timers.
-      const ticked = tickSpecialStates(phaseUnits, ITEM_BY_ID);
-      phaseUnits = ticked.units;
-      for (const event of ticked.events) {
-        logs.push(event.kind === 'transform_end'
-          ? `🐉 ${event.unitName} returns to human form.`
-          : `🎭 ${event.unitName}'s imitation ends.`);
-      }
-      phaseUnits = phaseUnits.map((u) => u.unit.faction === 'player' && !u.unit.isDead ? { ...u, unit: { ...u.unit, hasActed: false } } : u);
-      // PLAN item 94: warn about reinforcements arriving this turn.
-      const arriving = announcedReinforcements(currentChapter, turnState.turnNumber + 1, nextSpawnedReinforcements);
-      if (arriving.length > 0) {
-        showNotice('⚠️ Enemy reinforcements will arrive at the end of this turn!');
-        setCombatLog((prev) => ['⚠️ Enemy reinforcements will arrive at the end of this turn!', ...prev]);
+      for (const notice of phase.announcements) {
+        showNotice(notice);
+        setCombatLog((prev) => [notice, ...prev]);
       }
     }
-    turnManager.replaceUnits(phaseUnits.map(({ unit }) => unit));
-    setExtendedUnits(phaseUnits);
+    turnManager.replaceUnits(phase.units.map(({ unit }) => unit));
+    setExtendedUnits(phase.units);
     setIsProcessingAI(false);
     syncState();
   };

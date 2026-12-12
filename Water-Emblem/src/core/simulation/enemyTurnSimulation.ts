@@ -13,7 +13,7 @@ import { resolveCombatConsequences, type CombatResolutionResult } from '../comba
 import { computeCombinedThreatKeys, computeUnitThreatKeys } from '../grid/threatRange';
 import { getAttackRange, skillIdsOf } from '../class/classRules';
 import { dueReinforcements, spawnReinforcements, announcedReinforcements } from '../chapter/reinforcements';
-import { evaluateChapterOutcome } from '../chapter/types';
+import { evaluateChapterOutcome, type ChapterOutcome } from '../chapter/types';
 import { tickSpecialStates } from '../combat/transform';
 import { applyStaffUse } from '../combat/staff';
 import type { ItemDefinition } from '../combat/types';
@@ -53,7 +53,7 @@ export interface EnemyPhaseOutcome {
   villageStates: Record<string, VillageState>;
   chestStates: Record<string, ChestState>;
   spawnedReinforcements: string[];
-  chapterOutcome: string;
+  chapterOutcome: ChapterOutcome;
   isPhaseEnded: boolean;
   announcements: string[];
   logs: string[];
@@ -129,13 +129,21 @@ export function executeSingleEnemyAction(
   const terrains = context.terrains ?? defaultTerrainRegistry;
   const rng = context.rng ?? defaultRNG;
 
-  const statsMap = new Map(currentUnits.map((u) => [u.unit.id, u.stats]));
-  const weaponsMap = new Map(currentUnits.map((u) => [u.unit.id, u.weapon]));
+  // Work on copies so the caller's units are never mutated (AGENTS.md: pure rule functions).
+  let workingUnits: ExtendedUnitState[] = currentUnits.map((entry) => ({
+    ...entry, unit: { ...entry.unit }, stats: { ...entry.stats },
+  }));
+  const statsMap = new Map(workingUnits.map((u) => [u.unit.id, u.stats]));
+  const weaponsMap = new Map(workingUnits.map((u) => [u.unit.id, u.weapon]));
 
   let workingVillageStates = { ...context.villageStates };
   let workingChestStates = { ...context.chestStates };
   let workingGold = context.gold;
-  let workingUnits = [...currentUnits];
+  const self = (): ExtendedUnitState | undefined => workingUnits.find((u) => u.unit.id === enemy.unit.id);
+  const moveSelf = (pos: Position) => {
+    const me = self();
+    if (me) me.unit = { ...me.unit, position: { ...pos } };
+  };
 
   const openingMove = enemy.openingMove;
   const isOpeningMoveActive = openingMove && (context.turnNumber === (openingMove.turn ?? 1));
@@ -149,7 +157,8 @@ export function executeSingleEnemyAction(
       decision = { type: 'wait' };
     }
   } else {
-    decision = evaluateAITurn(enemy.unit, enemy.aiRole ?? 'pursue', {
+    const current = self() ?? enemy;
+    decision = evaluateAITurn(current.unit, current.aiRole ?? 'pursue', {
       map: context.mapData,
       terrains,
       units: workingUnits.map((u) => u.unit),
@@ -184,14 +193,15 @@ export function executeSingleEnemyAction(
   if (decision.type === 'attack') {
     if (decision.weapon.id !== enemy.weapon?.id) {
       stepLogs.push(`  ⚔️ ${enemy.unit.name} switches to ${decision.weapon.name}!`);
-      const meInWorking = workingUnits.find((u) => u.unit.id === enemy.unit.id);
+      const meInWorking = self();
       if (meInWorking) {
         meInWorking.weapon = decision.weapon;
       }
     }
+    moveSelf(decision.movePosition);
     stepLogs.push(`🔴 ${enemy.unit.name} moves to (${decision.movePosition.x},${decision.movePosition.y}) and attacks ${decision.targetUnit.name}!`);
     const targetEntry = workingUnits.find((u) => u.unit.id === decision.targetUnit.id);
-    hpBefore = { attacker: enemy.stats.hp, defender: targetEntry?.stats.hp ?? 0 };
+    hpBefore = { attacker: self()?.stats.hp ?? enemy.stats.hp, defender: targetEntry?.stats.hp ?? 0 };
     rawResult = executeCombat(decision.forecast, rng);
 
     combatResolutionResult = resolveCombatConsequences({
@@ -213,10 +223,7 @@ export function executeSingleEnemyAction(
   } else if (decision.type === 'staff') {
     stepLogs.push(`🟢 ${enemy.unit.name} moves to (${decision.movePosition.x},${decision.movePosition.y}) and uses ${decision.staff.name} on ${decision.targetUnit.name}!`);
     // Cập nhật vị trí di chuyển trước khi dùng gậy
-    const meBeforeStaff = workingUnits.find((u) => u.unit.id === enemy.unit.id);
-    if (meBeforeStaff) {
-      meBeforeStaff.unit.position = { ...decision.movePosition };
-    }
+    moveSelf(decision.movePosition);
     const staffResult = applyStaffUse(
       workingUnits,
       enemy.unit.id,
@@ -236,13 +243,14 @@ export function executeSingleEnemyAction(
       }
     }
   } else if (decision.type === 'move_only') {
+    moveSelf(decision.movePosition);
     stepLogs.push(`🔴 ${enemy.unit.name} advances towards (${decision.movePosition.x},${decision.movePosition.y}).`);
   } else {
     stepLogs.push(`🔴 ${enemy.unit.name} holds position on guard.`);
   }
 
   let pillageEvents: readonly GameEvent[] | undefined;
-  if (decision.type === 'move_only' || decision.type === 'attack') {
+  if (decision.type === 'move_only' || decision.type === 'attack' || decision.type === 'staff') {
     const raid = pillageVillage(
       { units: workingUnits, gold: workingGold, villageStates: workingVillageStates },
       enemy.unit.id,
@@ -252,23 +260,23 @@ export function executeSingleEnemyAction(
     pillageEvents = raid.events;
   }
 
+  // The opening move hands over to its follow-up AI role before the chest check,
+  // as the App enemy loop did (PLAN item 176).
+  const acted = self();
+  if (acted) {
+    acted.unit = { ...acted.unit, hasActed: true };
+    if (isOpeningMoveActive && openingMove?.nextAiRole) acted.aiRole = openingMove.nextAiRole;
+  }
+
   let lootedChestId: string | undefined;
-  if (enemy.aiRole === 'thief' && !enemy.unit.isDead) {
+  if (acted && acted.aiRole === 'thief' && !acted.unit.isDead) {
     const chest = ((context.chapter.chests as any[]) ?? []).find(
-      (c: any) => workingChestStates[c.id] !== 'opened' && c.position.x === enemy.unit.position.x && c.position.y === enemy.unit.position.y,
+      (c: any) => workingChestStates[c.id] !== 'opened' && c.position.x === acted.unit.position.x && c.position.y === acted.unit.position.y,
     );
     if (chest) {
       workingChestStates = { ...workingChestStates, [chest.id]: 'opened' };
       lootedChestId = chest.id;
       stepLogs.push(`  💰 ${enemy.unit.name} loots the chest!`);
-    }
-  }
-
-  const updatedEnemy = workingUnits.find((u) => u.unit.id === enemy.unit.id);
-  if (updatedEnemy) {
-    updatedEnemy.unit.hasActed = true;
-    if (isOpeningMoveActive && openingMove?.nextAiRole) {
-      updatedEnemy.aiRole = openingMove.nextAiRole;
     }
   }
 
@@ -292,71 +300,43 @@ export function executeSingleEnemyAction(
 }
 
 /**
- * Finalizes the enemy phase (PLAN item 135):
- * - Spawns due reinforcements at end of enemy phase
- * - Evaluates chapter outcome
- * - If ongoing, prepares player phase (heals player on terrain, ticks special states, resets hasActed)
+ * Settles the end of the enemy phase without touching a TurnManager (PLAN items 94, 135, 54):
+ * reinforcements arrive, the chapter outcome is evaluated and, if the chapter goes on,
+ * the player phase is prepared (terrain healing, transform/imitation ticks, hasActed reset).
  */
-export function finalizeEnemyPhase(
-  units: ExtendedUnitState[],
-  context: EnemyPhaseContext,
-  turnManager: TurnManager,
-): EnemyPhaseOutcome {
+export function settleEnemyPhase(units: readonly ExtendedUnitState[], context: EnemyPhaseContext): EnemyPhaseOutcome {
   const terrains = context.terrains ?? defaultTerrainRegistry;
   let phaseUnits = [...units];
   const logs: string[] = [];
   const announcements: string[] = [];
 
-  // 1. Spawning reinforcements
-  let nextSpawned = [...context.spawnedReinforcements];
+  const nextSpawned = [...context.spawnedReinforcements];
   for (const group of dueReinforcements(context.chapter, context.turnNumber, context.spawnedReinforcements)) {
     const spawned = spawnReinforcements(phaseUnits, group, context.mapData, terrains);
     phaseUnits = spawned.units;
     nextSpawned.push(group.id);
-    if (spawned.spawned.length > 0) {
-      logs.push(`⚔️ Enemy reinforcements have arrived! (${spawned.spawned.length} units)`);
-    }
+    if (spawned.spawned.length > 0) logs.push(`⚔️ Enemy reinforcements have arrived! (${spawned.spawned.length} units)`);
   }
 
-  // 2. Chapter outcome evaluation
   const outcome = evaluateChapterOutcome(
-    phaseUnits.map((u) => u.unit),
-    context.chapterObjective,
-    false,
-    context.chapter.lordUnitId,
-    { turnNumber: context.turnNumber },
+    phaseUnits.map((u) => u.unit), context.chapterObjective, false, context.chapter.lordUnitId, { turnNumber: context.turnNumber },
   );
 
-  // 3. Switch to Player Phase if ongoing
   if (outcome === 'ongoing') {
-    turnManager.switchPhase('player_phase');
     phaseUnits = healUnitsOnTerrain(phaseUnits, 'player', context.mapData, terrains);
-
-    // Tick transformation / imitation
     const ticked = tickSpecialStates(phaseUnits, context.itemById);
     phaseUnits = ticked.units;
     for (const event of ticked.events) {
-      logs.push(
-        event.kind === 'transform_end'
-          ? `🐉 ${event.unitName} returns to human form.`
-          : `🎭 ${event.unitName}'s imitation ends.`,
-      );
+      logs.push(event.kind === 'transform_end' ? `🐉 ${event.unitName} returns to human form.` : `🎭 ${event.unitName}'s imitation ends.`);
     }
-
-    // Reset player hasActed flags
     phaseUnits = phaseUnits.map((u) =>
       u.unit.faction === 'player' && !u.unit.isDead ? { ...u, unit: { ...u.unit, hasActed: false } } : u,
     );
-
-    // Warn about next turn reinforcements
-    const arriving = announcedReinforcements(context.chapter, context.turnNumber + 1, nextSpawned);
-    if (arriving.length > 0) {
+    if (announcedReinforcements(context.chapter, context.turnNumber + 1, nextSpawned).length > 0) {
       announcements.push('⚠️ Enemy reinforcements will arrive at the end of this turn!');
       logs.push('⚠️ Enemy reinforcements will arrive at the end of this turn!');
     }
   }
-
-  turnManager.replaceUnits(phaseUnits.map(({ unit }) => unit));
 
   return {
     units: phaseUnits,
@@ -369,4 +349,16 @@ export function finalizeEnemyPhase(
     announcements,
     logs,
   };
+}
+
+/** {@link settleEnemyPhase}, then hands the turn back to the player on the given TurnManager. */
+export function finalizeEnemyPhase(
+  units: ExtendedUnitState[],
+  context: EnemyPhaseContext,
+  turnManager: TurnManager,
+): EnemyPhaseOutcome {
+  const outcome = settleEnemyPhase(units, context);
+  if (outcome.chapterOutcome === 'ongoing') turnManager.switchPhase('player_phase');
+  turnManager.replaceUnits(outcome.units.map(({ unit }) => unit));
+  return outcome;
 }

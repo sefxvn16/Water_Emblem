@@ -67,8 +67,8 @@ Quy tắc làm việc, kiến trúc và định dạng mục: theo `AGENTS.md`. 
 Mỗi mục trong giai đoạn này giữ nguyên hành vi game: trước và sau khi tách, test hành vi phải cho cùng kết quả. Mục nào đổi schema JSON hoặc giao diện công khai của core phải được chủ dự án duyệt trước khi code.
 
 - [ ] 54. Định nghĩa `GameEvent` và tách vòng lượt địch khỏi `App.tsx`.
-  - Tiêu chí xong: `src/core/turn/enemyPhase.ts` nhận state + RNG, trả state mới + `GameEvent[]`; `App.tsx` không còn vòng lặp lượt địch; âm thanh và log dựng từ sự kiện; unit test có seed cho tấn công, chết, rơi đồ, cướp làng và kết thúc chương giữa lượt địch.
-  - Kết quả: CHỜ NGƯỜI DÙNG: Chờ duyệt kế hoạch và hình dạng kiểu `GameEvent` (giao diện công khai của core).
+  - Tiêu chí xong: `src/core/turn/enemyPhase.ts` nhận state + RNG, trả state mới + `GameEvent[]`; `App.tsx` không còn vòng lặp lượt địch; âm thanh và log dựng từ sự kiện; unit test có seed cho tấn công, chết, rơi đồ, cướp làng và kết thúc chương giữa lượt địch. test: Water-Emblem/tests/core/enemyPhase.test.ts > kết thúc chương giữa lượt địch khi lord bị hạ thì dừng ngay và không trả lượt
+  - Kết quả: ĐANG LÀM: Chủ dự án yêu cầu "làm tiếp" ngày 2026-12-12; kiểu `GameEvent` đã có sẵn ở `src/core/chapter/events.ts` nên giữ nguyên, không thêm loại mới. Nhánh `cs/54-enemy-phase-core`.
   - Kiểm bởi: subagent
 
 - [ ] 55. Tách hành động người chơi vào core.
