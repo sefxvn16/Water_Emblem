@@ -178,12 +178,13 @@
     {
       "id": "enemy_hunter_1",
       "characterId": "galder_hunter",
-      "name": "Galder Hunter 1",
+      "name": "Galder Hunter (Lv 3)",
       "faction": "enemy",
       "position": {
         "x": 25,
         "y": 1
       },
+      "level": 3,
       "weaponId": "iron_bow",
       "aiRole": "pursue"
     },

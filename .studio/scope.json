@@ -1,43 +1,15 @@
 {
-  "task_id": "57-split-app",
+  "task_id": "53-fe3-audit",
   "plan_items": [
-    54,
-    55,
-    57,
-    58,
-    178
+    53
   ],
   "declared_by": "claude",
   "declared_at": "2026-12-12",
   "allow": [
     "PLAN.md",
-    "Water-Emblem/src/App.tsx",
-    "Water-Emblem/src/core/turn/enemyPhase.ts",
-    "Water-Emblem/src/core/simulation/enemyTurnSimulation.ts",
-    "Water-Emblem/tests/core/enemyPhase.test.ts",
-    "Water-Emblem/src/core/turn/playerActions.ts",
-    "Water-Emblem/tests/core/playerActions.test.ts",
-    "Water-Emblem/src/core/ai/decision.ts",
-    "Water-Emblem/src/core/combat/combatResolution.ts",
-    "Water-Emblem/src/core/data/chapterData.ts",
-    "Water-Emblem/src/core/data/dialogues.ts",
-    "Water-Emblem/src/core/data/loadData.ts",
-    "Water-Emblem/src/storage/saveLoad.ts",
-    "Water-Emblem/src/ui/SaveSlotsModal.tsx",
-    "Water-Emblem/tests/core/dataLoading.test.ts",
-    "Water-Emblem/src/app/BattleScreen.tsx",
-    "Water-Emblem/src/app/BattleWindows.tsx",
-    "Water-Emblem/src/app/StoryScreens.tsx",
-    "Water-Emblem/src/app/constants.ts",
-    "Water-Emblem/src/app/types.ts",
-    "Water-Emblem/src/app/useActionCore.ts",
-    "Water-Emblem/src/app/useBattleFlow.ts",
-    "Water-Emblem/src/app/useBoardDerived.ts",
-    "Water-Emblem/src/app/useChapterLoading.ts",
-    "Water-Emblem/src/app/useGameState.ts",
-    "Water-Emblem/src/app/useItemCommands.ts",
-    "Water-Emblem/src/app/useTileInput.ts",
-    "Water-Emblem/src/app/useUnitCommands.ts",
-    "Water-Emblem/tests/core/appSplit.test.ts"
+    "Game_Design/campaign.md",
+    "Water-Emblem/data/chapters/chapter_01_talys.json",
+    "Water-Emblem/data/chapters/chapter_02_galder.json",
+    "Water-Emblem/tests/core/fe3ChapterAudit.test.ts"
   ]
 }

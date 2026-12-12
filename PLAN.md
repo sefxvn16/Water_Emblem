@@ -58,8 +58,8 @@ Quy tắc làm việc, kiến trúc và định dạng mục: theo `AGENTS.md`. 
   - Kiểm bởi: tôi
 
 - [ ] 53. Đối chiếu quân, vật thể và sự kiện Chương 1–3 với FE3.
-  - Tiêu chí xong: Bảng theo từng chương gồm số quân ta/địch, class, level, vị trí, vũ khí, drop, làng và thưởng, mục tiêu, nhân vật chiêu mộ, cột nguồn FE3 và cột JSON; mọi điểm lệch được sửa hoặc ghi lý do; chơi kiểm trên 2D, ghi thao tác và ảnh.
-  - Kết quả: CHỜ NGƯỜI DÙNG: Chờ duyệt kế hoạch; làm sau mục 46.
+  - Tiêu chí xong: Bảng theo từng chương gồm số quân ta/địch, class, level, vị trí, vũ khí, drop, làng và thưởng, mục tiêu, nhân vật chiêu mộ, cột nguồn FE3 và cột JSON; mọi điểm lệch được sửa hoặc ghi lý do; chơi kiểm trên 2D, ghi thao tác và ảnh. test: Water-Emblem/tests/core/fe3ChapterAudit.test.ts > quân địch Chương 1 đến 3 khớp bảng FE3 trừ các điểm lệch đã ghi lý do
+  - Kết quả: ĐANG LÀM: Chủ dự án duyệt kế hoạch ngày 2026-12-12. Nhánh `cs/53-fe3-audit` từ `main` `22c7c57`. Bảng đối chiếu từng chương nằm ở `Game_Design/campaign.md` mục "Bảng đối chiếu PLAN mục 53", nguồn Serenes Forest và GCGX đọc ngày 2026-12-12. Đã sửa dữ liệu có hai nguồn cùng xác nhận: Chương 1 `enemy_pirate_11` Hand Axe → Iron Axe; Chương 2 `enemy_hunter_1` (phía đông) lên cấp 3. Lệch còn lại đều do test có sẵn khóa giá trị cũ (Chương 1 `enemy_pirate_5` Hand Axe, Chương 2 `galder_pirate_1` Hand Axe và hai Social Knight cấp 3, Chương 3 Vulnerary trên Bandit cấp 1) hoặc cần vật phẩm mới (Door Key của Julian); sửa các chỗ đó cần chủ dự án duyệt đổi test hoặc thêm vật phẩm. Lưới địa hình ba chương trùng lưới tham chiếu FE3 (test thứ hai trong file). Chưa xong: tọa độ từng quân chưa có nguồn xác nhận; chơi kiểm 2D kèm ảnh cần chủ dự án. Kiểm cục bộ: Vitest 66 file/392 test PASS, `tsc --noEmit` PASS, build PASS, Guard, Scope, Audit PASS; e2e chạy trên CI.
   - Kiểm bởi: subagent
 
 ## Giai đoạn 2: Tách luật vào `src/core/` (không đổi hành vi)
