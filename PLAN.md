@@ -61,7 +61,7 @@ Quy tắc làm việc, kiến trúc và định dạng mục: theo `AGENTS.md`. 
 
 - [ ] 53. Đối chiếu quân, vật thể và sự kiện Chương 1–3 với FE3.
   - Tiêu chí xong: Bảng theo từng chương gồm số quân ta/địch, class, level, vị trí, vũ khí, drop, làng và thưởng, mục tiêu, nhân vật chiêu mộ, cột nguồn FE3 và cột JSON; mọi điểm lệch được sửa hoặc ghi lý do; chơi kiểm trên 2D, ghi thao tác và ảnh.
-  - Kết quả: CHỜ NGƯỜI DÙNG: Chờ duyệt kế hoạch; làm sau mục 46.
+  - Kết quả: CHỜ NGƯỜI DÙNG: TẠM GÁC. Chủ dự án 2026-12-12: "tạm để đó để sau này đối chiếu nhiều thứ khác làm mẫu". Không chép nội dung FE3 vào game; nhánh `cs/53-fe3-audit` giữ nguyên, không gộp.
   - Kiểm bởi: subagent
 
 ## Giai đoạn 2: Tách luật vào `src/core/` (không đổi hành vi)
@@ -119,7 +119,7 @@ Mỗi cơ chế phải được chốt luật trong `Game_Design/battle.md` ho�
 
 - [ ] 62. Chốt và triển khai thông tin địch: đường mục tiêu (B02), đòn báo trước (B03), vai trò AI (B10).
   - Tiêu chí xong: Hiển thị khớp đúng hành động thật ở lượt địch kế tiếp (test kiểm dự báo trùng kết quả); AI không dùng thông tin bị che.
-  - Kết quả: CHỜ NGƯỜI DÙNG: Địch công bố mục tiêu dự kiến hay hành động đã khóa? Khi nào được đổi ý?
+  - Kết quả: CHỜ NGƯỜI DÙNG: Chủ dự án 2026-12-12 trả lời "62: không": không làm thêm phần hiện ý định của địch, giữ như hiện có. Chờ chủ dự án đánh dấu đóng.
   - Kiểm bởi: tôi
 
 - [ ] 63. Viện binh báo trước (B04), bảo vệ mục tiêu (B05), thoát bản đồ (B06), boss nhiều pha (B11).
@@ -144,7 +144,7 @@ Mỗi cơ chế phải được chốt luật trong `Game_Design/battle.md` ho�
 
 - [ ] 70. Thiết kế cao độ cho cơ chế lợi thế cao độ (V07) sau khi đặt cao độ FE3 về 0.
   - Tiêu chí xong: Ngày 2026-11-17 cao độ Chương 1–4 được đặt về 0 vì FE3 không có dữ liệu cao độ (luật chơi không đọc cao độ; `boardView` chép sang mô hình, 3D dùng để dựng độ cao ô nên đồi Ch1 nay phẳng trong 3D). Cần: chốt luật V07 trong `battle.md`, quy tắc gán cao độ (ví dụ theo loại địa hình hoặc thiết kế tay) và ghi rõ đây là dữ liệu tự thiết kế, không phải FE3; sửa `Game_Design/art_ui.md` dòng 7 và `overview.md` dòng 18 đang mô tả "cao độ 0–2" cho khớp.
-  - Kết quả: CHỜ NGƯỜI DÙNG: Gắn với mục 61 (chốt luật nhóm vị trí). Cao độ lấy theo loại địa hình hay thiết kế từng bản đồ?
+  - Kết quả: CHỜ NGƯỜI DÙNG: TẠM GÁC, nhánh `cs/70-elevation-rule` không gộp. Chủ dự án 2026-12-12 hỏi "tôi có làm cao độ đâu?". Nguồn: mã V07 (lợi thế cao độ) nằm trong danh sách cơ chế chủ dự án chọn ngày 2026-11-13 (`Game_Design/decisions.md`); mục 104 làm luật ±10 Hit mỗi bậc [Giả định]; mục 70 do phiên AI thêm 2026-11-17 sau khi đặt cao độ bản đồ FE3 về 0. Chưa ai thiết kế cao độ bản đồ; chương 1–3 đều phẳng nên luật V07 hiện không có tác dụng. Chờ chủ dự án chọn giữ V07 (cao độ vẽ sau trong trình sửa màn) hay bỏ hẳn.
   - Kiểm bởi: tôi
 
 - [x] 71. Màn trận 2D toàn màn hình theo bố cục FE3 (chủ dự án yêu cầu 2026-11-17).
@@ -169,7 +169,7 @@ Mỗi cơ chế phải được chốt luật trong `Game_Design/battle.md` ho�
 - [ ] 75. Sửa các phát hiện High/Medium của code review toàn repo ngày 2026-11-18.
   - Nguồn: `reports/code_review_toan_repo_2026-11-18.md` (OCR delegate, 88/88 file, HEAD `4567226`); mã H1–H2, M1–M13 trong file đó. `reports/` bị gitignore, file nằm trong thư mục dự án trên OneDrive.
   - Tiêu chí xong: (1) H1, H2 sửa xong, mỗi lỗi có test tái hiện (unit hoặc Playwright) fail trước khi sửa và pass sau khi sửa. (2) M1, M3, M4, M8 (phần `loadGameState`), M9, M10, M13 sửa xong, có test hoặc bằng chứng kiểm tay ghi lại. (3) M2, M5, M6, M7, M11, M12 thuộc diện sửa lớn hoặc đổi type core: được sửa, hoặc tách thành mục riêng trong `PLAN.md` kèm lý do. (4) Không sửa hay làm yếu test có sẵn; mục cần đổi test ghi lý do và chờ duyệt. (5) Gate `node .studio/gate.mjs` Result: PASS.
-  - Kết quả: CHỜ NGƯỜI DÙNG: H1, H2 sửa xong trên nhánh `cs/water-batch1-h1-h2` (chưa push/merge): H1 — `buildNewGameSnapshot()` mới trong `src/storage/saveLoad.ts`, `onNewGameAtSlot` trong `src/App.tsx` lưu snapshot chương 01 mới thay vì state cũ; test tái hiện `tests/core/saveLoadNewGame.test.ts` (3 test, fail trước khi sửa, pass sau). H2 — `SaveSlotsModal.tsx` dùng giá trị trả về của `deleteSaveSlot`/`copySaveSlot` cho toast và hỏi `window.confirm` trước khi copy đè ô đã có dữ liệu; test tái hiện `tests/browser/saveSlots.spec.ts` (2 test Playwright, test copy fail trước khi sửa vì không có hộp xác nhận, pass sau). Vitest 24 file/153 test PASS, build (`tsc && vite build`) PASS. Gate `node .studio/gate.mjs` 2026-11-19: Result: FAIL — e2e 11 passed / 11 failed, cả 11 lỗi đều ở `tests/browser/battle.spec.ts`. Đã loại trừ: chạy lại `battle.spec.ts` trên HEAD gốc (stash hết sửa đổi) cũng fail đúng 11 test đó (không phải do đợt 1); cài browser Playwright 1254 thật rồi chạy lại gate vẫn fail đúng 11 test đó (không phải do browser). Chẩn đoán bằng test debug tạm (đã xóa): sau khi bấm Save Game, bản lưu vẫn ghi thành công vào IndexedDB và toast 'Game progress saved' vẫn hiện — nhưng chậm ~3,5 giây vì vòng render 3D chiếm main thread trên máy yếu (1,5 CPU), trong khi test chỉ chờ toast 5 giây. Cần chủ dự án quyết: chạy gate trên máy mạnh hơn, hay duyệt tăng timeout cho các assertion chờ toast trong `battle.spec.ts`. Quyết định của chủ dự án 2026-11-19: bỏ test 3D, giao diện mặc định là 2D, chỉ test trên 2D. Lý do (ghi theo AGENTS.md): 3D tạm đóng băng tới giai đoạn port (mục 41); 11 lỗi battle.spec là do vòng render 3D chiếm main thread trên máy yếu. Đã xóa 3 test chỉ-3D (scene loads, drag pan/rotate/zoom, minimap) + 1 test chuyển view 3D/2D trong errorTolerance, và chuyển 8 test luồng chơi sang chạy trên lưới 2D (click tile qua data-testid, cùng mẫu với chapterReplay.spec.ts). Gate `node .studio/gate.mjs` 2026-11-19 sau đợt bỏ test 3D: Result: PASS (build PASS, e2e PASS; battle.spec.ts 9/9 pass trong 25 giây). Quyết định của chủ dự án 2026-11-18: class `knight` thăng lên `cataphract` là CHỦ Ý, không phải lỗi. Đợt 4 (M5/M7/M12) đã có research + brief + spec (`work/water-batch4-m5-m7-m12/`, specs `core-purity`, `data-driven-rules`, `app-assembly`), chờ duyệt M1/M2. Còn chờ chủ dự án: H1 và M5 sửa trong mục này hay tách riêng?
+  - Kết quả: CHỜ NGƯỜI DÙNG: BỎ. Chủ dự án 2026-12-12 xác nhận không có file báo cáo `reports/code_review_toan_repo_2026-11-18.md`, nên không đối chiếu được M1–M13. H1, H2 đã sửa trước đó (`buildNewGameSnapshot`, test `tests/core/saveLoadNewGame.test.ts`, `tests/browser/saveSlots.spec.ts`). Chờ chủ dự án đánh dấu đóng.
   - Kiểm bởi: tôi
 
 - [x] 76. Thiết kế lại giao diện 4 vùng: thông tin cơ bản, chi tiết nhân vật, dự báo chiến đấu, menu setting.
@@ -227,17 +227,17 @@ Mỗi cơ chế phải được chốt luật trong `Game_Design/battle.md` ho�
 
 - [ ] 34. Triển khai reclass và giới hạn class từ Chương 4.
   - Tiêu chí xong: Đối chiếu nhóm class FE11 với class Water Emblem; cho reclass tại màn chuẩn bị từ Chương 4, giữ level/EXP/rank theo luật đã chốt; test core, save và trình duyệt PASS khi Chương 4 có dữ liệu.
-  - Kết quả: CHỜ NGƯỜI DÙNG: Chỉ triển khai khi bắt đầu Chương 4 và đã chốt mapping class Water Emblem.
+  - Kết quả: CHỜ NGƯỜI DÙNG: Phần đổi class đã có ở mục 114 (màn chuẩn bị, từ chương 4, cùng bậc và chung loại vũ khí, không đổi sang Lord/Dancer), dùng cây class trong `Game_Design/characters.md` và `data/classes.json`. Chủ dự án 2026-12-12: danh sách class đã đủ trong Game Design. "Giới hạn class" không có con số nào trong Game Design nên không làm. Chờ chủ dự án đánh dấu đóng.
   - Kiểm bởi: tôi
 
 - [ ] 66. Mở rộng Chương 4 trở đi của Book 1.
   - Tiêu chí xong: Mỗi chương mới đi qua đủ quy trình của mục 51–53 trước khi ghi PASS.
-  - Kết quả: CHỜ NGƯỜI DÙNG: Mở sau khi giai đoạn 1–2 PASS. Phạm vi số chương của bản chơi đầu là bao nhiêu?
+  - Kết quả: CHỜ NGƯỜI DÙNG: Chủ dự án 2026-12-12: bản chơi đầu có 15 chương. Nội dung chương là tự thiết kế, không chép FE3. Cách làm đề xuất: chủ dự án đưa dàn ý từng chương (bối cảnh, mục tiêu, nhân vật gia nhập, boss); bản đồ và quân dựng bằng trình sửa màn (mục 179–181); tên, ảnh, thoại qua trang quản trị (mục 183). Chờ dàn ý và quyết định chương 1–3 hiện tại (chép FE3) có làm lại không.
   - Kiểm bởi: tôi
 
 - [ ] 8. Thêm chế độ mở rộng đã chọn: bản đồ giải đố (Q10), bản đồ ngẫu nhiên (Q12).
   - Tiêu chí xong: Mỗi chế độ có tiêu chí riêng, chạy được, có test logic và không làm hỏng chiến dịch.
-  - Kết quả: CHỜ NGƯỜI DÙNG: Cần chốt quy tắc và phạm vi nội dung Q10, Q12 sau khi chiến dịch mẫu chơi được.
+  - Kết quả: CHỜ NGƯỜI DÙNG: Đã có: Q10 bản đồ giải đố là mục 118 (mục tiêu `puzzle`: tới ô đích hoặc hạ quân đích trong số lượt cho trước), Q12 bản đồ ngẫu nhiên là mục 119 (Random Skirmish ở màn hình tiêu đề, bản đồ 12×10 sinh theo seed). Chờ chủ dự án đánh dấu đóng.
   - Kiểm bởi: tôi
 
 - [ ] 41. Port 3D và đo chi phí render.
