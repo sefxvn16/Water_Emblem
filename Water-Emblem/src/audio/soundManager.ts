@@ -1,77 +1,9 @@
 import { Howl, Howler } from 'howler';
 import type { MoveType } from '../core/grid/types';
 
-export type BgmTrackId =
-  | 'preparation'
-  | 'player_phase'
-  | 'enemy_phase'
-  | 'battle'
-  | 'boss'
-  | 'victory'
-  | 'gameover';
+import { soundSourceList, type BgmTrackId, type SfxTrackId } from './soundSources';
 
-export type SfxTrackId =
-  | 'cursor'
-  | 'select'
-  | 'accept'
-  | 'cancel'
-  | 'invalid'
-  | 'sword'
-  | 'lance'
-  | 'axe'
-  | 'bow'
-  | 'crit'
-  | 'miss'
-  | 'damage'
-  | 'nodamage'
-  | 'death'
-  | 'heal'
-  | 'levelup'
-  | 'step_foot'
-  | 'step_armor'
-  | 'step_horse'
-  | 'step_pegasus'
-  | 'player_phase'
-  | 'enemy_phase'
-  | 'stage_clear'
-  | 'item_get';
-
-const BGM_SOURCES: Record<BgmTrackId, string> = {
-  preparation: '/audio/bgm/bgm_preparation',
-  player_phase: '/audio/bgm/bgm_player_phase',
-  enemy_phase: '/audio/bgm/bgm_enemy_phase',
-  battle: '/audio/bgm/bgm_battle',
-  boss: '/audio/bgm/bgm_boss',
-  victory: '/audio/bgm/bgm_victory',
-  gameover: '/audio/bgm/bgm_gameover',
-};
-
-const SFX_SOURCES: Record<SfxTrackId, string> = {
-  cursor: '/audio/sfx/sfx_cursor',
-  select: '/audio/sfx/sfx_select',
-  accept: '/audio/sfx/sfx_accept',
-  cancel: '/audio/sfx/sfx_cancel',
-  invalid: '/audio/sfx/sfx_invalid',
-  sword: '/audio/sfx/sfx_sword',
-  lance: '/audio/sfx/sfx_lance',
-  axe: '/audio/sfx/sfx_axe',
-  bow: '/audio/sfx/sfx_bow',
-  crit: '/audio/sfx/sfx_crit',
-  miss: '/audio/sfx/sfx_miss',
-  damage: '/audio/sfx/sfx_damage',
-  nodamage: '/audio/sfx/sfx_nodamage',
-  death: '/audio/sfx/sfx_death',
-  heal: '/audio/sfx/sfx_heal',
-  levelup: '/audio/sfx/sfx_levelup',
-  step_foot: '/audio/sfx/sfx_step_foot',
-  step_armor: '/audio/sfx/sfx_step_armor',
-  step_horse: '/audio/sfx/sfx_step_horse',
-  step_pegasus: '/audio/sfx/sfx_step_pegasus',
-  player_phase: '/audio/sfx/sfx_player_phase',
-  enemy_phase: '/audio/sfx/sfx_enemy_phase',
-  stage_clear: '/audio/sfx/sfx_stage_clear',
-  item_get: '/audio/sfx/sfx_item_get',
-};
+export type { BgmTrackId, SfxTrackId };
 
 class SoundManager {
   private bgmCache: Map<BgmTrackId, Howl> = new Map();
@@ -154,9 +86,8 @@ class SoundManager {
 
     let howl = this.bgmCache.get(trackId);
     if (!howl) {
-      const srcBase = BGM_SOURCES[trackId];
       howl = new Howl({
-        src: [`${srcBase}.ogg`, `${srcBase}.mp3`],
+        src: soundSourceList('bgm', trackId),
         loop,
         volume: this._bgmVolume,
         html5: true, // Use streaming for larger BGM tracks
@@ -188,9 +119,8 @@ class SoundManager {
     if (typeof window === 'undefined') return;
     let howl = this.sfxCache.get(trackId);
     if (!howl) {
-      const srcBase = SFX_SOURCES[trackId];
       howl = new Howl({
-        src: [`${srcBase}.ogg`, `${srcBase}.mp3`],
+        src: soundSourceList('sfx', trackId),
         volume: this._sfxVolume,
       });
       this.sfxCache.set(trackId, howl);

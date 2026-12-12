@@ -19,19 +19,30 @@ const WEAPON_TYPE_FALLBACK: Record<string, string> = {
   item: 'vulnerary',
 };
 
+/** Icon shipped with the game for an item id. */
+export function shippedItemIcon(itemId: string): string {
+  const directName = CUSTOM_ITEM_ICON_MAP[itemId] ?? itemId;
+  return `/icons/items/Is_fe03_${directName}.png`;
+}
+
 /**
- * Returns the FE3 icon path for a given item id or weapon type.
+ * Icon per item id in items.json. Starts as the shipped icon; the content pack
+ * (PLAN item 183) may replace it with another picture.
+ */
+export const ITEM_ICONS: Record<string, string> = Object.fromEntries(
+  itemsJson.items.map((item) => [item.id, shippedItemIcon(item.id)]),
+);
+
+/**
+ * Returns the icon path for a given item id or weapon type.
  */
 export function getItemIcon(itemId?: string | null, type?: string | null): string {
-  if (itemId) {
-    const directName = CUSTOM_ITEM_ICON_MAP[itemId] ?? itemId;
-    return `/icons/items/Is_fe03_${directName}.png`;
-  }
+  if (itemId) return ITEM_ICONS[itemId] ?? shippedItemIcon(itemId);
   if (type) {
     const fallback = WEAPON_TYPE_FALLBACK[type.toLowerCase()] ?? 'iron_sword';
-    return `/icons/items/Is_fe03_${fallback}.png`;
+    return ITEM_ICONS[fallback] ?? shippedItemIcon(fallback);
   }
-  return '/icons/items/Is_fe03_iron_sword.png';
+  return ITEM_ICONS.iron_sword ?? shippedItemIcon('iron_sword');
 }
 
 /**

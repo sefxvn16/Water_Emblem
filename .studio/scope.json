@@ -1,6 +1,7 @@
 {
-  "task_id": "admin-page",
+  "task_id": "187-admin-content-more",
   "plan_items": [
+    183,
     210
   ],
   "declared_by": "claude",
@@ -36,7 +37,25 @@
     "Water-Emblem/src/account/accountWatch.ts",
     "Water-Emblem/tests/core/accountWatch.test.ts",
     "Water-Emblem/tests/core/darkoiGate.test.ts",
-    "Water-Emblem/tsconfig.json"
+    "Water-Emblem/tsconfig.json",
+    "Water-Emblem/src/app/StoryScreens.tsx",
+    "Water-Emblem/src/audio/soundManager.ts",
+    "Water-Emblem/src/audio/soundSources.ts",
+    "Water-Emblem/src/content/uiTexts.ts",
+    "Water-Emblem/src/core/content/applyContent.ts",
+    "Water-Emblem/src/core/content/contentPack.ts",
+    "Water-Emblem/src/ui/BattleSettingsMenu.tsx",
+    "Water-Emblem/src/ui/BookSelectModal.tsx",
+    "Water-Emblem/src/ui/TitleScreen.tsx",
+    "Water-Emblem/src/ui/WorldMapModal.tsx",
+    "Water-Emblem/src/ui/contentAdmin/AudioField.tsx",
+    "Water-Emblem/src/ui/contentAdmin/ContentFields.tsx",
+    "Water-Emblem/src/ui/contentAdmin/imageUpload.ts",
+    "Water-Emblem/src/ui/contentAdmin/soundLabels.ts",
+    "Water-Emblem/src/ui/itemIcon.ts",
+    "Water-Emblem/src/ui/worldMapImages.ts",
+    "Water-Emblem/tests/browser/contentAdminTexts.spec.ts",
+    "Water-Emblem/tests/core/contentPackMore.test.ts"
   ],
   "note": "The 8 login files come from base branch cs/darkoi-login (PLAN item 184), unchanged here; listed so the check against main passes. Owner approved 2026-12-12."
 }

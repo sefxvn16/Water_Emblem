@@ -20,7 +20,10 @@ import ch01Dialogues from '../../data/dialogues/chapter_01_dialogues.json' with 
 import ch02Dialogues from '../../data/dialogues/chapter_02_dialogues.json' with { type: 'json' };
 import ch03Dialogues from '../../data/dialogues/chapter_03_dialogues.json' with { type: 'json' };
 import { TERRAIN_COLORS } from '../renderer/terrainStyle2d';
-import { WORLD_MAP_IMAGES } from '../ui/worldMapImages';
+import { REGION_PORTRAITS, WORLD_MAP_IMAGES } from '../ui/worldMapImages';
+import { ITEM_ICONS } from '../ui/itemIcon';
+import { SOUND_FILES } from '../audio/soundSources';
+import { UI_TEXTS } from './uiTexts';
 import { collectContentBase, type ContentSources, type DataRow } from '../core/content/applyContent';
 import { collectTuningBase, type TuningSources } from '../core/content/tuningPack';
 import type { AdminBases } from '../core/content/adminPack';
@@ -43,6 +46,10 @@ export const contentSources: ContentSources = {
   },
   regions: rows(worldMapJson.regions),
   images: WORLD_MAP_IMAGES,
+  itemIcons: ITEM_ICONS,
+  regionPortraits: REGION_PORTRAITS,
+  texts: UI_TEXTS,
+  sounds: SOUND_FILES,
 };
 
 export const tuningSources: TuningSources = {

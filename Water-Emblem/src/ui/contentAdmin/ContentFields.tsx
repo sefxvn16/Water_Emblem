@@ -3,10 +3,11 @@ import React, { useState } from 'react';
 import { CONTENT_SECTIONS, type ContentBase, type ContentPack, type ContentSection } from '../../core/content/contentPack';
 import { DS_COLORS } from '../designSystem';
 import { IMAGE_MAX_SIDE, imageFileToDataUrl } from './imageUpload';
+import { AudioField } from './AudioField';
 
 export const FIELD_LABELS: Record<string, string> = {
   name: 'Tên', title: 'Danh hiệu', avatar: 'Ảnh chân dung', icon: 'Biểu tượng', color: 'Màu ô',
-  image: 'Ảnh', objective: 'Mục tiêu', description: 'Mô tả', speaker: 'Người nói', text: 'Lời thoại',
+  image: 'Ảnh', objective: 'Mục tiêu', description: 'Mô tả', speaker: 'Người nói', text: 'Chữ', ruler: 'Người cai trị', notable: 'Nhân vật tiêu biểu (cách nhau dấu phẩy)', figure: 'Chú thích chân dung', portrait: 'Chân dung', audio: 'Tệp âm thanh',
 };
 
 export type ChangeValue = (section: ContentSection, id: string, field: string, value: string) => void;
@@ -29,7 +30,9 @@ function FieldEditor({ section, id, field, pack, base, problem, onChange }: Fiel
   const [uploadError, setUploadError] = useState<string | null>(null);
   const set = (next: string) => onChange(section, id, field, next);
   let editor: React.ReactNode;
-  if (field === 'avatar' || field === 'image') {
+  if (field === 'audio') {
+    editor = <AudioField label={label} value={value} onChange={set} />;
+  } else if (field === 'avatar' || field === 'image' || field === 'portrait') {
     const world = section === 'images';
     editor = (
       <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -61,7 +64,7 @@ function FieldEditor({ section, id, field, pack, base, problem, onChange }: Fiel
     );
   } else if (field === 'color') {
     editor = <input type="color" aria-label={label} value={/^#[0-9a-fA-F]{6}$/.test(value) ? value : '#000000'} onChange={(e) => set(e.target.value)} />;
-  } else if (field === 'text' || field === 'objective' || field === 'description') {
+  } else if (field === 'text' || field === 'objective' || field === 'description' || field === 'notable') {
     editor = <textarea aria-label={label} value={value} rows={2} onChange={(e) => set(e.target.value)} style={{ width: '100%', minWidth: 260 }} />;
   } else {
     editor = <input aria-label={label} value={value} onChange={(e) => set(e.target.value)} style={{ width: field === 'icon' ? 60 : 180 }} />;
@@ -71,7 +74,7 @@ function FieldEditor({ section, id, field, pack, base, problem, onChange }: Fiel
       {editor}
       {changed !== undefined && (
         <div style={{ fontSize: 11, color: DS_COLORS.muted, display: 'flex', gap: 6, alignItems: 'center' }}>
-          <span>Gốc: {field === 'avatar' || field === 'image' ? (original ? 'ảnh gốc' : 'không có') : original || '(trống)'}</span>
+          <span>Gốc: {field === 'avatar' || field === 'image' || field === 'portrait' || field === 'audio' ? (original ? 'tệp gốc' : 'không có') : original || '(trống)'}</span>
           <button type="button" style={{ fontSize: 11 }} aria-label={`Trả về gốc ${label}`} onClick={() => set(original)}>↺</button>
         </div>
       )}

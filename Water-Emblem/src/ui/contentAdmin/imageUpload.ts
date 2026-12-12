@@ -2,7 +2,7 @@
 // (PLAN item 183). Small pictures keep the pack small enough for browser storage.
 
 /** Longest side, in pixels, for each picture field. */
-export const IMAGE_MAX_SIDE: Record<string, number> = { avatar: 128, image: 128, world: 2048 };
+export const IMAGE_MAX_SIDE: Record<string, number> = { avatar: 128, image: 128, portrait: 128, world: 2048 };
 
 export async function imageFileToDataUrl(file: File, maxSide: number, type: 'image/png' | 'image/jpeg'): Promise<string> {
   const url = URL.createObjectURL(file);

@@ -7,6 +7,7 @@ import { WorldMapModal } from '../ui/WorldMapModal';
 import { DialogueBox } from '../ui/DialogueBox';
 import { BattlePreparationModal } from '../ui/BattlePreparationModal';
 import type { Game } from './types';
+import { UI_TEXTS } from '../content/uiTexts';
 
 // PLAN item 57: part of the battle screen markup, moved out of App.tsx unchanged.
 export function StoryScreens({ g }: { readonly g: Game }) {
@@ -107,7 +108,7 @@ export function StoryScreens({ g }: { readonly g: Game }) {
           <div style={{ backgroundColor: '#7f1d1d', border: '2px solid #ef4444', borderRadius: '12px', padding: '28px', maxWidth: '460px', textAlign: 'center', boxShadow: '0 8px 30px rgba(0,0,0,0.8)' }}>
             <h2 style={{ margin: '0 0 10px 0', color: '#fca5a5', fontSize: '24px' }}>💀 GAME OVER</h2>
             <p style={{ fontSize: '15px', lineHeight: '1.6', color: '#fee2e2', marginBottom: '20px' }}>
-              Prince Marth has fallen in battle...<br />The kingdom of Altea has lost all hope.
+              {UI_TEXTS.game_over_line1}<br />{UI_TEXTS.game_over_line2}
             </p>
             <div style={{ display: 'flex', gap: '12px', justifyContent: 'center' }}>
               <button onClick={() => handleLoad()} style={{ padding: '10px 20px', backgroundColor: '#3b82f6', border: 'none', borderRadius: '6px', color: '#fff', fontWeight: 'bold', cursor: 'pointer' }}>
