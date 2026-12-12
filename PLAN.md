@@ -853,6 +853,11 @@ Mỗi cơ chế phải được chốt luật trong `Game_Design/battle.md` ho�
   - Nguồn: CI run 48970766194 trên nhánh `cs/54-enemy-phase-core` (2026-12-12) in `BLOCK không tìm được mốc so sánh với 'main'`. `done.mjs` (dòng 185 và 335) chạy `git merge-base main HEAD`, nhưng trên máy GitHub chỉ có `refs/remotes/origin/main` (bước "Fetch main" của `gate.yml`), không có nhánh cục bộ `main`; vì vậy Install, Playwright và Gate bị bỏ qua, nhánh việc nào cũng không được CI chạy e2e.
   - Tiêu chí xong: CI chạy đủ Guard, Scope, Audit, Gate trên một nhánh việc; sửa nằm trong `.studio/done.mjs` hoặc `.github/workflows/gate.yml` nên chỉ chủ dự án được duyệt và làm. manual: .github/workflows/gate.yml
   - Kết quả: ĐANG LÀM: Chủ dự án chọn "Sửa cổng kiểm" (2026-12-12) và đồng ý đưa riêng dòng sửa vào `main`. Commit `9799a6c` trên `main`: bước "Fetch main" của `gate.yml` tạo nhánh cục bộ `main` từ `origin/main` khi chưa có. CI run 48971130895 (`main`) và 48971145252 (`cs/54-enemy-phase-core`) đều chạy hết các bước, `Result: PASS`. Chưa có token DONE-OK vì `done.mjs check` cần gate chạy đủ ở máy có trình duyệt.
+- [ ] 179. Định dạng màn chơi tự nhập: một file `.stage.json` gồm bản đồ, chương và nhân vật riêng, kiểm bằng bộ kiểm của game; kèm tài liệu và một màn mẫu tự đặt.
+  - Nguồn: Chủ 2026-12-12 chọn hướng 2 "làm công cụ nhập màn chơi" để tự nhập dữ liệu màn, thay cho việc AI nhập nội dung FE3.
+  - Tiêu chí xong: test: Water-Emblem/tests/core/stagePackage.test.ts > màn mẫu tự đặt nạp được bằng đúng bộ kiểm của game
+  - Kết quả: ĐANG LÀM: 2026-12-12 trên nhánh `cs/179-stage-format` (chưa gộp). `src/core/data/stagePackage.ts` (`parseStagePackage`, `checkStagePackage` trả lỗi dạng chữ, `createBlankStageMap`); nhân vật riêng của màn gộp với `data/characters.json` khi kiểm và không được trùng mã. Tài liệu `Game_Design/stage_format.md`. Màn mẫu `data/stages/sample_ben_do.stage.json` (Bến đò Thanh Khê, 10×8, 3 quân ta, 4 quân địch, 1 làng, 1 rương; nhân vật và tên tự đặt, dùng class và vũ khí chung có sẵn). Test mới 3 ca. Chưa có trình sửa (mục 180) và chưa chơi thử được trong game (mục 181).
+  - Kiểm bởi: tôi
 
 ## Lịch sử: mục 1–45 (do các phiên trước ghi)
 

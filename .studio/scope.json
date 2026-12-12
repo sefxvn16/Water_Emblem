@@ -1,15 +1,15 @@
 {
-  "task_id": "59-xstate-phase",
+  "task_id": "179-stage-format",
   "plan_items": [
-    59
+    179
   ],
   "declared_by": "claude",
   "declared_at": "2026-12-12",
   "allow": [
     "PLAN.md",
-    "AGENTS.md",
-    "Water-Emblem/src/core/turn/turnMachine.ts",
-    "Water-Emblem/src/core/turn/turnManager.ts",
-    "Water-Emblem/tests/core/turnMachine.test.ts"
+    "Game_Design/stage_format.md",
+    "Water-Emblem/src/core/data/stagePackage.ts",
+    "Water-Emblem/data/stages/sample_ben_do.stage.json",
+    "Water-Emblem/tests/core/stagePackage.test.ts"
   ]
 }
