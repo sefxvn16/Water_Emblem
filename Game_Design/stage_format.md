@@ -66,5 +66,5 @@ Mỗi dòng có cùng dạng với một dòng trong `data/characters.json`: `id
 ## Giới hạn hiện tại
 
 - Bộ kiểm báo từng lỗi một; sửa xong lỗi đầu thì chạy lại để thấy lỗi tiếp.
-- Trình sửa bản đồ trong trình duyệt và nút chơi thử màn tự nhập là PLAN mục 180 và 181.
+- Trình sửa bản đồ mở ở địa chỉ `/?editor` (PLAN mục 180). Nút chơi thử màn tự nhập là PLAN mục 181.
 - Màn tự nhập không tự vào chuỗi chương của game; hội thoại mở đầu/kết thúc chưa có trong định dạng này.

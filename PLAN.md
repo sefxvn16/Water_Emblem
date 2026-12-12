@@ -858,6 +858,11 @@ Mỗi cơ chế phải được chốt luật trong `Game_Design/battle.md` ho�
   - Tiêu chí xong: test: Water-Emblem/tests/core/stagePackage.test.ts > màn mẫu tự đặt nạp được bằng đúng bộ kiểm của game
   - Kết quả: ĐANG LÀM: 2026-12-12 trên nhánh `cs/179-stage-format` (chưa gộp). `src/core/data/stagePackage.ts` (`parseStagePackage`, `checkStagePackage` trả lỗi dạng chữ, `createBlankStageMap`); nhân vật riêng của màn gộp với `data/characters.json` khi kiểm và không được trùng mã. Tài liệu `Game_Design/stage_format.md`. Màn mẫu `data/stages/sample_ben_do.stage.json` (Bến đò Thanh Khê, 10×8, 3 quân ta, 4 quân địch, 1 làng, 1 rương; nhân vật và tên tự đặt, dùng class và vũ khí chung có sẵn). Test mới 3 ca. Chưa có trình sửa (mục 180) và chưa chơi thử được trong game (mục 181).
   - Kiểm bởi: tôi
+- [ ] 180. Trình sửa màn chơi trong trình duyệt: vẽ địa hình, đặt quân, chọn chủ tướng và điều kiện thắng, mở/lưu file `.stage.json`, kiểm hợp lệ ngay khi sửa.
+  - Nguồn: Chủ 2026-12-12 chọn hướng 2 "làm công cụ nhập màn chơi" (đi cùng mục 179).
+  - Tiêu chí xong: test: Water-Emblem/tests/core/stageEditing.test.ts > màn dựng bằng các thao tác của trình sửa qua được bộ kiểm của game
+  - Kết quả: ĐANG LÀM: 2026-12-12 trên nhánh `cs/180-stage-editor` (xếp trên `cs/179-stage-format`, chưa gộp). Mở bằng `/?editor` (tải riêng, không làm nặng bản game). Thao tác thuần ở `src/core/data/stageEditing.ts` (vẽ ô, vẽ làng/rương tự thêm phần thưởng mặc định, đặt/xóa quân, giữ chủ tướng và boss khớp bàn cờ, đổi tên); giao diện ở `src/ui/stageEditor/` (lưới ô, bảng công cụ, bảng điều kiện chương, hoàn tác 50 bước, khung trạng thái chạy `checkStagePackage`). Trình sửa chỉ đặt hai điều kiện thắng (hạ hết địch, hạ boss); viện binh, chiêu mộ, cửa, bảo vệ, thoát vẫn sửa trong file. Test mới: 3 ca Vitest và `tests/browser/stageEditor.spec.ts` (chạy trên CI). Chưa chơi thử màn trong game (mục 181).
+  - Kiểm bởi: tôi
 
 ## Lịch sử: mục 1–45 (do các phiên trước ghi)
 

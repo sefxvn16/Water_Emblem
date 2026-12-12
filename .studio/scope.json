@@ -1,7 +1,8 @@
 {
-  "task_id": "179-stage-format",
+  "task_id": "180-stage-editor",
   "plan_items": [
-    179
+    179,
+    180
   ],
   "declared_by": "claude",
   "declared_at": "2026-12-12",
@@ -9,7 +10,14 @@
     "PLAN.md",
     "Game_Design/stage_format.md",
     "Water-Emblem/src/core/data/stagePackage.ts",
+    "Water-Emblem/src/core/data/stageEditing.ts",
+    "Water-Emblem/src/ui/stageEditor/StageBoard.tsx",
+    "Water-Emblem/src/ui/stageEditor/StageEditor.tsx",
+    "Water-Emblem/src/ui/stageEditor/stageEditorData.ts",
+    "Water-Emblem/src/main.tsx",
     "Water-Emblem/data/stages/sample_ben_do.stage.json",
-    "Water-Emblem/tests/core/stagePackage.test.ts"
+    "Water-Emblem/tests/core/stagePackage.test.ts",
+    "Water-Emblem/tests/core/stageEditing.test.ts",
+    "Water-Emblem/tests/browser/stageEditor.spec.ts"
   ]
 }
