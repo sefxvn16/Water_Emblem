@@ -254,7 +254,7 @@ Mỗi cơ chế phải được chốt luật trong `Game_Design/battle.md` ho�
 
 - [ ] 9. Kiểm thử, tối ưu và phát hành.
   - Tiêu chí xong: Gate PASS; chơi hết phạm vi đã duyệt; kiểm trên trình duyệt và thiết bị đã chốt; kiểm quyền sử dụng hình ảnh, âm thanh; bản phát hành được chủ dự án duyệt trước khi publish.
-  - Kết quả: CHỜ NGƯỜI DÙNG: Chọn nền tảng triển khai và thời điểm publish.
+  - Kết quả: CHỜ NGƯỜI DÙNG: Chủ dự án 2026-12-12: "bạn lựa chọn giúp tôi, tôi chỉ cần là miễn phí vì chơi 1 mình". Chọn Cloudflare Pages (gói miễn phí, nối được repo GitHub riêng tư, tự dựng lại mỗi lần đẩy lên `main`). Nhánh `cs/184-hosting` thêm `Water-Emblem/.node-version` (Node 20, giống CI). Cấu hình khi tạo dự án Pages: thư mục gốc `Water-Emblem`, lệnh dựng `npm run build`, thư mục xuất `dist`, nhánh chính `main`. Chủ dự án tự làm: tạo tài khoản Cloudflare, Workers & Pages → Create → Pages → Connect to Git, cho Cloudflare quyền đọc repo `Water_Emblem`, điền cấu hình trên. Địa chỉ `*.pages.dev` ai có link cũng mở được; muốn chỉ mình vào thì bật Cloudflare Access (miễn phí) cho email của mình. Chờ chủ dự án làm các bước tài khoản.
   - Kiểm bởi: người dùng
 
 - [x] 83. Đường di chuyển: nút tròn ở ô bắt đầu phải nhìn thấy được (hiện bị avatar che).

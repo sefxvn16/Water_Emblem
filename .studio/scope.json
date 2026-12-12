@@ -1,7 +1,8 @@
 {
-  "task_id": "183-content-admin",
+  "task_id": "184-hosting",
   "plan_items": [
     8,
+    9,
     34,
     41,
     53,
@@ -50,6 +51,7 @@
     "Water-Emblem/src/renderer/Grid2D.tsx",
     "Water-Emblem/src/storage/saveLoad.ts",
     "Water-Emblem/tests/core/contentPack.test.ts",
-    "Water-Emblem/tests/browser/contentAdmin.spec.ts"
+    "Water-Emblem/tests/browser/contentAdmin.spec.ts",
+    "Water-Emblem/.node-version"
   ]
 }
