@@ -15,8 +15,4 @@ test('tile coordinates are hidden on the battle board', async ({ page }) => {
   const label = page.getByText('20,5', { exact: true });
   await expect(label).toHaveCSS('opacity', '0');
   await expect(page.getByText('0,0', { exact: true })).toHaveCSS('opacity', '0');
-  const shot = await page.getByTestId('tile-20-5').evaluate((el) => (el.closest('[data-testid]')?.parentElement as HTMLElement).getBoundingClientRect().toJSON());
-  const buf = await page.screenshot({ type: 'jpeg', quality: 45, clip: { x: Math.max(0, shot.x), y: Math.max(0, shot.y), width: 640, height: 384 } });
-  console.log('SHOT_BEGIN' + buf.toString('base64') + 'SHOT_END');
-  expect('temp visual check').toBe('remove me');
 });
