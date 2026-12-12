@@ -53,6 +53,7 @@
     "Water-Emblem/src/storage/saveLoad.ts",
     "Water-Emblem/tests/core/contentPack.test.ts",
     "Water-Emblem/tests/browser/contentAdmin.spec.ts",
-    "Water-Emblem/.node-version"
+    "Water-Emblem/.node-version",
+    "Game_Design/deploy_cloudflare.md"
   ]
 }
