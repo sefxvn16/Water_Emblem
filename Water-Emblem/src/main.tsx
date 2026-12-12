@@ -7,6 +7,10 @@ import ReactDOM from 'react-dom/client';
 import App from './App';
 import { defaultRNG } from './core/combat/rng';
 import { STAGE_PLAY_KEY, registerStage } from './core/data/customStage';
+import { browserWatchHost, startAccountWatch } from './account/accountWatch';
+
+// On the hosted site, a locked or signed-out Darkoi account stops the game (PLAN item 184).
+if (import.meta.env.PROD) startAccountWatch(browserWatchHost(window));
 
 // ?seed=<int> makes combat RNG reproducible for browser tests (dev server only).
 const seedParam = import.meta.env.DEV ? new URLSearchParams(window.location.search).get('seed') : null;

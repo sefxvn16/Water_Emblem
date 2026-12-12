@@ -25,6 +25,6 @@
       "@data/*": ["data/*"]
     }
   },
-  "include": ["src", "tests", "data"],
+  "include": ["src", "tests", "data", "server", "functions"],
   "exclude": ["**/_backup/**"]
 }
