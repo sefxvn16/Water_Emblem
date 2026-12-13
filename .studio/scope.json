@@ -1,32 +1,17 @@
 {
-  "task_id": "192-public-game",
+  "task_id": "216-cloud-saves-d1",
   "plan_items": [
-    214,
-    215
+    216
   ],
   "declared_by": "claude",
   "declared_at": "2026-12-13",
   "allow": [
     "PLAN.md",
     "Game_Design/deploy_cloudflare.md",
-    "Water-Emblem/functions/_middleware.ts",
-    "Water-Emblem/functions/api/content.ts",
-    "Water-Emblem/server/publicSite.ts",
-    "Water-Emblem/server/playerAccount.ts",
     "Water-Emblem/server/cloudSaves.ts",
-    "Water-Emblem/server/darkoiGate.ts",
-    "Water-Emblem/src/appMain.tsx",
-    "Water-Emblem/src/account/cloudSync.ts",
-    "Water-Emblem/src/account/cloudBoot.ts",
-    "Water-Emblem/src/storage/saveEvents.ts",
-    "Water-Emblem/src/storage/saveLoad.ts",
-    "Water-Emblem/src/ui/CloudSavePanel.tsx",
-    "Water-Emblem/src/ui/TitleScreen.tsx",
-    "Water-Emblem/tests/core/publicSite.test.ts",
-    "Water-Emblem/tests/core/cloudSaves.test.ts",
-    "Water-Emblem/tests/core/cloudSync.test.ts",
-    "Water-Emblem/tests/core/adminApi.test.ts",
-    "Water-Emblem/tests/core/darkoiGate.test.ts"
+    "Water-Emblem/server/cloudSavesD1.ts",
+    "Water-Emblem/server/playerAccount.ts",
+    "Water-Emblem/tests/core/cloudSavesD1.test.ts"
   ],
-  "note": "Public game; optional Darkoi sign-in for cloud saves; /admin still gated. Owner approved the 2 old gate test edits (2026-12-13 'Cho sửa')."
+  "note": "Cloud saves move from Workers KV to D1 (atomic check-and-write); KV path kept when D1 is not bound."
 }

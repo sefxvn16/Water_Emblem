@@ -1,4 +1,6 @@
 // Cloud copies of the three save files for a signed-in Darkoi player (PLAN item 215).
+// Since PLAN item 216 the site uses cloudSavesD1.ts when a D1 database is bound; this KV
+// version stays for a site that only has the KV namespace, and shares its checks with it.
 // One Workers KV value per player and file, holding the save, the copy it replaced and a
 // small write count. Cloudflare's free plan allows 1,000 KV writes a day for the whole site,
 // so each file takes at most one write every MIN_WRITE_GAP_MS and DAILY_WRITES a day (60 a player).
@@ -10,7 +12,8 @@ export const SAVES_API = '/api/saves';
 export const CLOUD_SLOTS = ['slot1', 'slot2', 'slot3'] as const;
 export const MIN_WRITE_GAP_MS = 20_000;
 export const DAILY_WRITES = 20;
-export const MAX_SAVE_BYTES = 2 * 1024 * 1024;
+// D1 keeps a row up to 2,000,000 bytes, so a save stays a little under that.
+export const MAX_SAVE_BYTES = 1_900_000;
 
 /** The part of a Workers KV namespace this file uses. */
 export interface SaveStore {
@@ -47,7 +50,7 @@ export function saveMeta(save: unknown): SaveMeta | null {
   return { timestamp: save.timestamp, chapterId: save.chapterId, turnNumber: turn };
 }
 
-function reply(status: number, body: object): Response {
+export function reply(status: number, body: object): Response {
   return new Response(JSON.stringify(body), { status, headers: { ...SECURITY_HEADERS, 'Content-Type': 'application/json; charset=utf-8' } });
 }
 
@@ -70,6 +73,36 @@ async function readStored(store: SaveStore, key: string): Promise<Stored | null>
   }
 }
 
+export interface PutBody {
+  save: Record<string, unknown>;
+  meta: SaveMeta;
+  /** Cloud copy's timestamp at the device's last sync; null when it had none. */
+  base: number | null;
+  force: boolean;
+}
+
+/** Reads and checks the body of a PUT; a Response when it is refused. */
+export async function readPut(request: Request): Promise<PutBody | Response> {
+  const text = await request.text();
+  if (new TextEncoder().encode(text).byteLength > MAX_SAVE_BYTES) return reply(413, { error: 'too-large' });
+  let body: unknown;
+  try {
+    body = JSON.parse(text);
+  } catch {
+    return reply(400, { error: 'bad-body' });
+  }
+  if (!isRecord(body)) return reply(400, { error: 'bad-body' });
+  const meta = saveMeta(body.save);
+  const base = body.base === null || typeof body.base === 'number' ? body.base : undefined;
+  if (!meta || base === undefined || !isRecord(body.save)) return reply(400, { error: 'bad-body' });
+  return { save: body.save, meta, base, force: body.force === true };
+}
+
+export const slotOf = (path: string): string | null => {
+  const slot = path.slice(SAVES_API.length + 1);
+  return (CLOUD_SLOTS as readonly string[]).includes(slot) ? slot : null;
+};
+
 export async function handleSaves(request: Request, store: SaveStore, playerId: string, now: number): Promise<Response> {
   const path = new URL(request.url).pathname;
   if (path === SAVES_API) {
@@ -82,8 +115,8 @@ export async function handleSaves(request: Request, store: SaveStore, playerId: 
     return reply(200, { slots });
   }
 
-  const slot = path.slice(SAVES_API.length + 1);
-  if (!(CLOUD_SLOTS as readonly string[]).includes(slot)) return reply(404, { error: 'not-found' });
+  const slot = slotOf(path);
+  if (!slot) return reply(404, { error: 'not-found' });
   const key = saveKey(playerId, slot);
 
   if (request.method === 'GET') {
@@ -92,18 +125,10 @@ export async function handleSaves(request: Request, store: SaveStore, playerId: 
   }
   if (request.method !== 'PUT') return reply(405, { error: 'method' });
 
-  const text = await request.text();
-  if (text.length > MAX_SAVE_BYTES) return reply(413, { error: 'too-large' });
-  let body: unknown;
-  try {
-    body = JSON.parse(text);
-  } catch {
-    return reply(400, { error: 'bad-body' });
-  }
-  if (!isRecord(body)) return reply(400, { error: 'bad-body' });
-  const meta = saveMeta(body.save);
-  const base = body.base === null || typeof body.base === 'number' ? body.base : undefined;
-  if (!meta || base === undefined) return reply(400, { error: 'bad-body' });
+  const put = await readPut(request);
+  if (put instanceof Response) return put;
+  const { meta, base } = put;
+  const body = { save: put.save, force: put.force };
 
   const current = await readStored(store, key);
   const cloud = current ? saveMeta(current.save) : null;
@@ -118,7 +143,7 @@ export async function handleSaves(request: Request, store: SaveStore, playerId: 
   }
   if (writes >= DAILY_WRITES) return reply(429, { error: 'daily-limit' });
 
-  const next: Stored = { v: 1, save: body.save as Record<string, unknown>, previous: current?.save ?? null, storedAt: now, day, writes: writes + 1 };
+  const next: Stored = { v: 1, save: body.save, previous: current?.save ?? null, storedAt: now, day, writes: writes + 1 };
   try {
     await store.put(key, JSON.stringify(next));
   } catch {

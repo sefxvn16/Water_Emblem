@@ -45,7 +45,7 @@ Nếu sau này gắn tên miền riêng, cần tạo thêm một application cho
 
 Game mở công khai: ai vào `https://we.darkoi.com` cũng chơi được, không cần đăng nhập (chủ dự án 2026-12-13). Đăng nhập Darkoi là tùy chọn, chỉ để lưu 3 file save lên mây và chơi tiếp ở máy khác. Mọi tài khoản Darkoi đều đăng nhập được ("ai có tài khoản Darkoi cũng đăng nhập được"). Trang quản trị vẫn chỉ admin vào được (Phần 4).
 
-Code: `Water-Emblem/functions/_middleware.ts` chuyển `/auth/*` và `/api/saves/*` sang `server/playerAccount.ts` và `server/cloudSaves.ts`; mọi đường dẫn khác của game đi thẳng, không qua đăng nhập. Thiếu cấu hình thì game vẫn chạy và lưu trên máy, màn hình tiêu đề báo "Cloud saves are not set up".
+Code: `Water-Emblem/functions/_middleware.ts` chuyển `/auth/*` và `/api/saves/*` sang `server/playerAccount.ts`, rồi `server/cloudSavesD1.ts` (D1, mục 216) hoặc `server/cloudSaves.ts` (KV, khi chưa gắn D1); mọi đường dẫn khác của game đi thẳng, không qua đăng nhập. Thiếu cấu hình thì game vẫn chạy và lưu trên máy, màn hình tiêu đề báo "Cloud saves are not set up".
 
 Các bước để bật lưu trên mây:
 
@@ -55,11 +55,16 @@ Các bước để bật lưu trên mây:
    - `redirectUris`: `["https://we.darkoi.com/auth/callback"]`
    Spec accounts R15, R22 yêu cầu game qua kiểm an ninh trước khi thêm (D-79).
 3. Cloudflare: **Workers & Pages** > `water-emblem` > **Settings** > **Variables and Secrets**, cho môi trường Production thêm `SESSION_SECRET` (kiểu Secret): một chuỗi ngẫu nhiên dài ít nhất 32 ký tự, ví dụ kết quả của `openssl rand -base64 48`. Đổi chuỗi này thì mọi người phải đăng nhập lại. `ALLOWED_PLAYER_IDS` không còn dùng.
-4. Save trên mây nằm chung namespace KV với trang quản trị (binding `WE_ADMIN_KV`, Phần 4), khóa bắt đầu bằng `save:`. Chưa gắn KV thì đăng nhập được nhưng báo không lưu lên mây được.
+4. Chỗ lưu save trên mây là một cơ sở dữ liệu D1 riêng (mục 216):
+   - **Storage & databases** > **D1 SQL database** > **Create database**, đặt tên ví dụ `water-emblem-saves`, vị trí để mặc định.
+   - **Workers & Pages** > `water-emblem` > **Settings** > **Bindings** > **Add** > **D1 database**. Tên biến: `WE_SAVES_DB`; chọn cơ sở dữ liệu vừa tạo. Làm cho môi trường Production.
+   - Không cần chạy lệnh SQL nào: máy chủ tự tạo hai bảng `cloud_saves` và `cloud_saves_previous` ở lần dùng đầu.
+   Chưa gắn D1 thì máy chủ dùng tạm namespace KV của trang quản trị (`WE_ADMIN_KV`, khóa `save:`) như bản mục 215; chưa gắn cả hai thì đăng nhập được nhưng báo không lưu lên mây được. Save đã nằm trong KV không tự chuyển sang D1 (mục 215 mới gộp vài giờ trước mục 216; tôi chưa kiểm được trong KV đã có save nào chưa).
 5. Thử: mở `https://we.darkoi.com` trong cửa sổ ẩn danh, game phải hiện ngay. Bấm "Sign in with Darkoi" ở màn hình tiêu đề, đăng nhập xong quay lại game; lưu một file rồi mở game ở máy khác, đăng nhập cùng tài khoản, file phải hiện ra.
 
 Lưu ý:
-- Hạn mức miễn phí của Workers KV là 1.000 lần ghi mỗi ngày cho cả trang. Game chỉ tải lên khi người chơi tự lưu một file (game không tự lưu), và máy chủ nhận tối đa 1 lần ghi mỗi 20 giây và 20 lần mỗi ngày cho mỗi file, tức 60 lần một người chơi. Hết lượt thì save vẫn nằm trên máy, lần mở game sau sẽ tải lên.
+- Vì sao D1 thay KV: KV chỉ nhất quán dần, chỗ khác trên mạng Cloudflare có thể thấy bản cũ 60 giây hoặc lâu hơn, và hai lần ghi cùng một khóa thì lần sau đè lần trước (developers.cloudflare.com/kv/concepts/how-kv-works). Lưu ở máy này rồi mở ngay máy kia thì máy kia có thể đọc bản cũ và đè mất bản mới trên mây. D1 đọc luôn bản mới nhất, và việc kiểm "bản trên mây vẫn là bản máy này đồng bộ lần trước" với việc ghi chạy trong một giao dịch (`batch`), nên hai máy ghi cùng lúc chỉ một máy được, máy kia được hỏi giữ bản nào. Hạn mức miễn phí của D1 là 100.000 dòng ghi và 5 triệu dòng đọc mỗi ngày, 5 GB dữ liệu, một dòng tối đa 2 MB (developers.cloudflare.com/d1/platform/limits); một lần lưu ghi 2 dòng (bản mới và bản vừa thay).
+- Hạn mức miễn phí của Workers KV là 1.000 lần ghi mỗi ngày cho cả tài khoản Cloudflare (chung với trang quản trị). Game chỉ tải lên khi người chơi tự lưu một file (game không tự lưu), và máy chủ nhận tối đa 1 lần ghi mỗi 20 giây và 20 lần mỗi ngày cho mỗi file, tức 60 lần một người chơi. Hết lượt thì save vẫn nằm trên máy, lần mở game sau sẽ tải lên.
 - Mỗi file trên mây giữ thêm bản nó vừa thay, để lấy lại nếu chọn nhầm. Khi cả máy và mây cùng đổi một file, game hỏi giữ bản nào (giống Steam Cloud).
 - Đăng nhập chỉ chạy ở `we.darkoi.com` (địa chỉ trả về duy nhất đã đăng ký). Ở `water-emblem.pages.dev` vẫn chơi được, save chỉ nằm trên máy.
 - **Settings** > **Runtime** > **Fail open / closed**: giờ game công khai nên để **Fail open** cũng an toàn: khi hết hạn mức Functions trong ngày, game vẫn tải được, chỉ đăng nhập, lưu trên mây và trang quản trị tạm không dùng được (API ghi nội dung chỉ có trong Functions nên lúc đó không ai ghi được; điều này suy ra từ code, chưa thử trên Cloudflare). **Fail closed** thì lúc đó cả game không tải được.

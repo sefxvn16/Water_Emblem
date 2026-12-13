@@ -12,12 +12,15 @@ import {
 import { cookieHeader, cookieKey, randomToken, readCookie, seal, sha256Base64Url, unseal } from './sealedCookie';
 import { page, pages } from './gatePages';
 import { handleSaves, isSavesPath, type SaveStore } from './cloudSaves';
+import { handleSavesD1, type SaveDb } from './cloudSavesD1';
 
 export const LOGIN_PATH = '/auth/login';
 
 export interface AccountEnv {
   SESSION_SECRET?: string;
-  /** Saves share the admin page's Workers KV namespace, under keys that start with `save:`. */
+  /** Cloud saves in Cloudflare D1 (PLAN item 216); used whenever it is bound. */
+  WE_SAVES_DB?: SaveDb;
+  /** Older place for saves: the admin page's Workers KV namespace, keys starting with `save:`. Used only without WE_SAVES_DB. */
   WE_ADMIN_KV?: SaveStore;
 }
 
@@ -117,6 +120,7 @@ export async function handleAccount(request: Request, env: AccountEnv, deps: Gat
     if (request.method !== 'GET' && !sameSite(request)) return json(403, { error: 'forbidden' });
     const result = await confirm(RECHECK_MS);
     if ('response' in result) return result.response;
+    if (env.WE_SAVES_DB) return withCookies(await handleSavesD1(request, env.WE_SAVES_DB, result.session.playerId, now), result.cookies);
     if (!env.WE_ADMIN_KV) return json(503, { error: 'not-configured' }, result.cookies);
     return withCookies(await handleSaves(request, env.WE_ADMIN_KV, result.session.playerId, now), result.cookies);
   }
