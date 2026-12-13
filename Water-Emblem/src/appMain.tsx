@@ -38,8 +38,9 @@ const ContentAdmin = lazy(() => import('./ui/contentAdmin/ContentAdmin'));
 const wantsAdmin = window.location.pathname === ADMIN_PATH || new URLSearchParams(window.location.search).has('admin');
 if (import.meta.env.PROD && wantsAdmin && window.location.pathname !== ADMIN_PATH) window.location.replace(ADMIN_PATH);
 
-// Cloud saves start only for the game itself, not the editor or the admin page (PLAN item 215).
-const playingGame = !new URLSearchParams(window.location.search).has('editor') && !wantsAdmin && stageError === null;
+// Cloud saves start only for the hosted game itself, not the editor, the admin page or `npm run dev`,
+// which has no /auth/check to ask (PLAN item 215).
+const playingGame = import.meta.env.PROD && !new URLSearchParams(window.location.search).has('editor') && !wantsAdmin && stageError === null;
 if (playingGame) startCloudSync();
 
 ReactDOM.createRoot(document.getElementById('root')!).render(

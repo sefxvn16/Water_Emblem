@@ -1,5 +1,5 @@
 // PLAN item 215: the game's side of cloud saves (src/account/cloudSync.ts).
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { CloudSync, decide, type CloudHost, type CloudSlot } from '../../src/account/cloudSync';
 import type { SaveGameData } from '../../src/storage/saveLoad';
 
@@ -118,9 +118,8 @@ describe('uploading after a save', () => {
     expect(w.puts).toHaveLength(0);
     w.local.slot1 = save(11);
     sync.onLocalSaved('slot1');
-    await new Promise((r) => setTimeout(r, 0));
+    await vi.waitFor(() => expect(w.base().slot1).toBe(11));
     expect(w.puts).toEqual([{ slot: 'slot1', body: expect.objectContaining({ base: 10, force: false }) }]);
-    expect(w.base().slot1).toBe(11);
     sync.onLocalSaved('main');
     await new Promise((r) => setTimeout(r, 0));
     expect(w.puts).toHaveLength(1);
@@ -152,7 +151,6 @@ describe('uploading after a save', () => {
     expect(await sync.push('slot1')).toBe(false);
     expect(w.timers).toHaveLength(1);
     w.timers[0]!();
-    await new Promise((r) => setTimeout(r, 0));
-    expect(w.cloud.slot1?.timestamp).toBe(12);
+    await vi.waitFor(() => expect(w.cloud.slot1?.timestamp).toBe(12));
   });
 });
