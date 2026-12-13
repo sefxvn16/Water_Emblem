@@ -43,6 +43,10 @@
     "Water-Emblem/tools/e2e_record/recordChapter2.spec.ts",
     "Water-Emblem/tools/e2e_record/recordChapter3.spec.ts",
     "Water-Emblem/tools/e2e_record/recorder.ts",
-    "Water-Emblem/tools/e2e_record/playwright.record.config.ts"
+    "Water-Emblem/tools/e2e_record/playwright.record.config.ts",
+    "Water-Emblem/src/ui/sideMenuPosition.ts",
+    "Water-Emblem/src/ui/ActionMenuWindow.tsx",
+    "Water-Emblem/src/ui/BattleSettingsMenu.tsx",
+    "Water-Emblem/tests/core/sideMenuHud.test.ts"
   ]
 }

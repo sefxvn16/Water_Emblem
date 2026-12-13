@@ -107,6 +107,14 @@ async function confirmAttack(page: Page, target: Position): Promise<void> {
   await page.getByTestId('forecast-attack').click();
 }
 
+// A stationary enemy or boss never walks to you; only its weapon range threatens.
+// Counting its move as well kept low-HP units hiding from it forever.
+function threatReach(e: ExtendedUnitState): number {
+  const unit = e.unit as { aiRole?: string; isBoss?: boolean; mov?: number };
+  const range = e.weapon?.maxRange ?? 1;
+  return unit.aiRole === 'stationary' || unit.isBoss ? range : (unit.mov ?? 5) + range;
+}
+
 test('Chapter 1 can be played from opening to seize and Chapter 2 preparation', async ({ page }) => {
   test.setTimeout(300_000);
   await page.goto('/?seed=' + SEED);
@@ -119,6 +127,10 @@ test('Chapter 1 can be played from opening to seize and Chapter 2 preparation', 
   const order = ['draug', 'jagen', 'gordin', 'cain', 'abel', 'caeda', 'marth'];
 
   for (let turn = 1; turn <= 40; turn++) {
+    {
+      const { units: snap } = await readBattle(page);
+      console.log(`[T${turn}] state ` + snap.filter(({ unit }) => !unit.isDead).map(({ unit, stats }) => `${unit.id}@${unit.position.x},${unit.position.y}:${stats.hp}`).join(' '));
+    }
     for (const id of order) {
       await dismissRewardPopup(page);
       const { units } = await readBattle(page);
@@ -200,7 +212,7 @@ test('Chapter 1 can be played from opening to seize and Chapter 2 preparation', 
           const scored = destinations.map((pos) => {
             const threats = fieldEnemies.filter((e) => {
               const dist = Math.abs(pos.x - e.unit.position.x) + Math.abs(pos.y - e.unit.position.y);
-              return dist <= (e.unit.mov ?? 5) + (e.weapon.maxRange ?? 1);
+              return dist <= threatReach(e);
             });
             const minDist = Math.min(...fieldEnemies.map((e) => Math.abs(pos.x - e.unit.position.x) + Math.abs(pos.y - e.unit.position.y)));
             const cornerDist = Math.abs(pos.x - 26) + Math.abs(pos.y - 11);
@@ -220,14 +232,14 @@ test('Chapter 1 can be played from opening to seize and Chapter 2 preparation', 
       } else if (enemies.length === 0) {
         // All enemies defeated, allies hold position
         destination = actor.unit.position;
-      } else if (actor.stats.hp <= 8 && enemies.some((e) => Math.abs(actor.unit.position.x - e.unit.position.x) + Math.abs(actor.unit.position.y - e.unit.position.y) <= (e.unit.mov ?? 5) + (e.weapon.maxRange ?? 1))) {
+      } else if (actor.stats.hp <= 8 && enemies.some((e) => Math.abs(actor.unit.position.x - e.unit.position.x) + Math.abs(actor.unit.position.y - e.unit.position.y) <= threatReach(e))) {
         // Low HP ally stays safe or seeks defensive terrain (only when
         // actually threatened; otherwise it must keep advancing or the
         // chapter stalls with the last units waiting forever)
         const scored = destinations.map((pos) => {
           const threats = enemies.filter((e) => {
             const dist = Math.abs(pos.x - e.unit.position.x) + Math.abs(pos.y - e.unit.position.y);
-            return dist <= (e.unit.mov ?? 5) + (e.weapon.maxRange ?? 1);
+            return dist <= threatReach(e);
           });
           const terrain = map.grid[pos.y]?.[pos.x];
           const fortBonus = terrain === 'fort' ? 40 : (terrain === 'forest' ? 20 : 0);

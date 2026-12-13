@@ -92,8 +92,9 @@ export const BattleSettingsMenu: React.FC<BattleSettingsMenuProps> = (props) => 
 
   return (
     <div ref={rootRef}>
-      {/* Bottom-right HUD cluster: primary action, then the Settings gear. */}
+      {/* Top-right HUD cluster: primary action, then the Settings gear. */}
       <div
+        data-hud-cluster=""
         style={{
           position: 'fixed',
           right: `${HUD_EDGE}px`,

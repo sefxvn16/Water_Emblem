@@ -104,7 +104,8 @@ export const ActionMenuWindow: React.FC<ActionMenuWindowProps> = (props) => {
       const avoid = (actions?.targetPositions ?? [])
         .map((tile) => getTileRect(tile))
         .filter((rect): rect is NonNullable<typeof rect> => rect !== null);
-      next = computeSideMenuPosition(anchor, avoid, box.offsetWidth || MENU_WIDTH, box.offsetHeight || 200, window.innerWidth, window.innerHeight);
+      const hud = Array.from(document.querySelectorAll('[data-hud-cluster]')).map((el) => el.getBoundingClientRect());
+      next = computeSideMenuPosition(anchor, avoid, box.offsetWidth || MENU_WIDTH, box.offsetHeight || 200, window.innerWidth, window.innerHeight, hud);
     }
     setPlacement((prev) => (prev?.left === next?.left && prev?.top === next?.top && prev?.side === next?.side ? prev : next));
   });

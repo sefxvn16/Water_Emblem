@@ -24,6 +24,7 @@ export function computeSideMenuPosition(
   boxHeight: number,
   vw: number,
   vh: number,
+  hudRects: readonly ScreenRect[] = [],
 ): SideMenuPlacement {
   const centerY = (anchor.top + anchor.bottom) / 2;
   const maxTop = Math.max(SIDE_MENU_MARGIN, vh - SIDE_MENU_MARGIN - boxHeight);
@@ -48,5 +49,12 @@ export function computeSideMenuPosition(
   }
   const raw = side === 'right' ? rightLeft : leftLeft;
   const left = Math.round(Math.min(vw - SIDE_MENU_MARGIN - boxWidth, Math.max(SIDE_MENU_MARGIN, raw)));
-  return { left, top, side };
+  // The fixed HUD buttons (End Turn, Settings) sit above the popup and would
+  // swallow its taps: slide the popup down below any HUD box it overlaps.
+  let finalTop = top;
+  for (const hud of hudRects) {
+    const placed: ScreenRect = { left, right: left + boxWidth, top: finalTop, bottom: finalTop + boxHeight };
+    if (overlaps(placed, hud)) finalTop = Math.round(Math.min(maxTop, hud.bottom + SIDE_MENU_GAP));
+  }
+  return { left, top: finalTop, side };
 }

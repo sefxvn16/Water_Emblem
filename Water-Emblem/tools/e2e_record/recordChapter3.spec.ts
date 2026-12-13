@@ -128,6 +128,14 @@ async function confirmAttack(page: Page, target: Position): Promise<void> {
   console.log(`[confirmAttack] done`);
 }
 
+// A stationary enemy or boss never walks to you; only its weapon range threatens.
+// Counting its move as well kept low-HP units hiding from it forever.
+function threatReach(e: ExtendedUnitState): number {
+  const unit = e.unit as { aiRole?: string; isBoss?: boolean; mov?: number };
+  const range = e.weapon?.maxRange ?? 1;
+  return unit.aiRole === 'stationary' || unit.isBoss ? range : (unit.mov ?? 5) + range;
+}
+
 test('Chapter 3 can be played from opening, recruit Navarre, defeat Hyman, and seize gate', async ({ page }) => {
   test.setTimeout(360_000);
   await page.goto('/?seed=' + SEED);
@@ -242,7 +250,7 @@ test('Chapter 3 can be played from opening, recruit Navarre, defeat Hyman, and s
           const dist = Math.abs(pos.x - navarreEnemy.unit.position.x) + Math.abs(pos.y - navarreEnemy.unit.position.y);
           const threats = enemies.filter((e) => {
             const dist = Math.abs(pos.x - e.unit.position.x) + Math.abs(pos.y - e.unit.position.y);
-            return dist <= (e.unit.mov ?? 5) + (e.weapon.maxRange ?? 1);
+            return dist <= threatReach(e);
           });
           const bowThreats = threats.filter((e) => e.weapon.type === 'bow' || e.unit.id.includes('hunter'));
           const penalty = threats.length * 100 + bowThreats.length * 500;
@@ -259,7 +267,7 @@ test('Chapter 3 can be played from opening, recruit Navarre, defeat Hyman, and s
           const scored = destinations.map((pos) => {
             const threats = fieldEnemies.filter((e) => {
               const dist = Math.abs(pos.x - e.unit.position.x) + Math.abs(pos.y - e.unit.position.y);
-              return dist <= (e.unit.mov ?? 5) + (e.weapon.maxRange ?? 1);
+              return dist <= threatReach(e);
             });
             const minDist = Math.min(...fieldEnemies.map((e) => Math.abs(pos.x - e.unit.position.x) + Math.abs(pos.y - e.unit.position.y)));
             const cornerDist = Math.abs(pos.x - 27) + Math.abs(pos.y - 19);
@@ -296,7 +304,7 @@ test('Chapter 3 can be played from opening, recruit Navarre, defeat Hyman, and s
         const scored = destinations.map((pos) => {
           const threats = enemies.filter((e) => {
             const dist = Math.abs(pos.x - e.unit.position.x) + Math.abs(pos.y - e.unit.position.y);
-            return dist <= (e.unit.mov ?? 5) + (e.weapon.maxRange ?? 1);
+            return dist <= threatReach(e);
           });
           const terrain = map.grid[pos.y]?.[pos.x];
           const fortBonus = terrain === 'fort' ? 40 : (terrain === 'forest' ? 20 : 0);
