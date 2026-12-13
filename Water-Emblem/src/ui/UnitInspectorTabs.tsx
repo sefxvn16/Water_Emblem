@@ -5,12 +5,13 @@ import React from 'react';
 import type { FactionTone } from '../core/grid/factionTones';
 import type { SupportRow } from './supportList';
 import { DS_COLORS, DS_RADII } from './designSystem';
+import { SKILLS_ENABLED } from '../core/class/classRules';
 
 export type InspectorTab = 'stats' | 'gear' | 'supports';
 
 export const INSPECTOR_TABS: ReadonlyArray<{ id: InspectorTab; label: string }> = [
   { id: 'stats', label: 'Stats' },
-  { id: 'gear', label: 'Gear & Skills' },
+  { id: 'gear', label: SKILLS_ENABLED ? 'Gear & Skills' : 'Gear' }, // skills off like FE12 (PLAN 224)
   { id: 'supports', label: 'Supports' },
 ];
 

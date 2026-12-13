@@ -80,14 +80,23 @@ export function isGroundDismountedForm(classId: string | undefined): boolean {
   return false;
 }
 
+/** Skills on or off for the whole game (data/balance.json `skillsEnabled`, PLAN item 224). */
+export const SKILLS_ENABLED: boolean = (balanceConfig as { skillsEnabled?: boolean }).skillsEnabled !== false;
+
 /**
  * All skill ids of a unit: personal skill + current class skill (PLAN 112/113).
- * Owner decision 2026-12-13 (PLAN item 224): an enemy unit has skills only
- * when its current class is a promoted class; unpromoted enemies have none.
+ * Owner decision 2026-12-13 (PLAN item 224): like FE12, no unit has skills;
+ * the skill data stays in the repo and comes back when `skillsEnabled` is true.
+ * Class-innate traits that FE12 does have (crit bonus, avoid bonus, opening
+ * locks) are class fields, not skills, and stay on.
  */
 export function skillIdsOf(entry: ExtendedUnitState): string[] {
+  return SKILLS_ENABLED ? skillIdsWhenEnabled(entry) : [];
+}
+
+/** The skills a unit would have with skills switched on (kept for the data and its tests). */
+export function skillIdsWhenEnabled(entry: ExtendedUnitState): string[] {
   const ids: string[] = [];
-  if (entry.unit.faction === 'enemy' && getClassDefinition(entry.unit.classId)?.tier !== 'promoted') return ids;
   if (entry.personalSkill) ids.push(entry.personalSkill);
   const classSkill = getClassDefinition(entry.unit.classId)?.classSkill;
   if (classSkill) ids.push(classSkill);

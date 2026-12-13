@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { initialChapterData, type ExtendedUnitState } from '../../src/core/data/chapterData';
 import { calculateAttackSpeed, calculateDisplayedCombatStats } from '../../src/core/combat/calculator';
 import { gainWeaponExp, WEX_THRESHOLDS } from '../../src/core/combat/weaponExp';
-import { hasMasterSeal, promoteWithMasterSeal, skillIdsOf } from '../../src/core/class/classRules';
+import { getClassDefinition, hasMasterSeal, promoteWithMasterSeal, skillIdsOf, SKILLS_ENABLED } from '../../src/core/class/classRules';
 import { getEffectiveGrowthRates } from '../../src/core/progression/experience';
 import { defaultTerrainRegistry } from '../../src/core/grid/terrain';
 import itemsJson from '../../data/items.json';
@@ -71,13 +71,14 @@ describe('FE12 mechanics (PLAN item 224)', () => {
     }
   });
 
-  it('enemies have skills only in a promoted class; player units keep theirs (owner 2026-12-13)', () => {
+  it('no unit has skills, like FE12; class traits stay (owner 2026-12-13)', () => {
     const units = fresh();
-    const pirate = units.find((u) => u.unit.faction === 'enemy' && u.unit.classId === 'pirate')!;
-    expect(skillIdsOf(pirate)).toEqual([]);
-    expect(skillIdsOf({ ...pirate, unit: { ...pirate.unit, classId: 'berserker' } })).toContain('axefaire');
-    const marth = find(units, 'marth');
-    expect(skillIdsOf(marth)).toEqual(['charisma', 'swordfaire']);
-    expect(skillIdsOf({ ...pirate, unit: { ...pirate.unit, faction: 'player' } })).toContain('axefaire');
+    expect(SKILLS_ENABLED).toBe(false);
+    for (const u of units) expect(skillIdsOf(u)).toEqual([]);
+    expect(getClassDefinition('sniper')?.critBonus).toBe(5);
+    expect(getClassDefinition('berserker')?.critBonus).toBe(10);
+    expect(getClassDefinition('marauder')?.critBonus).toBeUndefined();
+    expect(getClassDefinition('blade_dancer')?.avoidBonus).toBe(10);
+    expect(getClassDefinition('thief')?.canOpenLocks).toBe(true);
   });
 });

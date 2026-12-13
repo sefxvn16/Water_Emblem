@@ -3,7 +3,7 @@ import itemsJson from '../../data/items.json' with { type: 'json' };
 import { calculateDisplayedCombatStats } from '../core/combat/calculator';
 import { calculateSupportBonus } from '../core/combat/support';
 import { listSupports } from './supportList';
-import { getClassDefinition, skillIdsOf } from '../core/class/classRules';
+import { getClassDefinition, skillIdsOf, SKILLS_ENABLED } from '../core/class/classRules';
 import { SKILLS } from '../core/combat/skills';
 import type { ExtendedUnitState } from '../core/data/chapterData';
 import { getFactionTone } from '../core/grid/factionTones';
@@ -344,7 +344,7 @@ export const UnitInspectorWindow: React.FC<UnitInspectorWindowProps> = ({
       <div
         role="tabpanel"
         data-testid="inspector-panel-gear"
-        style={{ display: tab === 'gear' ? 'grid' : 'none', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', columnGap: 16, flex: 1, minHeight: 0, overflowY: 'auto', padding: '10px 16px 12px' }}
+        style={{ display: tab === 'gear' ? 'grid' : 'none', gridTemplateColumns: `repeat(${SKILLS_ENABLED ? 3 : 2}, minmax(0, 1fr))`, columnGap: 16, flex: 1, minHeight: 0, overflowY: 'auto', padding: '10px 16px 12px' }}
       >
             {/* Owner 2026-12-13: three equal columns like the Stats tab; every
                 column ends on the same bottom line. */}
@@ -368,10 +368,12 @@ export const UnitInspectorWindow: React.FC<UnitInspectorWindowProps> = ({
                   Array.from({ length: 4 - itemList.length }).map((_, idx) => <GearRow key={`empty-i-${idx}`} tone={tone} />)}
               </div>
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-              <SectionTitle>Skills</SectionTitle>
-              <SkillsTab slots={2} skills={skillNames.map((s) => ({ id: s.id, name: s.name, description: s.description }))} tone={tone} />
-            </div>
+            {SKILLS_ENABLED && (
+              <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+                <SectionTitle>Skills</SectionTitle>
+                <SkillsTab slots={2} skills={skillNames.map((s) => ({ id: s.id, name: s.name, description: s.description }))} tone={tone} />
+              </div>
+            )}
       </div>
       <div
         role="tabpanel"

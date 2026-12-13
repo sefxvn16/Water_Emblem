@@ -41,7 +41,7 @@ describe('PLAN item 221: fixed-size unit panel', () => {
     expect(strip).not.toContain('<button');
     expect((strip.match(/role="tab"/g) ?? []).length).toBe(3);
     expect(strip).toContain('aria-selected="true"');
-    expect(strip).toMatch(/>Stats<.*>Gear &amp; Skills<.*>Supports</);
+    expect(strip).toMatch(/>Stats<.*>Gear<.*>Supports</); // "Gear &amp; Skills" while skills were on (PLAN 224)
     const skills = renderToString(React.createElement(SkillsTab, { skills: [{ id: 's', name: 'Sol', description: 'Heals.' }], tone }));
     expect(skills).toContain('Sol');
     expect(skills).toContain('Heals.');

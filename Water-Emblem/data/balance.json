@@ -245,5 +245,7 @@
   "shop": {
     "sellBackDivisor": 2
   },
-  "reinforcementSearchRadius": 2
+  "reinforcementSearchRadius": 2,
+  "skillsEnabled": false,
+  "_skillsNote": "PLAN 224, chủ dự án 2026-12-13: bỏ kỹ năng cho mọi quân như FE12 (FE12 không có hệ kỹ năng). Dữ liệu kỹ năng giữ trong skills.json; đặt true để bật lại."
 }

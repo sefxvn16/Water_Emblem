@@ -29,6 +29,12 @@
     "Water-Emblem/tests/core/playerActions.test.ts",
     "Water-Emblem/tests/core/shop.test.ts",
     "Water-Emblem/tests/core/tuningPack.test.ts",
-    "Water-Emblem/tests/core/weaponExp.test.ts"
+    "Water-Emblem/tests/core/weaponExp.test.ts",
+    "Water-Emblem/src/ui/UnitInspectorTabs.tsx",
+    "Water-Emblem/tests/core/batchE.test.ts",
+    "Water-Emblem/tests/core/draugPirateCombat.test.ts",
+    "Water-Emblem/tests/core/unitPanelTabs.test.ts",
+    "Water-Emblem/tests/browser/inspectorJ2.spec.ts",
+    "Water-Emblem/src/ui/UnitInspectorWindow.tsx"
   ]
 }

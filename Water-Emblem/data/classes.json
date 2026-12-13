@@ -1033,7 +1033,6 @@
       "tier": "promoted",
       "promotions": [],
       "sourceClass": "FE11 Berserker",
-      "critBonus": 10,
       "growths": {
         "hp": 70,
         "str": 40,

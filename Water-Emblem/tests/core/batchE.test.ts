@@ -3,7 +3,7 @@ import itemsData from '../../data/items.json';
 import { calculateCombatForecast } from '../../src/core/combat/calculator';
 import { getHealBonus, getSkillModifiers } from '../../src/core/combat/skills';
 import { defaultTerrainRegistry } from '../../src/core/grid/terrain';
-import { reclassOptions, reclassUnit, skillIdsOf } from '../../src/core/class/classRules';
+import { reclassOptions, reclassUnit, skillIdsWhenEnabled as skillIdsOf } from '../../src/core/class/classRules'; // skills are off (PLAN 224); these tests check the dormant skill data
 import { initialChapterData, type ExtendedUnitState } from '../../src/core/data/chapterData';
 import type { ItemDefinition } from '../../src/core/combat/types';
 

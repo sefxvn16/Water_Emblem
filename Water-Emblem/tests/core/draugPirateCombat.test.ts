@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { chapters } from '../../src/core/data/chapterData';
 import { calculateCombatForecast, executeCombat } from '../../src/core/combat/calculator';
 import { defaultTerrainRegistry } from '../../src/core/grid/terrain';
-import { skillIdsOf } from '../../src/core/class/classRules';
+import { skillIdsWhenEnabled as skillIdsOf } from '../../src/core/class/classRules'; // skills are off (PLAN 224); this test checks the dormant skill data
 import { getSkillModifiers } from '../../src/core/combat/skills';
 import { SeededRNG } from '../../src/core/combat/rng';
 
