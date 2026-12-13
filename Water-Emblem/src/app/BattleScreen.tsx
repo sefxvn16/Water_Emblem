@@ -4,7 +4,7 @@ import { Grid2D } from '../renderer/Grid2D';
 import { canOpenChest, canOpenDoor } from '../core/chapter/events';
 import { getClassDefinition } from '../core/class/classRules';
 import { BattleSettingsMenu, HUD_SIZE } from '../ui/BattleSettingsMenu';
-import { CombatForecastWindow } from '../ui/CombatForecastWindow';
+import { CompactForecastWindow } from '../ui/CompactForecastWindow';
 import { ActionMenuWindow } from '../ui/ActionMenuWindow';
 import { WeaponPickerWindow } from '../ui/WeaponPickerWindow';
 import { ForecastWeaponRow } from '../ui/ForecastWeaponRow';
@@ -109,7 +109,7 @@ export function BattleScreen({ g }: { readonly g: Game }) {
       />
 
       {combatForecast && selectedExtUnit && selectedTarget && !activeMovingUnit && (
-        <CombatForecastWindow
+        <CompactForecastWindow
           forecast={combatForecast}
           attacker={selectedExtUnit}
           defender={selectedTarget}

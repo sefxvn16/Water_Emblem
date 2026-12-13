@@ -1,7 +1,8 @@
 {
   "task_id": "219-phone-command-popup",
   "plan_items": [
-    219
+    219,
+    220
   ],
   "declared_by": "claude",
   "declared_at": "2026-12-13",
@@ -13,7 +14,9 @@
     "Water-Emblem/src/app/useActionCore.ts",
     "Water-Emblem/src/app/BattleScreen.tsx",
     "Water-Emblem/tests/core/sideMenuPosition.test.ts",
-    "Water-Emblem/tests/core/forecastWeaponRow.test.ts"
+    "Water-Emblem/tests/core/forecastWeaponRow.test.ts",
+    "Water-Emblem/src/ui/CompactForecastWindow.tsx",
+    "Water-Emblem/tests/core/compactForecast.test.ts"
   ],
-  "note": "Phone layout step 1 (owner 2026-12-13): command popup as a vertical column beside the unit in a bordered blurred panel, specials on top, flips side near the edge or when an enemy is there; choosing a target opens the forecast at once with a bottom-edge row of usable weapon icons (small number = might)."
+  "note": "Phone layout step 1 (owner 2026-12-13): command popup as a vertical column beside the unit in a bordered blurred panel, specials on top, flips side near the edge or when an enemy is there; choosing a target opens the forecast at once with a bottom-edge row of usable weapon icons (small number = might). Item 220: compact forecast strip F1 (owner pick)."
 }

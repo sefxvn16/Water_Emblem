@@ -1,7 +1,7 @@
 // Weapon row under the combat forecast (PLAN item 219, owner 2026-12-13):
 // picking an enemy shows the forecast at once; the weapons that can hit that
-// enemy sit as icons in one row along the top screen edge (the forecast
-// panel and its buttons sit at the bottom for now), and tapping one
+// enemy sit as icons in one row along the bottom screen edge (the forecast
+// strip is at the top, PLAN item 220), and tapping one
 // re-equips it and redraws the forecast. The small number on each icon is the
 // weapon's might, so two weapons of the same type can be told apart; the
 // full name is in the forecast and in each button's label.
@@ -35,7 +35,7 @@ export const ForecastWeaponRow: React.FC<ForecastWeaponRowProps> = ({ unit, weap
       style={{
         position: 'fixed',
         left: '50%',
-        top: 'calc(8px + env(safe-area-inset-top, 0px))',
+        bottom: 'calc(8px + env(safe-area-inset-bottom, 0px))',
         transform: 'translateX(-50%)',
         zIndex: 1200,
         display: 'flex',
