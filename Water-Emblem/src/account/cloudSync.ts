@@ -175,26 +175,6 @@ export class CloudSync {
     this.set({ busy: false, conflicts, message: done.length > 0 ? `${done.join(', ')}.` : conflicts.length > 0 ? '' : 'Cloud saves are up to date.' });
   }
 
-  /** The older cloud copies of one file, newest first (PLAN item 217); empty when signed out or offline. */
-  async listVersions(slot: CloudSlot): Promise<SaveMeta[]> {
-    if (this.status.state !== 'active') return [];
-    const answer = await this.getJson(`/api/saves/${slot}/versions`);
-    const versions = answer?.status === 200 ? answer.body.versions : null;
-    if (!Array.isArray(versions)) return [];
-    return versions.filter((v): v is SaveMeta => typeof v === 'object' && v !== null
-      && typeof (v as SaveMeta).timestamp === 'number' && typeof (v as SaveMeta).chapterId === 'string'
-      && typeof (v as SaveMeta).turnNumber === 'number');
-  }
-
-  /** One older cloud copy, checked like any save that comes from the cloud; null when it cannot be read. */
-  async fetchVersion(slot: CloudSlot, timestamp: number): Promise<SaveGameData | null> {
-    if (this.status.state !== 'active' || !Number.isSafeInteger(timestamp)) return null;
-    const answer = await this.getJson(`/api/saves/${slot}/versions/${timestamp}`);
-    if (answer?.status !== 200) return null;
-    const save = this.host.checkSave(answer.body.save);
-    return save && save.timestamp === timestamp ? save : null;
-  }
-
   /** Uploads one file. `force` replaces a cloud copy that changed elsewhere (the player chose this device's copy). */
   async push(slot: CloudSlot, force = false, quiet = false): Promise<boolean> {
     if (this.status.state !== 'active') return false;

@@ -2,7 +2,6 @@
   "task_id": "218-five-saves",
   "plan_items": [
     216,
-    217,
     218
   ],
   "declared_by": "claude",
@@ -28,5 +27,5 @@
     "Water-Emblem/src/ui/CloudSavePanel.tsx",
     "Water-Emblem/tests/core/fiveSaves.test.ts"
   ],
-  "note": "Cloud saves move from Workers KV to D1 (atomic check-and-write); KV path kept when D1 is not bound. Item 217: last 5 copies of each save file on the device and 4 older ones in D1, with a restore screen. Item 218 (stacked on 216/217): five save records, three battle files and two stage-clear saves (auto on a win, player's pick), synced like the others."
+  "note": "Cloud saves move from Workers KV to D1 (atomic check-and-write); KV path kept when D1 is not bound. Item 218: five save records, three battle files and two stage-clear saves (auto on a win, player's pick), synced like the others; the older-copies feature (old item 217) removed on the owner's word."
 }

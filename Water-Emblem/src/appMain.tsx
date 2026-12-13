@@ -10,7 +10,6 @@ import { defaultRNG } from './core/combat/rng';
 import { STAGE_PLAY_KEY, registerStage } from './core/data/customStage';
 import { ADMIN_PATH } from './content/adminPaths';
 import { startCloudSync } from './account/cloudBoot';
-import { startSaveBackups } from './storage/saveBackups';
 
 // ?seed=<int> makes combat RNG reproducible for browser tests (dev server only).
 const seedParam = import.meta.env.DEV ? new URLSearchParams(window.location.search).get('seed') : null;
@@ -44,7 +43,6 @@ if (import.meta.env.PROD && wantsAdmin && window.location.pathname !== ADMIN_PAT
 const playingGame = import.meta.env.PROD && !new URLSearchParams(window.location.search).has('editor') && !wantsAdmin && stageError === null;
 if (playingGame) startCloudSync();
 // The device keeps the last copies of each save file wherever the game runs (PLAN item 217).
-if (!wantsAdmin) startSaveBackups();
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

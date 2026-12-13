@@ -8,7 +8,6 @@ import {
 } from '../storage/saveLoad';
 import { soundManager } from '../audio/soundManager';
 import { chapters } from '../core/data/chapterData';
-import { SaveVersionsModal } from './SaveVersionsModal';
 import { isClearSaveSlot } from '../storage/saveSlots';
 
 interface SaveSlotsModalProps {
@@ -31,8 +30,6 @@ export const SaveSlotsModal: React.FC<SaveSlotsModalProps> = ({
   const [loading, setLoading] = useState<boolean>(true);
   const [actionNotice, setActionNotice] = useState<string | null>(null);
   const [copySourceSlot, setCopySourceSlot] = useState<string | null>(null);
-  // PLAN item 217: the file whose older copies are open.
-  const [versionsSlot, setVersionsSlot] = useState<string | null>(null);
 
   const fetchSlots = async () => {
     setLoading(true);
@@ -299,15 +296,6 @@ export const SaveSlotsModal: React.FC<SaveSlotsModalProps> = ({
 
                   {/* Right: Actions */}
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    {!isCopyTarget && (
-                      <button
-                        onClick={(e) => { e.stopPropagation(); setVersionsSlot(slot.slotId); }}
-                        title="Go back to an earlier save of this file"
-                        style={{ padding: '6px 12px', backgroundColor: '#334155', border: '1px solid #475569', borderRadius: '6px', color: '#e2e8f0', fontSize: '12px', cursor: 'pointer' }}
-                      >
-                        🕘 Older
-                      </button>
-                    )}
                     {isCopyTarget ? (
                       <span style={{ color: '#38bdf8', fontWeight: 'bold', fontSize: '13px' }}>
                         ➔ Click to Paste here
@@ -378,14 +366,6 @@ export const SaveSlotsModal: React.FC<SaveSlotsModalProps> = ({
           )}
         </div>
       </div>
-      {versionsSlot && (
-        <SaveVersionsModal
-          slotId={versionsSlot}
-          currentTimestamp={slots.find((x) => x.slotId === versionsSlot)?.data?.timestamp ?? null}
-          onClose={() => setVersionsSlot(null)}
-          onRestored={(message) => { setVersionsSlot(null); showToast(message); void fetchSlots(); }}
-        />
-      )}
     </div>
   );
 };
