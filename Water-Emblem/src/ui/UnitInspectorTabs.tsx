@@ -1,4 +1,4 @@
-// Tab strip and the Skills / Supports tab bodies of the fixed-size unit
+// Tab strip and the Skills / Supports parts of the fixed-size unit
 // details panel (PLAN item 221). The tabs are not <button>s: the panel's
 // only button stays Close (design-system/A1).
 import React from 'react';
@@ -6,11 +6,11 @@ import type { FactionTone } from '../core/grid/factionTones';
 import type { SupportRow } from './supportList';
 import { DS_COLORS, DS_RADII } from './designSystem';
 
-export type InspectorTab = 'stats' | 'skills' | 'supports';
+export type InspectorTab = 'stats' | 'gear' | 'supports';
 
 export const INSPECTOR_TABS: ReadonlyArray<{ id: InspectorTab; label: string }> = [
   { id: 'stats', label: 'Stats' },
-  { id: 'skills', label: 'Skills' },
+  { id: 'gear', label: 'Gear & Skills' },
   { id: 'supports', label: 'Supports' },
 ];
 
@@ -37,7 +37,7 @@ export const InspectorTabStrip: React.FC<{
             }
           }}
           style={{
-            minWidth: 72,
+            minWidth: 84,
             height: 44,
             padding: '0 12px',
             boxSizing: 'border-box',
@@ -45,7 +45,7 @@ export const InspectorTabStrip: React.FC<{
             alignItems: 'center',
             justifyContent: 'center',
             borderRadius: 22,
-            fontSize: 13,
+            fontSize: 14,
             fontWeight: selected ? 700 : 500,
             cursor: 'pointer',
             userSelect: 'none',
@@ -67,7 +67,7 @@ export const SkillsTab: React.FC<{
   skills: ReadonlyArray<{ id: string; name: string; description?: string }>;
   tone: FactionTone;
 }> = ({ skills, tone }) => (
-  <div data-testid="inspector-skills" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+  <div data-testid="inspector-skills" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
     {skills.length === 0 && <div style={emptyStyle}>—</div>}
     {skills.map((skill) => (
       <div

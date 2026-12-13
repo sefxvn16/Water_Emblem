@@ -51,6 +51,9 @@ test('unit-inspector/J2 weapons and items show their icons', async ({ page }) =>
   await gotoBattle(page);
   await openInspector(page, 24, 5);
   const inspector = page.getByTestId('inspector');
+  // PLAN item 221 (owner pick T2, 2026-12-13): weapons and items sit on the
+  // second tab, "Gear & Skills".
+  await inspector.getByRole('tab', { name: 'Gear & Skills' }).click();
 
   // Weapons: 2×2 grid; Marth carries 1 weapon (Rapier), so
   // 1 filled cell + 3 empty.

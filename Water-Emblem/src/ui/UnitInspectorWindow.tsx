@@ -146,7 +146,7 @@ export const UnitInspectorWindow: React.FC<UnitInspectorWindowProps> = ({
         borderRadius: DS_RADII.xlarge,
         boxShadow: '0 8px 24px rgba(0,0,0,0.45)',
         color: '#f8fafc',
-        fontSize: '13px',
+        fontSize: '13.5px',
         lineHeight: 1.45,
       }}
     >
@@ -258,9 +258,13 @@ export const UnitInspectorWindow: React.FC<UnitInspectorWindowProps> = ({
         </button>
       </div>
 
-      <div role="tabpanel" style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '10px 16px 12px' }}>
-        {tab === 'stats' && (
-          <div style={{ display: 'flex', gap: 14 }}>
+      {/* PLAN item 221 (owner pick T2): every tab stays in the page, only the
+      chosen one shows, so the panel text is the same whichever tab is open. */}
+      <div
+        role="tabpanel"
+        data-testid="inspector-panel-stats"
+        style={{ display: tab === 'stats' ? 'flex' : 'none', gap: 16, flex: 1, minHeight: 0, overflowY: 'auto', padding: '10px 16px 12px' }}
+      >
             <div data-testid="inspector-col-combat" style={{ flex: 1, minWidth: 0 }}>
               <SectionTitle>Combat</SectionTitle>
               <StatRow pad={4} label="Atk:" value={combat.atk} tone={tone} />
@@ -287,7 +291,7 @@ export const UnitInspectorWindow: React.FC<UnitInspectorWindowProps> = ({
               <StatRow pad={4} label="Def:" value={u.stats.def} tone={tone} />
               <StatRow pad={4} label="Res:" value={u.stats.res} divider={false} tone={tone} />
             </div>
-            <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div style={{ flex: 1.3, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div data-testid="inspector-box-vitals">
                 <SectionTitle>Vitals</SectionTitle>
                 <StatRow pad={4} label="Max HP:" value={u.stats.maxHp} tone={tone} />
@@ -300,7 +304,7 @@ export const UnitInspectorWindow: React.FC<UnitInspectorWindowProps> = ({
                     border: '1px solid rgba(59, 130, 246, 0.35)',
                     padding: '6px 8px',
                     borderRadius: DS_RADII.medium,
-                    fontSize: '11.5px',
+                    fontSize: '12.5px',
                     color: '#bfdbfe',
                   }}
                 >
@@ -308,14 +312,18 @@ export const UnitInspectorWindow: React.FC<UnitInspectorWindowProps> = ({
                 </div>
               )}
               {hoveredTerrain && (
-                <div style={{ fontSize: '11.5px', color: '#7c8db0', lineHeight: 1.4 }}>
-                  Tile ({tile.x}, {tile.y}): {hoveredTerrain.name}
-                  <br />
-                  Avoid +{hoveredTerrain.avoidBonus}% · Def +{hoveredTerrain.defenseBonus}
+                <div style={{ fontSize: '12.5px', color: '#7c8db0', lineHeight: 1.4 }}>
+                  Tile ({tile.x}, {tile.y}) {hoveredTerrain.name}: Def +{hoveredTerrain.defenseBonus}, Avo +{hoveredTerrain.avoidBonus}%
                 </div>
               )}
             </div>
-            <div style={{ width: 300, flexShrink: 0 }}>
+      </div>
+      <div
+        role="tabpanel"
+        data-testid="inspector-panel-gear"
+        style={{ display: tab === 'gear' ? 'flex' : 'none', gap: 16, flex: 1, minHeight: 0, overflowY: 'auto', padding: '10px 16px 12px' }}
+      >
+            <div style={{ width: 370, flexShrink: 0 }}>
               <SectionTitle>Weapons</SectionTitle>
               <div data-testid="inspector-weapons" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
                 {weaponList.map((w, idx) => (
@@ -353,12 +361,17 @@ export const UnitInspectorWindow: React.FC<UnitInspectorWindowProps> = ({
                   Array.from({ length: 4 - itemList.length }).map((_, idx) => <ItemSlot key={`empty-i-${idx}`} tone={tone} />)}
               </div>
             </div>
-          </div>
-        )}
-        {tab === 'skills' && (
-          <SkillsTab skills={skillNames.map((s) => ({ id: s.id, name: s.name, description: s.description }))} tone={tone} />
-        )}
-        {tab === 'supports' && <SupportsTab rows={supportRows} tone={tone} />}
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <SectionTitle>Skills</SectionTitle>
+              <SkillsTab skills={skillNames.map((s) => ({ id: s.id, name: s.name, description: s.description }))} tone={tone} />
+            </div>
+      </div>
+      <div
+        role="tabpanel"
+        data-testid="inspector-panel-supports"
+        style={{ display: tab === 'supports' ? 'block' : 'none', gap: 16, flex: 1, minHeight: 0, overflowY: 'auto', padding: '10px 16px 12px' }}
+      >
+        <SupportsTab rows={supportRows} tone={tone} />
       </div>
     </div>
   );

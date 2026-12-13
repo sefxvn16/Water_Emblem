@@ -12,6 +12,7 @@ const gu = (id: string, x: number, patch: Partial<GridUnit> = {}): GridUnit =>
   ({ id, name: id.toUpperCase(), faction: 'player', position: { x, y: 0 }, ...patch } as unknown as GridUnit);
 
 describe('PLAN item 221: fixed-size unit panel', () => {
+  // Owner pick T2: Stats / Gear & Skills / Supports.
   it('keeps one design size and only scales down, evenly', () => {
     expect([INSPECTOR_WIDTH, INSPECTOR_HEIGHT]).toEqual([780, 340]);
     expect(inspectorScale(1440, 900)).toBe(1);
@@ -35,11 +36,11 @@ describe('PLAN item 221: fixed-size unit panel', () => {
 
   it('renders tabs as tab elements, not buttons, and the Skills and Supports bodies', () => {
     const tone = FACTION_TONES.player;
-    const strip = renderToString(React.createElement(InspectorTabStrip, { active: 'skills', onPick: () => {}, tone }));
+    const strip = renderToString(React.createElement(InspectorTabStrip, { active: 'gear', onPick: () => {}, tone }));
     expect(strip).not.toContain('<button');
     expect((strip.match(/role="tab"/g) ?? []).length).toBe(3);
     expect(strip).toContain('aria-selected="true"');
-    expect(strip).toMatch(/>Stats<.*>Skills<.*>Supports</);
+    expect(strip).toMatch(/>Stats<.*>Gear &amp; Skills<.*>Supports</);
     const skills = renderToString(React.createElement(SkillsTab, { skills: [{ id: 's', name: 'Sol', description: 'Heals.' }], tone }));
     expect(skills).toContain('Sol');
     expect(skills).toContain('Heals.');
