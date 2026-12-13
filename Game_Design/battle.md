@@ -164,3 +164,7 @@ Nguồn tham khảo: `../reports/bao_cao_nghien_cuu_co_che_tactical_rpg.md`. Bá
 - **A14 Ballista (mục 122):** ô địa hình `ballista`; quân cung (archer/sniper/hunter/mangudai) đứng trên đó bắn tầm 3–10, +6 Might [Giả định]. Địch dùng được như quân ta.
 - **A15 Triangle Attack (mục 123):** 3 quân bay đồng minh kề quanh 1 địch thì đòn của quân bay tấn công chắc chắn chí mạng (Crit 100%).
 - **A16 Dancer + Xane (mục 124):** Dancer (Feena) có lệnh Dance: quân đồng minh kề bên đã hành động được hành động lại. Xane (class `chameleon`) có lệnh Imitate: sao chép chỉ số + vũ khí của đồng minh kề bên trong 5 lượt [Giả định], hết hạn trở lại như cũ.
+
+### Kỹ năng của quân địch (PLAN mục 224, chốt 2026-12-13)
+
+- Chủ dự án: "fe12, giữ cơ chế kĩ năng, nhưng địch thì chỉ có up class mới có kĩ năng". Quân ta giữ kỹ năng riêng và kỹ năng lớp. Quân địch chỉ có kỹ năng (riêng và lớp) khi đang ở lớp đã thăng; quân địch lớp gốc không có kỹ năng. Quân được chiêu mộ sang phe ta thì có lại kỹ năng. FE11 và FE12 không có hệ kỹ năng ([Skills](https://fireemblemwiki.org/wiki/Skills)); hệ kỹ năng là lựa chọn riêng của game (mục 112, 113).

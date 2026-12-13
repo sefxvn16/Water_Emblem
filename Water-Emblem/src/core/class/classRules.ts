@@ -80,9 +80,14 @@ export function isGroundDismountedForm(classId: string | undefined): boolean {
   return false;
 }
 
-/** All skill ids of a unit: personal skill + current class skill (PLAN 112/113). */
+/**
+ * All skill ids of a unit: personal skill + current class skill (PLAN 112/113).
+ * Owner decision 2026-12-13 (PLAN item 224): an enemy unit has skills only
+ * when its current class is a promoted class; unpromoted enemies have none.
+ */
 export function skillIdsOf(entry: ExtendedUnitState): string[] {
   const ids: string[] = [];
+  if (entry.unit.faction === 'enemy' && getClassDefinition(entry.unit.classId)?.tier !== 'promoted') return ids;
   if (entry.personalSkill) ids.push(entry.personalSkill);
   const classSkill = getClassDefinition(entry.unit.classId)?.classSkill;
   if (classSkill) ids.push(classSkill);
