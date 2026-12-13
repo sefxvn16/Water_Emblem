@@ -309,7 +309,7 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-21-15"
+   "testId": "tile-22-14"
   },
   {
    "kind": "button",
@@ -337,11 +337,15 @@
   },
   {
    "kind": "tile",
+   "testId": "tile-23-3"
+  },
+  {
+   "kind": "tile",
    "testId": "tile-23-2"
   },
   {
    "kind": "button",
-   "name": "Wait"
+   "name": "⚔️ Attack!"
   },
   {
    "kind": "tile",
@@ -349,7 +353,7 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-23-3"
+   "testId": "tile-23-2"
   },
   {
    "kind": "button",
@@ -377,15 +381,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-9-16"
+   "testId": "tile-10-16"
   },
   {
    "kind": "tile",
-   "testId": "tile-8-16"
-  },
-  {
-   "kind": "button",
-   "name": "Iron AxeRng 1 · 40/40"
+   "testId": "tile-9-16"
   },
   {
    "kind": "button",
@@ -397,7 +397,7 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-8-15"
+   "testId": "tile-9-16"
   },
   {
    "kind": "tile",
@@ -445,7 +445,143 @@
   },
   {
    "kind": "button",
-   "name": "Iron BowRng 2 · 40/40"
+   "name": "⚔️ Attack!"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-27-11"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-27-11"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-22-14"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-22-13"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-29-19"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-29-19"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "button",
+   "name": "End Turn"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-23-3"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-23-3"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-23-2"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-23-2"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-10-15"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-5-16"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-10-16"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-4-16"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-9-16"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-3-16"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-2"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-2"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-27-12"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-27-12"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-25-5"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-25-5"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-23-5"
   },
   {
    "kind": "button",
@@ -465,11 +601,151 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-21-15"
+   "testId": "tile-22-13"
   },
   {
    "kind": "tile",
-   "testId": "tile-22-14"
+   "testId": "tile-22-13"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-29-19"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-29-19"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "button",
+   "name": "End Turn"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-23-3"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-23-2"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-5-16"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-3-14"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-4-14"
+  },
+  {
+   "kind": "button",
+   "name": "⚔️ Attack!"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-4-16"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-4-13"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-4-14"
+  },
+  {
+   "kind": "button",
+   "name": "⚔️ Attack!"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-3-16"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-3-12"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-4-12"
+  },
+  {
+   "kind": "button",
+   "name": "⚔️ Attack!"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-2"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-2"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-27-12"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-27-12"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-25-5"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-25-5"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-23-5"
+  },
+  {
+   "kind": "button",
+   "name": "⚔️ Attack!"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-27-11"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-27-11"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-22-13"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-22-13"
   },
   {
    "kind": "button",
@@ -497,15 +773,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-22-5"
+   "testId": "tile-23-2"
   },
   {
    "kind": "tile",
-   "testId": "tile-23-5"
-  },
-  {
-   "kind": "button",
-   "name": "Silver LanceRng 1 · 19/20"
+   "testId": "tile-22-2"
   },
   {
    "kind": "button",
@@ -513,15 +785,15 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-23-3"
+   "testId": "tile-3-14"
   },
   {
    "kind": "tile",
-   "testId": "tile-21-4"
+   "testId": "tile-3-13"
   },
   {
    "kind": "tile",
-   "testId": "tile-22-4"
+   "testId": "tile-5-13"
   },
   {
    "kind": "button",
@@ -529,39 +801,19 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-10-15"
+   "testId": "tile-3-12"
   },
   {
    "kind": "tile",
-   "testId": "tile-5-16"
+   "testId": "tile-4-13"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-5-13"
   },
   {
    "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-9-16"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-11-16"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-8-15"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-3-16"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
+   "name": "⚔️ Attack!"
   },
   {
    "kind": "tile",
@@ -574,10 +826,6 @@
   {
    "kind": "tile",
    "testId": "tile-19-5"
-  },
-  {
-   "kind": "button",
-   "name": "Iron SwordRng 1 · 40/40"
   },
   {
    "kind": "button",
@@ -601,15 +849,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-25-6"
+   "testId": "tile-25-5"
   },
   {
    "kind": "tile",
-   "testId": "tile-23-6"
-  },
-  {
-   "kind": "button",
-   "name": "Iron BowRng 2 · 39/40"
+   "testId": "tile-23-5"
   },
   {
    "kind": "button",
@@ -629,15 +873,19 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-22-14"
+   "testId": "tile-22-13"
   },
   {
    "kind": "tile",
-   "testId": "tile-20-8"
+   "testId": "tile-19-8"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-18-8"
   },
   {
    "kind": "button",
-   "name": "Wait"
+   "name": "⚔️ Attack!"
   },
   {
    "kind": "tile",
@@ -657,7 +905,7 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-22-5"
+   "testId": "tile-23-2"
   },
   {
    "kind": "tile",
@@ -669,7 +917,19 @@
   },
   {
    "kind": "button",
-   "name": "Silver LanceRng 1 · 18/20"
+   "name": "⚔️ Attack!"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-3-13"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-3-13"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-5-13"
   },
   {
    "kind": "button",
@@ -677,59 +937,19 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-21-4"
+   "testId": "tile-4-13"
   },
   {
    "kind": "tile",
-   "testId": "tile-20-6"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
+   "testId": "tile-4-13"
   },
   {
    "kind": "tile",
-   "testId": "tile-5-16"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-3-15"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-3-14"
-  },
-  {
-   "kind": "button",
-   "name": "Iron AxeRng 1 · 40/40"
+   "testId": "tile-5-13"
   },
   {
    "kind": "button",
    "name": "⚔️ Attack!"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-11-16"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-11-16"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-3-16"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-3-11"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
   },
   {
    "kind": "tile",
@@ -737,11 +957,15 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-19-2"
+   "testId": "tile-20-5"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-20-6"
   },
   {
    "kind": "button",
-   "name": "Wait"
+   "name": "⚔️ Attack!"
   },
   {
    "kind": "tile",
@@ -757,11 +981,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-25-6"
+   "testId": "tile-25-5"
   },
   {
    "kind": "tile",
-   "testId": "tile-24-2"
+   "testId": "tile-23-2"
   },
   {
    "kind": "button",
@@ -781,7 +1005,7 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-20-8"
+   "testId": "tile-19-8"
   },
   {
    "kind": "tile",
@@ -817,7 +1041,7 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-14-2"
+   "testId": "tile-19-2"
   },
   {
    "kind": "button",
@@ -825,31 +1049,15 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-20-6"
+   "testId": "tile-3-13"
   },
   {
    "kind": "tile",
-   "testId": "tile-20-6"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
+   "testId": "tile-3-13"
   },
   {
    "kind": "tile",
-   "testId": "tile-3-15"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-3-15"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-3-14"
-  },
-  {
-   "kind": "button",
-   "name": "Iron AxeRng 1 · 38/40"
+   "testId": "tile-5-13"
   },
   {
    "kind": "button",
@@ -857,23 +1065,27 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-11-16"
+   "testId": "tile-4-13"
   },
   {
    "kind": "tile",
-   "testId": "tile-11-16"
+   "testId": "tile-4-13"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-5-13"
   },
   {
    "kind": "button",
-   "name": "Wait"
+   "name": "⚔️ Attack!"
   },
   {
    "kind": "tile",
-   "testId": "tile-19-2"
+   "testId": "tile-20-5"
   },
   {
    "kind": "tile",
-   "testId": "tile-19-2"
+   "testId": "tile-20-6"
   },
   {
    "kind": "button",
@@ -893,7 +1105,7 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-24-2"
+   "testId": "tile-23-2"
   },
   {
    "kind": "tile",
@@ -945,11 +1157,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-14-2"
+   "testId": "tile-19-2"
   },
   {
    "kind": "tile",
-   "testId": "tile-12-3"
+   "testId": "tile-14-3"
   },
   {
    "kind": "button",
@@ -957,31 +1169,15 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-20-6"
+   "testId": "tile-3-13"
   },
   {
    "kind": "tile",
-   "testId": "tile-20-6"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
+   "testId": "tile-3-8"
   },
   {
    "kind": "tile",
-   "testId": "tile-3-15"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-3-15"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-3-14"
-  },
-  {
-   "kind": "button",
-   "name": "Iron AxeRng 1 · 36/40"
+   "testId": "tile-3-6"
   },
   {
    "kind": "button",
@@ -989,11 +1185,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-11-16"
+   "testId": "tile-4-13"
   },
   {
    "kind": "tile",
-   "testId": "tile-11-16"
+   "testId": "tile-3-15"
   },
   {
    "kind": "button",
@@ -1001,7 +1197,7 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-19-2"
+   "testId": "tile-20-6"
   },
   {
    "kind": "tile",
@@ -1077,11 +1273,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-12-3"
+   "testId": "tile-14-3"
   },
   {
    "kind": "tile",
-   "testId": "tile-6-5"
+   "testId": "tile-10-3"
   },
   {
    "kind": "button",
@@ -1089,15 +1285,19 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-20-6"
+   "testId": "tile-3-8"
   },
   {
    "kind": "tile",
-   "testId": "tile-20-6"
+   "testId": "tile-3-8"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-3-6"
   },
   {
    "kind": "button",
-   "name": "Wait"
+   "name": "⚔️ Attack!"
   },
   {
    "kind": "tile",
@@ -1113,23 +1313,7 @@
   },
   {
    "kind": "button",
-   "name": "Iron AxeRng 1 · 35/40"
-  },
-  {
-   "kind": "button",
    "name": "⚔️ Attack!"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-11-16"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-11-16"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
   },
   {
    "kind": "tile",
@@ -1185,11 +1369,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-2-10"
+   "testId": "tile-2-5"
   },
   {
    "kind": "tile",
-   "testId": "tile-2-9"
+   "testId": "tile-2-6"
   },
   {
    "kind": "button",
@@ -1213,39 +1397,7 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-6-5"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-2-5"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-2-6"
-  },
-  {
-   "kind": "button",
-   "name": "Silver LanceRng 1 · 17/20"
-  },
-  {
-   "kind": "button",
-   "name": "⚔️ Attack!"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-20-6"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-20-6"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-3-9"
+   "testId": "tile-10-3"
   },
   {
    "kind": "tile",
@@ -1257,7 +1409,19 @@
   },
   {
    "kind": "button",
-   "name": "Iron AxeRng 1 · 33/40"
+   "name": "⚔️ Attack!"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-3-8"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-3-8"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-3-6"
   },
   {
    "kind": "button",
@@ -1265,15 +1429,19 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-11-16"
+   "testId": "tile-3-9"
   },
   {
    "kind": "tile",
-   "testId": "tile-11-16"
+   "testId": "tile-3-5"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-3-6"
   },
   {
    "kind": "button",
-   "name": "Wait"
+   "name": "⚔️ Attack!"
   },
   {
    "kind": "tile",
@@ -1325,11 +1493,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-2-10"
+   "testId": "tile-2-5"
   },
   {
    "kind": "tile",
-   "testId": "tile-4-6"
+   "testId": "tile-2-6"
   },
   {
    "kind": "tile",
@@ -1357,11 +1525,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-2-5"
+   "testId": "tile-4-6"
   },
   {
    "kind": "tile",
-   "testId": "tile-2-5"
+   "testId": "tile-4-6"
   },
   {
    "kind": "button",
@@ -1369,11 +1537,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-20-6"
+   "testId": "tile-3-8"
   },
   {
    "kind": "tile",
-   "testId": "tile-20-6"
+   "testId": "tile-3-8"
   },
   {
    "kind": "button",
@@ -1381,11 +1549,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-11-16"
+   "testId": "tile-3-5"
   },
   {
    "kind": "tile",
-   "testId": "tile-11-16"
+   "testId": "tile-3-5"
   },
   {
    "kind": "button",
@@ -1441,11 +1609,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-4-6"
+   "testId": "tile-2-6"
   },
   {
    "kind": "tile",
-   "testId": "tile-4-6"
+   "testId": "tile-2-6"
   },
   {
    "kind": "button",
@@ -1469,11 +1637,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-2-5"
+   "testId": "tile-4-6"
   },
   {
    "kind": "tile",
-   "testId": "tile-2-5"
+   "testId": "tile-4-6"
   },
   {
    "kind": "button",
@@ -1481,11 +1649,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-20-6"
+   "testId": "tile-3-8"
   },
   {
    "kind": "tile",
-   "testId": "tile-20-6"
+   "testId": "tile-3-8"
   },
   {
    "kind": "button",
@@ -1493,11 +1661,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-11-16"
+   "testId": "tile-3-5"
   },
   {
    "kind": "tile",
-   "testId": "tile-11-16"
+   "testId": "tile-3-5"
   },
   {
    "kind": "button",
@@ -1553,11 +1721,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-4-6"
+   "testId": "tile-2-6"
   },
   {
    "kind": "tile",
-   "testId": "tile-4-6"
+   "testId": "tile-2-6"
   },
   {
    "kind": "button",
@@ -1569,7 +1737,7 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-12-16"
+   "testId": "tile-11-16"
   },
   {
    "kind": "button",
@@ -1581,11 +1749,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-2-5"
+   "testId": "tile-4-6"
   },
   {
    "kind": "tile",
-   "testId": "tile-2-5"
+   "testId": "tile-4-6"
   },
   {
    "kind": "button",
@@ -1593,11 +1761,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-20-6"
+   "testId": "tile-3-8"
   },
   {
    "kind": "tile",
-   "testId": "tile-20-6"
+   "testId": "tile-3-8"
   },
   {
    "kind": "button",
@@ -1605,11 +1773,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-11-16"
+   "testId": "tile-3-5"
   },
   {
    "kind": "tile",
-   "testId": "tile-11-16"
+   "testId": "tile-3-5"
   },
   {
    "kind": "button",
@@ -1665,11 +1833,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-4-6"
+   "testId": "tile-2-6"
   },
   {
    "kind": "tile",
-   "testId": "tile-4-6"
+   "testId": "tile-2-6"
   },
   {
    "kind": "button",
@@ -1677,11 +1845,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-12-16"
+   "testId": "tile-11-16"
   },
   {
    "kind": "tile",
-   "testId": "tile-5-16"
+   "testId": "tile-4-16"
   },
   {
    "kind": "button",
@@ -1693,11 +1861,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-2-5"
+   "testId": "tile-4-6"
   },
   {
    "kind": "tile",
-   "testId": "tile-2-5"
+   "testId": "tile-4-6"
   },
   {
    "kind": "button",
@@ -1705,11 +1873,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-20-6"
+   "testId": "tile-3-8"
   },
   {
    "kind": "tile",
-   "testId": "tile-20-6"
+   "testId": "tile-3-8"
   },
   {
    "kind": "button",
@@ -1717,11 +1885,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-11-16"
+   "testId": "tile-3-5"
   },
   {
    "kind": "tile",
-   "testId": "tile-11-16"
+   "testId": "tile-3-5"
   },
   {
    "kind": "button",
@@ -1777,11 +1945,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-4-6"
+   "testId": "tile-2-6"
   },
   {
    "kind": "tile",
-   "testId": "tile-4-6"
+   "testId": "tile-2-6"
   },
   {
    "kind": "button",
@@ -1789,11 +1957,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-5-16"
+   "testId": "tile-4-16"
   },
   {
    "kind": "tile",
-   "testId": "tile-3-12"
+   "testId": "tile-3-11"
   },
   {
    "kind": "button",
@@ -1805,11 +1973,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-2-5"
+   "testId": "tile-4-6"
   },
   {
    "kind": "tile",
-   "testId": "tile-2-5"
+   "testId": "tile-4-6"
   },
   {
    "kind": "button",
@@ -1817,11 +1985,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-20-6"
+   "testId": "tile-3-8"
   },
   {
    "kind": "tile",
-   "testId": "tile-20-6"
+   "testId": "tile-3-8"
   },
   {
    "kind": "button",
@@ -1829,11 +1997,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-11-16"
+   "testId": "tile-3-5"
   },
   {
    "kind": "tile",
-   "testId": "tile-11-16"
+   "testId": "tile-3-5"
   },
   {
    "kind": "button",
@@ -1889,11 +2057,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-4-6"
+   "testId": "tile-2-6"
   },
   {
    "kind": "tile",
-   "testId": "tile-4-6"
+   "testId": "tile-2-6"
   },
   {
    "kind": "button",
@@ -1901,7 +2069,7 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-3-12"
+   "testId": "tile-3-11"
   },
   {
    "kind": "tile",
