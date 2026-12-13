@@ -180,7 +180,9 @@
   "staffExpPerUse": 14,
   "pincer": {
     "crit": 10,
-    "hit": 15
+    "hit": 15,
+    "enabled": false,
+    "_note": "PLAN 224: FE11/FE12 không có bonus kẹp hai bên, nên tắt. Đặt enabled true để bật lại."
   },
   "height": {
     "hitPerLevel": 10,

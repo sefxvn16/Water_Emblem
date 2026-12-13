@@ -50,6 +50,8 @@
     "Water-Emblem/tests/core/sideMenuHud.test.ts",
     "Water-Emblem/src/ui/supportList.ts",
     "Water-Emblem/tests/core/supportTwoWay.test.ts",
-    "Water-Emblem/tests/core/dismountCorner.test.ts"
+    "Water-Emblem/tests/core/dismountCorner.test.ts",
+    "Water-Emblem/data/terrains.json",
+    "Water-Emblem/tests/core/fe12Chunk1.test.ts"
   ]
 }

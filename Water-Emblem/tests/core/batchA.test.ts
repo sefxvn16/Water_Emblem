@@ -65,7 +65,7 @@ describe('pincer attack (PLAN item 103, V05)', () => {
     expect(hasPincerAlly(marth.unit, pirate.unit, units.map((u) => u.unit))).toBe(false);
   });
 
-  it('grants +15 Hit and +10 Crit in the forecast', () => {
+  it('adds no Hit or Crit now that pincer is off (FE12)', () => {
     const units = freshUnits();
     const marth = find(units, 'marth');
     const pirate = find(units, 'enemy_pirate_5');
@@ -76,8 +76,10 @@ describe('pincer attack (PLAN item 103, V05)', () => {
     const plain = forecastWith(units);
     ally.unit.position = { x: 7, y: 5 };
     const pincered = forecastWith(units);
-    expect(pincered.attacker.hitRate).toBe(Math.min(100, plain.attacker.hitRate + 15));
-    expect(pincered.attacker.critRate).toBe(Math.min(100, plain.attacker.critRate + 10));
+    // PLAN 224 (owner: mechanics as FE12): FE11/FE12 have no pincer bonus,
+    // so balance.json switches it off and the forecast stays the same.
+    expect(pincered.attacker.hitRate).toBe(plain.attacker.hitRate);
+    expect(pincered.attacker.critRate).toBe(plain.attacker.critRate);
   });
 });
 

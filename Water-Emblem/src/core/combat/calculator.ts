@@ -15,6 +15,14 @@ import { calculateSupportBonus } from './support';
 import type { SkillModifiers } from './skills';
 import { getAttackRange, getClassDefinition } from '../class/classRules';
 
+
+/** FE12 crit from Skill: Skl/2 below 20, Skl − 10 from 20 up (SF12-calc, PLAN 224). */
+export function skillCrit(skill: number): number {
+  return skill >= 20 ? skill - 10 : Math.floor(skill / 2);
+}
+
+const PINCER_ENABLED: boolean = (balanceConfig.pincer as { enabled?: boolean }).enabled !== false;
+
 export interface TriangleResult {
   readonly damage: number;
   readonly hit: number;
@@ -89,7 +97,7 @@ export function calculateDisplayedCombatStats(
     atk: (weapon.isMagic ? stats.mag : stats.str) + weapon.might + rankBonus.might,
     hit: weapon.hit + stats.skill + Math.floor(stats.lck / 2) + rankBonus.hit + support.hit + (classDefinition?.hitBonus ?? 0),
     avoid,
-    crit: weapon.crit + Math.floor(stats.skill / 2) + support.crit + (classDefinition?.critBonus ?? 0),
+    crit: weapon.crit + skillCrit(stats.skill) + support.crit + (classDefinition?.critBonus ?? 0),
     as,
   };
 }
@@ -194,14 +202,15 @@ export function calculateCombatSide(
   const heightBonus = Math.max(-balanceConfig.height.maxHitBonus, Math.min(balanceConfig.height.maxHitBonus, heightDiff * balanceConfig.height.hitPerLevel));
   // PLAN item 103 (V05): pincer — an ally of the attacker stands on the
   // far side of the opponent (bonus in data/balance.json).
-  const pincer = allUnits ? hasPincerAlly(unit, opponentUnit, allUnits) : false;
+  // PLAN 224: FE11/FE12 have no pincer bonus; balance.json pincer.enabled switches it off.
+  const pincer = PINCER_ENABLED && allUnits ? hasPincerAlly(unit, opponentUnit, allUnits) : false;
   const accuracy = weapon.hit + stats.skill + Math.floor(stats.lck / 2) + triangle.hit + unitSupport.hit + rankBonus.hit + (classDefinition?.hitBonus ?? 0) + heightBonus + (pincer ? balanceConfig.pincer.hit : 0) + (skillMods?.hit ?? 0);
   const opponentClassAvoid = getClassDefinition(opponentUnit.classId)?.avoidBonus ?? 0;
   const opponentAvoid = opponentStats.spd + opponentClassAvoid + Math.floor(opponentStats.lck / 2) + terrainRegistry.getAvoidBonus(opponentTerrainId, opponentUnit.moveType) + opponentSupport.avoid + (opponentSkillMods?.avoid ?? 0);
   const hitRate = Math.min(100, Math.max(0, accuracy - opponentAvoid));
 
   // Tính Crit
-  const rawCrit = weapon.crit + Math.floor(stats.skill / 2) + unitSupport.crit + (classDefinition?.critBonus ?? 0) + (pincer ? balanceConfig.pincer.crit : 0) + (skillMods?.crit ?? 0) - (opponentStats.lck + opponentSupport.dodge + (opponentSkillMods?.dodge ?? 0));
+  const rawCrit = weapon.crit + skillCrit(stats.skill) + unitSupport.crit + (classDefinition?.critBonus ?? 0) + (pincer ? balanceConfig.pincer.crit : 0) + (skillMods?.crit ?? 0) - (opponentStats.lck + opponentSupport.dodge + (opponentSkillMods?.dodge ?? 0));
   let critRate = Math.min(100, Math.max(0, rawCrit));
   // PLAN items 123, 154: Triangle Attack — only the three sisters
   // declared in data/balance.json (trioUnitIds) can use it: when all

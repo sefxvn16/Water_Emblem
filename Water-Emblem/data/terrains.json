@@ -308,7 +308,7 @@
       "name": "Village",
       "nameVi": "Làng mạc",
       "obstacleType": "structure",
-      "avoidBonus": 10,
+      "avoidBonus": 5,
       "defenseBonus": 0,
       "healPercent": 0,
       "movementCosts": {
@@ -325,7 +325,7 @@
       "name": "House",
       "nameVi": "Nhà dân",
       "obstacleType": "structure",
-      "avoidBonus": 10,
+      "avoidBonus": 5,
       "defenseBonus": 0,
       "healPercent": 0,
       "movementCosts": {
@@ -342,7 +342,7 @@
       "name": "Shop",
       "nameVi": "Cửa hàng",
       "obstacleType": "structure",
-      "avoidBonus": 10,
+      "avoidBonus": 5,
       "defenseBonus": 0,
       "healPercent": 0,
       "movementCosts": {
@@ -393,7 +393,7 @@
       "name": "Arena",
       "nameVi": "Đấu trường",
       "obstacleType": "structure",
-      "avoidBonus": 0,
+      "avoidBonus": 5,
       "defenseBonus": 0,
       "healPercent": 0,
       "movementCosts": {
