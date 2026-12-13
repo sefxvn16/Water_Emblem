@@ -1,0 +1,96 @@
+// Weapon row under the combat forecast (PLAN item 219, owner 2026-12-13):
+// picking an enemy shows the forecast at once; the weapons that can hit that
+// enemy sit as icons in one row along the bottom screen edge, and tapping one
+// re-equips it and redraws the forecast. The small number on each icon is the
+// weapon's might, so two weapons of the same type can be told apart; the
+// full name is in the forecast and in each button's label.
+import React from 'react';
+import type { UsableWeapon } from '../core/combat/equip';
+import { getItemIcon } from './itemIcon';
+
+interface ForecastWeaponRowProps {
+  weapons: readonly UsableWeapon[];
+  selectedItemId: string | null;
+  onPick: (itemId: string) => void;
+}
+
+export const ForecastWeaponRow: React.FC<ForecastWeaponRowProps> = ({ weapons, selectedItemId, onPick }) => {
+  if (weapons.length === 0) return null;
+  return (
+    <div
+      data-testid="forecast-weapon-row"
+      role="radiogroup"
+      aria-label="Weapon"
+      style={{
+        position: 'fixed',
+        left: '50%',
+        bottom: 'calc(8px + env(safe-area-inset-bottom, 0px))',
+        transform: 'translateX(-50%)',
+        zIndex: 1200,
+        display: 'flex',
+        gap: '8px',
+        padding: '6px',
+        borderRadius: '14px',
+        border: '1.5px solid rgba(234, 179, 8, 0.85)',
+        background: 'rgba(12, 30, 91, 0.55)',
+        backdropFilter: 'blur(8px)',
+        WebkitBackdropFilter: 'blur(8px)',
+        boxShadow: '0 6px 18px rgba(0,0,0,0.45)',
+        maxWidth: 'calc(100vw - 16px)',
+        overflowX: 'auto',
+      }}
+    >
+      {weapons.map((weapon) => {
+        const selected = weapon.itemId === selectedItemId;
+        return (
+          <button
+            key={weapon.itemId}
+            type="button"
+            role="radio"
+            aria-checked={selected}
+            data-testid={`forecast-weapon-${weapon.itemId}`}
+            aria-label={`${weapon.definition.name}, might ${weapon.definition.might}, ${weapon.uses} uses left`}
+            title={`${weapon.definition.name} · Mt ${weapon.definition.might} · ${weapon.uses}/${weapon.definition.maxUses}`}
+            onClick={() => { if (!selected) onPick(weapon.itemId); }}
+            style={{
+              position: 'relative',
+              width: '52px',
+              height: '52px',
+              flexShrink: 0,
+              padding: 0,
+              borderRadius: '12px',
+              border: selected ? '2px solid #facc15' : '1px solid rgba(255,255,255,0.25)',
+              background: selected ? 'rgba(234, 179, 8, 0.28)' : 'rgba(12, 30, 91, 0.7)',
+              cursor: 'pointer',
+              touchAction: 'manipulation',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <img
+              src={getItemIcon(weapon.itemId, weapon.definition.type)}
+              alt=""
+              style={{ width: '32px', height: '32px', imageRendering: 'pixelated' }}
+            />
+            <span
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                right: '3px',
+                bottom: '2px',
+                fontSize: '11px',
+                fontWeight: 700,
+                color: '#fff',
+                textShadow: '1px 1px 0 #000, -1px -1px 0 #000',
+                lineHeight: 1,
+              }}
+            >
+              {weapon.definition.might}
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+};

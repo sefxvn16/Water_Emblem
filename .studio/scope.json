@@ -1,31 +1,19 @@
 {
-  "task_id": "218-five-saves",
+  "task_id": "219-phone-command-popup",
   "plan_items": [
-    216,
-    218
+    219
   ],
   "declared_by": "claude",
   "declared_at": "2026-12-13",
   "allow": [
     "PLAN.md",
-    "Game_Design/deploy_cloudflare.md",
-    "Water-Emblem/server/cloudSaves.ts",
-    "Water-Emblem/server/cloudSavesD1.ts",
-    "Water-Emblem/server/playerAccount.ts",
-    "Water-Emblem/tests/core/cloudSavesD1.test.ts",
-    "Water-Emblem/src/storage/saveBackups.ts",
-    "Water-Emblem/src/ui/SaveVersionsModal.tsx",
-    "Water-Emblem/src/ui/SaveSlotsModal.tsx",
-    "Water-Emblem/src/appMain.tsx",
-    "Water-Emblem/src/account/cloudSync.ts",
-    "Water-Emblem/tests/core/saveBackups.test.ts",
-    "Water-Emblem/tests/core/cloudVersionsClient.test.ts",
-    "Water-Emblem/src/storage/saveSlots.ts",
-    "Water-Emblem/src/storage/saveLoad.ts",
-    "Water-Emblem/src/app/useBattleFlow.ts",
-    "Water-Emblem/src/app/StoryScreens.tsx",
-    "Water-Emblem/src/ui/CloudSavePanel.tsx",
-    "Water-Emblem/tests/core/fiveSaves.test.ts"
+    "Water-Emblem/src/ui/ActionMenuWindow.tsx",
+    "Water-Emblem/src/ui/sideMenuPosition.ts",
+    "Water-Emblem/src/ui/ForecastWeaponRow.tsx",
+    "Water-Emblem/src/app/useActionCore.ts",
+    "Water-Emblem/src/app/BattleScreen.tsx",
+    "Water-Emblem/tests/core/sideMenuPosition.test.ts",
+    "Water-Emblem/tests/core/forecastWeaponRow.test.ts"
   ],
-  "note": "Cloud saves move from Workers KV to D1 (atomic check-and-write); KV path kept when D1 is not bound. Item 218: five save records, three battle files and two stage-clear saves (auto on a win, player's pick), synced like the others; the older-copies feature (old item 217) removed on the owner's word."
+  "note": "Phone layout step 1 (owner 2026-12-13): command popup as a vertical column beside the unit in a bordered blurred panel, specials on top, flips side near the edge or when an enemy is there; choosing a target opens the forecast at once with a bottom-edge row of usable weapon icons (small number = might)."
 }

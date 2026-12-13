@@ -1,5 +1,7 @@
-import React, { useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import type { Position } from '../core/grid/types';
+import { getTileRect } from './tileAnchor';
+import { computeSideMenuPosition, type SideMenuPlacement } from './sideMenuPosition';
 
 export interface PendingActions {
   unitName: string | undefined;
@@ -39,7 +41,7 @@ export interface PendingActions {
 }
 
 interface ActionMenuWindowProps {
-  /** Kept for compatibility; the bar is fixed at the bottom-right (PLAN item 98). */
+  /** Tile of the acting unit; the popup opens beside it (PLAN item 219). */
   anchorTile: Position | null;
   avoidPositions?: readonly Position[];
   mountLabel: string | null;
@@ -68,12 +70,15 @@ interface ActionMenuWindowProps {
 }
 
 /**
- * Action bar (PLAN items 98/126/130): a row of circular, glossy 3D buttons
- * at the bottom-right — navy enamel with a muted-gold ring in the classic
- * European FE style. Buttons are ordered by priority; the highest-priority
- * available action is gold and pulses. Size scales with the viewport
- * (56px floor on small screens, 84px = 1.5× on large ones).
+ * Command popup (PLAN item 219, owner 2026-12-13): one vertical column beside
+ * the acting unit, inside a bordered panel with a see-through blurred
+ * background. Special commands (Talk, Visit, Seize…) come first, so they sit
+ * at the top; each row is at least 44px tall for touch. Near the screen edge,
+ * or when an enemy stands on the side it would open, it opens on the other
+ * side (sideMenuPosition.ts).
  */
+
+const MENU_WIDTH = 176;
 
 interface ActionDescriptor {
   key: string;
@@ -87,8 +92,24 @@ interface ActionDescriptor {
 export const ActionMenuWindow: React.FC<ActionMenuWindowProps> = (props) => {
   const { mountLabel, actions } = props;
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [placement, setPlacement] = useState<SideMenuPlacement | null>(null);
+  const visible = !(mountLabel === null && actions === null);
 
-  if (mountLabel === null && actions === null) return null;
+  useLayoutEffect(() => {
+    const box = rootRef.current;
+    const anchor = visible ? getTileRect(props.anchorTile) : null;
+    let next: SideMenuPlacement | null = null;
+    if (box && anchor) {
+      const avoid = (actions?.targetPositions ?? [])
+        .map((tile) => getTileRect(tile))
+        .filter((rect): rect is NonNullable<typeof rect> => rect !== null);
+      next = computeSideMenuPosition(anchor, avoid, box.offsetWidth || MENU_WIDTH, box.offsetHeight || 200, window.innerWidth, window.innerHeight);
+    }
+    setPlacement((prev) => (prev?.left === next?.left && prev?.top === next?.top && prev?.side === next?.side ? prev : next));
+  });
+
+  if (!visible) return null;
 
   const descriptors: ActionDescriptor[] = [];
   if (actions !== null) {
@@ -127,139 +148,99 @@ export const ActionMenuWindow: React.FC<ActionMenuWindowProps> = (props) => {
   descriptors.sort((a, b) => a.priority - b.priority);
   const topKey = descriptors.find((d) => d.key !== 'wait' && d.key !== 'cancel')?.key;
 
-  const renderButton = (descriptor: ActionDescriptor) => {
+  const renderRow = (descriptor: ActionDescriptor) => {
     const { key, glyph, label, onClick } = descriptor;
     const variant = descriptor.danger ? 'danger' : key === topKey ? 'primary' : 'normal';
     const isHovered = hoveredKey === key;
-    const ring = variant === 'danger' ? '#ef4444' : variant === 'primary' ? '#fde047' : '#c9a227';
-    const face = variant === 'primary'
-      ? 'radial-gradient(circle at 32% 28%, #fef9c3 0%, #facc15 45%, #eab308 70%, #a16207 100%)'
-      : variant === 'danger'
-        ? 'radial-gradient(circle at 32% 28%, #991b1b 0%, #581c1c 55%, #2b0606 100%)'
-        : 'radial-gradient(circle at 32% 28%, #3b5bb5 0%, #16296b 55%, #0c1e5b 100%)';
     const isCancel = key === 'cancel';
     return (
-      <div
+      <button
         key={key}
+        type="button"
+        role="menuitem"
+        className={variant === 'primary' ? 'we-action-primary' : undefined}
+        data-testid={`action-${key}`}
+        aria-label={label}
+        title={isCancel ? `${label} (Right Click)` : label}
+        onClick={onClick}
+        onMouseEnter={() => setHoveredKey(key)}
+        onMouseLeave={() => setHoveredKey(null)}
         style={{
           display: 'flex',
-          flexDirection: 'column',
           alignItems: 'center',
-          gap: '3px',
-          width: 'clamp(64px, 9vw, 96px)',
-          ...(isCancel ? { marginLeft: '8px', paddingLeft: '8px', borderLeft: '1px dashed rgba(239, 68, 68, 0.4)' } : {}),
+          gap: '10px',
+          width: '100%',
+          minHeight: '44px',
+          padding: '0 12px',
+          margin: 0,
+          border: 0,
+          ...(isCancel ? { borderTop: '1px solid rgba(255,255,255,0.15)', marginTop: '2px' } : {}),
+          borderRadius: '10px',
+          background: variant === 'primary'
+            ? (isHovered ? '#facc15' : '#eab308')
+            : isHovered ? 'rgba(255,255,255,0.14)' : 'transparent',
+          color: variant === 'primary' ? '#111827' : variant === 'danger' ? '#fca5a5' : '#f1f5f9',
+          fontSize: '14px',
+          fontWeight: 600,
+          fontFamily: 'inherit',
+          textAlign: 'left',
+          cursor: 'pointer',
+          touchAction: 'manipulation',
+          textShadow: variant === 'primary' ? 'none' : '1px 1px 0 #000',
         }}
       >
-        <button
-          type="button"
-          className={variant === 'primary' ? 'we-action-primary' : undefined}
-          data-testid={`action-${key}`}
-          aria-label={label}
-          title={isCancel ? `${label} (Right Click)` : label}
-          onClick={onClick}
-          onMouseEnter={() => setHoveredKey(key)}
-          onMouseLeave={() => setHoveredKey(null)}
-          style={{
-            width: 'clamp(56px, 8vw, 84px)',
-            height: 'clamp(56px, 8vw, 84px)',
-            borderRadius: '50%',
-            padding: 0,
-            background: face,
-            border: `2.5px solid ${ring}`,
-            boxShadow: isHovered
-              ? `inset 0 2px 3px rgba(255,255,255,0.4), inset 0 -5px 8px rgba(0,0,0,0.5), 0 0 16px ${ring}aa, 0 5px 12px rgba(0,0,0,0.65)`
-              : isCancel
-                ? 'inset 0 2px 3px rgba(255,255,255,0.35), inset 0 -5px 8px rgba(0,0,0,0.55), 0 0 10px rgba(239,68,68,0.45), 0 4px 10px rgba(0,0,0,0.6)'
-                : 'inset 0 2px 3px rgba(255,255,255,0.35), inset 0 -5px 8px rgba(0,0,0,0.55), 0 4px 10px rgba(0,0,0,0.6)',
-            transform: isHovered ? 'scale(1.1)' : 'scale(1)',
-            transition: 'transform 0.1s ease, box-shadow 0.1s ease',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: 'clamp(24px, 3.4vw, 36px)',
-            lineHeight: 1,
-            flexShrink: 0,
-          }}
-        >
-          <span aria-hidden="true">{glyph}</span>
-        </button>
-        <span
-          style={{
-            fontSize: 'clamp(10px, 1.5vw, 13px)',
-            fontWeight: 'bold',
-            color: variant === 'danger' ? '#fca5a5' : '#e2e8f0',
-            textShadow: '1px 1px 0 #000, 0 0 4px rgba(0,0,0,0.8)',
-            textAlign: 'center',
-            maxWidth: 'clamp(72px, 10vw, 104px)',
-            whiteSpace: 'nowrap',
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-          }}
-        >
-          {label}
-        </span>
-      </div>
+        <span aria-hidden="true" style={{ width: '22px', textAlign: 'center', fontSize: '18px', lineHeight: 1, flexShrink: 0 }}>{glyph}</span>
+        <span style={{ flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{label}</span>
+      </button>
     );
   };
 
   return (
     <div
+      ref={rootRef}
       data-testid="action-menu"
-      className="we-action-bar"
+      data-side={placement?.side}
+      role="menu"
       style={{
         position: 'fixed',
-        right: '16px',
-        bottom: '16px',
+        ...(placement
+          ? { left: `${placement.left}px`, top: `${placement.top}px` }
+          : { right: '16px', bottom: '16px' }),
         zIndex: 900,
+        width: `${MENU_WIDTH}px`,
+        maxWidth: 'calc(100vw - 16px)',
+        maxHeight: 'calc(100dvh - 16px)',
+        overflowY: 'auto',
+        boxSizing: 'border-box',
+        padding: '6px',
         display: 'flex',
         flexDirection: 'column',
-        alignItems: 'flex-end',
-        gap: '6px',
-        maxWidth: 'calc(100vw - 32px)',
+        gap: '2px',
+        borderRadius: '14px',
+        border: '1.5px solid rgba(234, 179, 8, 0.85)',
+        background: 'rgba(12, 30, 91, 0.55)',
+        backdropFilter: 'blur(8px)',
+        WebkitBackdropFilter: 'blur(8px)',
+        boxShadow: '0 6px 18px rgba(0,0,0,0.45)',
       }}
     >
-      <style>{`
-        @keyframes we-action-glow {
-          0%, 100% { box-shadow: inset 0 2px 3px rgba(255,255,255,0.4), inset 0 -5px 8px rgba(0,0,0,0.5), 0 0 10px rgba(253,224,71,0.55), 0 4px 10px rgba(0,0,0,0.6); }
-          50% { box-shadow: inset 0 2px 3px rgba(255,255,255,0.4), inset 0 -5px 8px rgba(0,0,0,0.5), 0 0 26px rgba(253,224,71,0.95), 0 4px 10px rgba(0,0,0,0.6); }
-        }
-        .we-action-primary { animation: we-action-glow 1.6s ease-in-out infinite; }
-        /* PLAN item 128: on narrow screens the bar sits above the unit
-           summary card instead of covering it. */
-        @media (max-width: 640px) {
-          .we-action-bar { bottom: 132px !important; }
-        }
-      `}</style>
       {actions !== null && (
         <div
           style={{
             fontWeight: 'bold',
             color: '#fde047',
-            fontSize: 'clamp(12px, 1.6vw, 15px)',
-            letterSpacing: '0.02em',
-            backgroundColor: 'rgba(12, 30, 91, 0.92)',
-            border: '1px solid #c9a227',
-            borderRadius: '999px',
-            padding: '3px 12px',
-            boxShadow: '0 3px 8px rgba(0,0,0,0.55)',
+            fontSize: '12px',
+            padding: '2px 8px 4px',
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+            textShadow: '1px 1px 0 #000',
           }}
         >
           {`Actions (${actions.unitName})`}
         </div>
       )}
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'row',
-          alignItems: 'flex-end',
-          gap: '10px',
-          flexWrap: 'wrap',
-          justifyContent: 'flex-end',
-        }}
-      >
-        {descriptors.map(renderButton)}
-      </div>
+      {descriptors.map(renderRow)}
     </div>
   );
 };

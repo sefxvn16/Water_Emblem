@@ -7,6 +7,7 @@ import { BattleSettingsMenu, HUD_SIZE } from '../ui/BattleSettingsMenu';
 import { CombatForecastWindow } from '../ui/CombatForecastWindow';
 import { ActionMenuWindow } from '../ui/ActionMenuWindow';
 import { WeaponPickerWindow } from '../ui/WeaponPickerWindow';
+import { ForecastWeaponRow } from '../ui/ForecastWeaponRow';
 import { canTransform } from '../core/combat/transform';
 import { getStaffTargets, getUsableStaves, isHealStaff, isWarpStaff } from '../core/combat/staff';
 import { ITEM_BY_ID, HUD_CLEAR } from './constants';
@@ -114,17 +115,19 @@ export function BattleScreen({ g }: { readonly g: Game }) {
           defender={selectedTarget}
           onConfirm={handleConfirmAttack}
           onCancel={() => {
-            // PLAN items 158/163: cancelling the forecast returns to the
-            // weapon picker when several weapons can reach the target (to
-            // compare another weapon), otherwise back to the action menu
-            // where Cancel Move is available again.
+            // PLAN item 219: weapons are switched in the row under the
+            // forecast, so Cancel goes straight back to the command popup.
             setCombatForecast(null);
-            if (selectedTarget && usableWeaponsForTarget(selectedTarget).length > 1) {
-              setWeaponPickerOpen(true);
-            } else {
-              setSelectedTarget(null);
-            }
+            setSelectedTarget(null);
           }}
+        />
+      )}
+
+      {combatForecast && selectedExtUnit && selectedTarget && !activeMovingUnit && (
+        <ForecastWeaponRow
+          weapons={usableWeaponsForTarget(selectedTarget)}
+          selectedItemId={selectedExtUnit.weapon?.id ?? null}
+          onPick={handlePickWeapon}
         />
       )}
 

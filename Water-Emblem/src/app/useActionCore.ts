@@ -92,18 +92,15 @@ export function useActionCore(g: GameStateApi & ChapterLoadingApi & BoardDerived
       }
     ));
   };
-  // PLAN item 158: target chosen — with several usable weapons the picker
-  // opens next; with one, the forecast opens right away.
+  // PLAN item 219 (owner 2026-12-13, replaces the picker step of item 158):
+  // choosing a target opens the forecast at once with the equipped weapon
+  // when it can hit, otherwise the first usable one; the other usable
+  // weapons sit in the weapon row under the forecast.
   const selectAttackTarget = (target: ExtendedUnitState, fromPos?: Position) => {
     const pos = fromPos ?? pendingMovePos ?? selectedExtUnit?.unit.position;
     const weapons = usableWeaponsForTarget(target, pos);
-    if (weapons.length > 1) {
-      soundManager.playSfx('cursor');
-      setSelectedTarget(target);
-      setWeaponPickerOpen(true);
-      return;
-    }
-    openAttackForecast(target, weapons[0]?.definition, pos);
+    const pick = weapons.find((weapon) => weapon.equipped) ?? weapons[0];
+    openAttackForecast(target, pick?.definition, pos);
   };
   // Chạy di chuyển có hoạt cảnh trước khi hoàn tất hành động
   // PLAN item 55: the action gets the board after the move (new objects
