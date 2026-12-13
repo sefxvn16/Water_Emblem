@@ -94,75 +94,42 @@ export const IconTile: React.FC<{ src: string; alt: string; tone?: FactionTone }
   </div>
 );
 
-/** One weapon in the 2×2 grid: icon leading, name + uses beside it. */
-export const WeaponCell: React.FC<{
-  name: string;
-  uses: number | string;
-  icon: string;
-  tone?: FactionTone;
-  /** Tighter padding for the fixed-size panel (PLAN item 221). */
-  compact?: boolean;
-}> = ({ name, uses, icon, tone = FACTION_TONES.player, compact = false }) => (
-  <div
-    style={{
-      display: 'flex',
-      alignItems: 'center',
-      gap: DS_SPACING.lg,
-      backgroundColor: tone.panel,
-      border: `1px solid ${tone.hairline}`,
-      borderRadius: DS_RADII.panel,
-      padding: compact ? '4px 10px' : '8px 12px',
-      minWidth: 0,
-    }}
-  >
-    <IconTile src={icon} alt={name} tone={tone} />
-    <div style={{ minWidth: 0 }}>
-      <div style={{ fontSize: 12.5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</div>
-      <div style={{ fontSize: 11, color: DS_COLORS.inspectorLabel, marginTop: 1 }}>/{uses}</div>
-    </div>
-  </div>
-);
+/** Height of one row in the Gear & Skills lists (PLAN item 222). */
+export const GEAR_ROW_HEIGHT = 46;
 
-const itemSlotStyle = (tone: FactionTone): React.CSSProperties => ({
-  flex: 1,
-  height: 58,
+const gearRowStyle = (tone: FactionTone): React.CSSProperties => ({
+  height: GEAR_ROW_HEIGHT,
   minWidth: 0,
+  display: 'flex',
+  alignItems: 'center',
+  gap: DS_SPACING.md,
   backgroundColor: tone.panel,
   border: `1px solid ${tone.hairline}`,
   borderRadius: DS_RADII.panel,
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'center',
-  justifyContent: 'center',
-  gap: 2,
-  padding: '4px 2px',
+  padding: '0 10px 0 3px',
   boxSizing: 'border-box',
 });
 
-/** One item slot: icon + name + uses; a dashed empty slot when nothing is carried. */
-export const ItemSlot: React.FC<{
-  item?: { name: string; uses: number | string; icon: string };
+/**
+ * One weapon or item row (owner 2026-12-13): icon, full name with room to
+ * read it, uses large and bold at the right. Empty slots are dashed "—".
+ */
+export const GearRow: React.FC<{
+  entry?: { name: string; uses: number | string; icon: string };
   tone?: FactionTone;
-}> = ({ item, tone = FACTION_TONES.player }) => {
-  if (!item) {
-    return <div style={{ ...itemSlotStyle(tone), borderStyle: 'dashed', color: '#5b6b85', fontSize: 11 }}>—</div>;
+}> = ({ entry, tone = FACTION_TONES.player }) => {
+  if (!entry) {
+    return (
+      <div style={{ ...gearRowStyle(tone), justifyContent: 'center', borderStyle: 'dashed', color: '#5b6b85', fontSize: 13 }}>—</div>
+    );
   }
   return (
-    <div style={itemSlotStyle(tone)} title={item.name}>
-      <img src={item.icon} alt={item.name} style={{ width: 26, height: 26, imageRendering: 'pixelated' }} />
-      <div
-        style={{
-          fontSize: 10,
-          lineHeight: 1.2,
-          overflow: 'hidden',
-          textOverflow: 'ellipsis',
-          whiteSpace: 'nowrap',
-          maxWidth: '100%',
-        }}
-      >
-        {item.name}
+    <div style={gearRowStyle(tone)} title={entry.name}>
+      <IconTile src={entry.icon} alt={entry.name} tone={tone} />
+      <div style={{ flex: 1, minWidth: 0, fontSize: 13, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+        {entry.name}
       </div>
-      <div style={{ fontSize: 10, lineHeight: 1.2, color: DS_COLORS.inspectorLabel }}>/{item.uses}</div>
+      <div style={{ fontSize: 15, fontWeight: 700, fontVariantNumeric: 'tabular-nums', flexShrink: 0 }}>{entry.uses}</div>
     </div>
   );
 };

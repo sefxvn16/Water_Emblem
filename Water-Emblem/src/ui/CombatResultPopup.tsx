@@ -124,20 +124,6 @@ export const CombatResultPopup: React.FC<CombatResultPopupProps> = ({ entry, onD
       `}</style>
       <SidePanel side={entry.sides[0]} />
       <SidePanel side={entry.sides[1]} />
-      <div
-        style={{
-          position: 'absolute',
-          bottom: '-16px',
-          left: '50%',
-          transform: 'translateX(-50%)',
-          fontSize: '10px',
-          color: '#94a3b8',
-          textShadow: '0 1px 2px #000',
-          whiteSpace: 'nowrap',
-        }}
-      >
-        Click or press any key to dismiss
-      </div>
     </div>
   );
 };

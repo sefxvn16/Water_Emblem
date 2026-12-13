@@ -66,29 +66,50 @@ const emptyStyle: React.CSSProperties = { color: '#5b6b85', fontSize: 13, paddin
 export const SkillsTab: React.FC<{
   skills: ReadonlyArray<{ id: string; name: string; description?: string }>;
   tone: FactionTone;
-}> = ({ skills, tone }) => (
-  <div data-testid="inspector-skills" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-    {skills.length === 0 && <div style={emptyStyle}>—</div>}
-    {skills.map((skill) => (
-      <div
-        key={skill.id}
-        style={{
-          backgroundColor: tone.box,
-          border: `1px solid ${tone.hairline}`,
-          borderRadius: DS_RADII.panel,
-          padding: '10px 14px',
-        }}
-      >
-        <div style={{ fontWeight: 700, fontSize: 14 }}>✦ {skill.name}</div>
-        {skill.description && (
-          <div style={{ fontSize: 12.5, color: '#cbd5e1', marginTop: 4, lineHeight: 1.45 }}>{skill.description}</div>
-        )}
-      </div>
-    ))}
-  </div>
-);
+  /**
+   * Fixed number of equal slots that fill the column's height, so the last
+   * slot ends on the same line as the item list beside it (owner 2026-12-13;
+   * a unit has at most 2 skills). Without it the list just stacks.
+   */
+  slots?: number;
+}> = ({ skills, tone, slots }) => {
+  const fill = slots !== undefined;
+  const cardStyle: React.CSSProperties = {
+    backgroundColor: tone.box,
+    border: `1px solid ${tone.hairline}`,
+    borderRadius: DS_RADII.panel,
+    padding: fill ? '8px 12px' : '10px 14px',
+    boxSizing: 'border-box',
+    ...(fill ? { flex: 1, minHeight: 0, overflow: 'hidden' } : {}),
+  };
+  const empties = fill ? Math.max(0, slots - skills.length) : 0;
+  return (
+    <div
+      data-testid="inspector-skills"
+      style={{ display: 'flex', flexDirection: 'column', gap: fill ? 4 : 8, ...(fill ? { flex: 1, minHeight: 0, contain: 'size' } : {}) }}
+    >
+      {!fill && skills.length === 0 && <div style={emptyStyle}>—</div>}
+      {skills.map((skill) => (
+        <div key={skill.id} style={cardStyle}>
+          <div style={{ fontWeight: 700, fontSize: 14 }}>✦ {skill.name}</div>
+          {skill.description && (
+            <div style={{ fontSize: 12.5, color: '#cbd5e1', marginTop: 4, lineHeight: 1.4 }}>{skill.description}</div>
+          )}
+        </div>
+      ))}
+      {Array.from({ length: empties }).map((_, idx) => (
+        <div
+          key={`empty-s-${idx}`}
+          style={{ ...cardStyle, borderStyle: 'dashed', backgroundColor: tone.panel, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#5b6b85', fontSize: 13 }}
+        >
+          —
+        </div>
+      ))}
+    </div>
+  );
+};
 
-const cell: React.CSSProperties = { padding: '9px 10px', textAlign: 'left' };
+const cell: React.CSSProperties = { padding: '6px 10px', textAlign: 'left', verticalAlign: 'middle' };
 
 export const SupportsTab: React.FC<{ rows: readonly SupportRow[]; tone: FactionTone }> = ({ rows, tone }) => {
   if (rows.length === 0) return <div data-testid="inspector-supports" style={emptyStyle}>—</div>;
@@ -106,7 +127,20 @@ export const SupportsTab: React.FC<{ rows: readonly SupportRow[]; tone: FactionT
       <tbody>
         {rows.map((row) => (
           <tr key={row.partnerId} style={{ borderTop: `1px solid ${tone.hairline}` }}>
-            <td style={{ ...cell, fontWeight: 700 }}>{row.partnerName}</td>
+            <td style={{ ...cell, fontWeight: 700 }}>
+              <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                {row.avatarUrl ? (
+                  <img
+                    src={row.avatarUrl}
+                    alt=""
+                    style={{ width: 36, height: 36, objectFit: 'cover', borderRadius: DS_RADII.medium, flexShrink: 0, display: 'block' }}
+                  />
+                ) : (
+                  <span style={{ width: 36, height: 36, borderRadius: DS_RADII.medium, backgroundColor: tone.tile, flexShrink: 0 }} />
+                )}
+                <span style={{ minWidth: 0 }}>{row.partnerName}</span>
+              </span>
+            </td>
             <td style={{ ...cell, fontWeight: 800, fontSize: 16, color: row.rank === '—' ? '#5b6b85' : '#facc15' }}>{row.rank}</td>
             <td style={cell}>{row.nextAt === null ? row.points : `${row.points} / ${row.nextAt}`}</td>
             <td style={{ ...cell, color: row.inRange ? '#4ade80' : DS_COLORS.inspectorLabel }}>

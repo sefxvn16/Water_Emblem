@@ -1,19 +1,39 @@
 {
-  "task_id": "221-unit-panel-tabs",
+  "task_id": "222-ui-fixes",
   "plan_items": [
-    221
+    222
   ],
   "declared_by": "claude",
   "declared_at": "2026-12-13",
   "allow": [
     "PLAN.md",
-    "Water-Emblem/src/ui/UnitInspectorWindow.tsx",
+    "Water-Emblem/src/app/BattleScreen.tsx",
+    "Water-Emblem/src/app/BattleWindows.tsx",
+    "Water-Emblem/src/app/useBattleFlow.ts",
+    "Water-Emblem/src/app/battleCamera.ts",
+    "Water-Emblem/src/ui/ActionMenuWindow.tsx",
+    "Water-Emblem/src/ui/BattlePreparationModal.tsx",
+    "Water-Emblem/src/ui/CombatResultPopup.tsx",
+    "Water-Emblem/src/ui/CompactForecastWindow.tsx",
+    "Water-Emblem/src/ui/ForecastWeaponRow.tsx",
+    "Water-Emblem/src/ui/SaveSlotsModal.tsx",
+    "Water-Emblem/src/ui/UnitHoverWindow.tsx",
     "Water-Emblem/src/ui/UnitInspectorParts.tsx",
     "Water-Emblem/src/ui/UnitInspectorTabs.tsx",
-    "Water-Emblem/src/ui/inspectorScale.ts",
+    "Water-Emblem/src/ui/UnitInspectorWindow.tsx",
     "Water-Emblem/src/ui/supportList.ts",
-    "Water-Emblem/tests/core/unitPanelTabs.test.ts",
-    "Water-Emblem/tests/browser/inspectorJ2.spec.ts"
+    "Water-Emblem/tests/browser/battle.spec.ts",
+    "Water-Emblem/tests/browser/fixtures/chapter1.replay.json",
+    "Water-Emblem/tests/browser/fixtures/chapter2.replay.json",
+    "Water-Emblem/tests/browser/fixtures/chapter3.replay.json",
+    "Water-Emblem/tests/browser/inspectorJ2.spec.ts",
+    "Water-Emblem/tests/browser/saveSlots.spec.ts",
+    "Water-Emblem/tests/browser/uiRedesign.spec.ts",
+    "Water-Emblem/tests/core/actionMenuOrderAndDirectAttack.test.ts",
+    "Water-Emblem/tests/core/uiRender.test.ts",
+    "Water-Emblem/tests/core/uiFixes222.test.ts",
+    "Water-Emblem/src/ui/inspectorScale.ts",
+    "Water-Emblem/tests/core/unitPanelTabs.test.ts"
   ],
-  "note": "Phone layout step 3 (owner 2026-12-13): unit details panel P2 at one fixed size (780x340, scaled down evenly), tabs Stats / Skills / Supports, no hint text. Owner picked grouping T2 (2026-12-13): Stats / Gear & Skills / Supports; J2 browser test opens the Gear & Skills tab first, edit approved by that pick. Owner 2026-12-13: Stats columns equal width (3-column grid), all buttons same corner radius (6px, DESIGN.md), per owner's ui-design-principles skill."
+  "note": "Owner's 2026-12-13 fixes after playing the phone build (7 points, enemy-phase camera, remove every how-to hint line and the summary card's Details button, show the tile bonus on the summary card). Locked tests and replay fixtures edited only where the owner's requested changes rename a label (Talk/Visit/Seize), remove the Details button (inspector opens by right-click in tests) or remove hint text. inspectorScale.ts and unitPanelTabs.test.ts are listed only because the scope check counts them from item 221 (already merged); this task does not change them."
 }

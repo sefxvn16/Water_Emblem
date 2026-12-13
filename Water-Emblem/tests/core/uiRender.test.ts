@@ -139,18 +139,20 @@ describe('UI rendering tests', () => {
     expect(html).toContain('18/18');
   });
 
-  it('UnitHoverWindow renders compact summary with Details button for tablet', () => {
+  it('UnitHoverWindow renders compact summary with the tile bonus and no button', () => {
     const html = renderToString(
       React.createElement(UnitHoverWindow, {
         unit: mockUnit,
         tile: { x: 0, y: 0 },
-        onInspect: () => {},
+        terrainId: 'forest',
       })
     );
 
     expect(html).toContain('Marth');
     expect(html).toContain('Rapier');
-    expect(html).toContain('Details');
+    expect(html).toContain('Avo +10%');
+    expect(html).not.toContain('<button');
+    expect(html).not.toMatch(/tap for|full stats/i);
   });
 
   it('TerrainInfoWindow renders terrain name and avoid bonus', () => {

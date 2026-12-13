@@ -374,7 +374,7 @@ test('Caeda recruits Castor through a talk action and can save afterward', async
   await closeSettings(page);
   await clickTile(page, 5, 5);
   await clickTile(page, 5, 5);
-  await page.getByRole('button', { name: /(?:Talk: Castor|Nói chuyện: Castor)/i }).click();
+  await page.getByRole('button', { name: /^(?:Talk|Nói chuyện)$/i }).click();
   // PLAN item 131: recruiting opens the reward popup; dismiss it.
   await dismissRewardPopup(page);
   await openSettings(page);

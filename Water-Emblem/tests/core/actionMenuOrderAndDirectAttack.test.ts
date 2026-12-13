@@ -67,9 +67,9 @@ describe('PLAN Item 139: ActionMenuWindow button order and priority', () => {
     );
 
     // Order: Talk -> Visit -> Seize -> Escape -> Chest -> Door -> Shop -> Arena -> Attack -> Staff -> Equip -> Vulnerary -> Trade -> Storage -> Wait -> Cancel Move
-    const talkIdx = html.indexOf('Talk: Sheeda');
-    const visitIdx = html.indexOf('Visit (Talys Village)');
-    const seizeIdx = html.indexOf('Seize Gate');
+    const talkIdx = html.indexOf('>Talk<');
+    const visitIdx = html.indexOf('>Visit<');
+    const seizeIdx = html.indexOf('>Seize<');
     const escapeIdx = html.indexOf('Escape');
     const chestIdx = html.indexOf('Open Chest');
     const doorIdx = html.indexOf('Open Door');

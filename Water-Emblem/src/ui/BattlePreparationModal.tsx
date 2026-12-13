@@ -51,7 +51,7 @@ export const BattlePreparationModal: React.FC<BattlePreparationModalProps> = (pr
           <div>
             <h2 style={{ margin: 0, color: '#60a5fa', fontSize: '20px' }}>⚔️ Battle Preparation: {props.chapterName}</h2>
             <p style={{ color: '#94a3b8', fontSize: '12px', margin: '4px 0 0 0' }}>
-              Select units for deployment. {props.lordName} is required commander; unselected units remain in reserve.
+              {props.lordName} must deploy; units not deployed stay in reserve.
             </p>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>

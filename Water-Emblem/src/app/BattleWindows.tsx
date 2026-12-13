@@ -191,7 +191,7 @@ export function BattleWindows({ g }: { readonly g: Game }) {
           unit={activeSummaryUnit}
           tile={activeSummaryTile}
           hasActionBar={Boolean(pendingMovePos && moveCommitted)}
-          onInspect={() => setInspectedTile(activeSummaryTile)}
+          terrainId={mapData.grid[activeSummaryTile.y]?.[activeSummaryTile.x]}
           onMouseEnter={() => {
             isHoveringSummaryRef.current = true;
             if (summaryGraceTimerRef.current) {

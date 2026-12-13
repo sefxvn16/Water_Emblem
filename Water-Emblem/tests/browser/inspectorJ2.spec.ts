@@ -32,8 +32,10 @@ async function clickTile(page: Page, x: number, y: number) {
 }
 
 async function openInspector(page: Page, x: number, y: number) {
+  // Owner 2026-12-13: the summary card has no Details button; the panel
+  // opens with a long press (phone) or a right-click (desktop).
   await clickTile(page, x, y);
-  await page.getByRole('button', { name: 'Details ℹ️' }).click();
+  await page.getByTestId(`tile-${x}-${y}`).dispatchEvent('contextmenu');
   await expect(page.getByTestId('inspector')).toBeVisible();
 }
 

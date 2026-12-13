@@ -114,10 +114,11 @@ export const ActionMenuWindow: React.FC<ActionMenuWindowProps> = (props) => {
   const descriptors: ActionDescriptor[] = [];
   if (actions !== null) {
     // PLAN item 139: Fixed action order per Fire Emblem canon:
+    // Owner 2026-12-13: special commands show the command only, no target name.
     // Talk > Visit > Seize > Escape > Chest > Door > Shop > Arena > Attack > Staff > Equip > Vulnerary > Trade > Storage > Transform > Dance > Imitate > Promote > Mount > Wait > Cancel Move
-    if (actions.talkTargetName !== null) descriptors.push({ key: 'talk', glyph: '💬', label: `Talk: ${actions.talkTargetName}`, onClick: props.onTalk, priority: 1 });
-    if (actions.villageName !== null) descriptors.push({ key: 'village', glyph: '🏠', label: `Visit (${actions.villageName})`, onClick: props.onVisitVillage, priority: 2 });
-    if (actions.canSeize) descriptors.push({ key: 'seize', glyph: '👑', label: 'Seize Gate', onClick: props.onSeize, priority: 3 });
+    if (actions.talkTargetName !== null) descriptors.push({ key: 'talk', glyph: '💬', label: 'Talk', onClick: props.onTalk, priority: 1 });
+    if (actions.villageName !== null) descriptors.push({ key: 'village', glyph: '🏠', label: 'Visit', onClick: props.onVisitVillage, priority: 2 });
+    if (actions.canSeize) descriptors.push({ key: 'seize', glyph: '👑', label: 'Seize', onClick: props.onSeize, priority: 3 });
     if (actions.canEscape) descriptors.push({ key: 'escape', glyph: '🏃', label: 'Escape', onClick: props.onEscape, priority: 4 });
     if (actions.canOpenChest) descriptors.push({ key: 'chest', glyph: '🎁', label: 'Open Chest', onClick: props.onOpenChest, priority: 5 });
     if (actions.canOpenDoor) descriptors.push({ key: 'door', glyph: '🚪', label: 'Open Door', onClick: props.onOpenDoor, priority: 6 });
@@ -134,8 +135,8 @@ export const ActionMenuWindow: React.FC<ActionMenuWindowProps> = (props) => {
     if (actions.canTrade) descriptors.push({ key: 'trade', glyph: '🔁', label: 'Trade', onClick: props.onTrade, priority: 13 });
     if (actions.canStorage) descriptors.push({ key: 'storage', glyph: '📦', label: 'Storage', onClick: props.onStorage, priority: 14 });
     if (actions.canTransform) descriptors.push({ key: 'transform', glyph: '🐉', label: 'Transform', onClick: props.onTransform, priority: 15 });
-    if (actions.danceTargetName !== null) descriptors.push({ key: 'dance', glyph: '💃', label: `Dance: ${actions.danceTargetName}`, onClick: props.onDance, priority: 16 });
-    if (actions.imitateTargetName !== null) descriptors.push({ key: 'imitate', glyph: '🎭', label: `Imitate: ${actions.imitateTargetName}`, onClick: props.onImitate, priority: 17 });
+    if (actions.danceTargetName !== null) descriptors.push({ key: 'dance', glyph: '💃', label: 'Dance', onClick: props.onDance, priority: 16 });
+    if (actions.imitateTargetName !== null) descriptors.push({ key: 'imitate', glyph: '🎭', label: 'Imitate', onClick: props.onImitate, priority: 17 });
     for (const p of actions.promotions) {
       descriptors.push({ key: `promote-${p.id}`, glyph: '⬆️', label: `Promote: ${p.name}`, onClick: () => props.onPromote(p.id), priority: 18 });
     }

@@ -145,8 +145,10 @@ async function openForecast(page: Page) {
 }
 
 async function openInspector(page: Page, x: number, y: number) {
+  // Owner 2026-12-13: the summary card has no Details button; the panel
+  // opens with a long press (phone) or a right-click (desktop).
   await clickTile(page, x, y);
-  await page.getByRole('button', { name: 'Details ℹ️' }).click();
+  await page.getByTestId(`tile-${x}-${y}`).dispatchEvent('contextmenu');
   await expect(page.getByTestId('inspector')).toBeVisible();
 }
 
@@ -242,14 +244,12 @@ test('design-system/A3 controls meet 44px target', async ({ page }) => {
   const gear = await page.getByRole('button', { name: 'Settings', exact: true }).boundingBox();
   expect(gear!.width).toBeGreaterThanOrEqual(44);
   expect(gear!.height).toBeGreaterThanOrEqual(44);
-  // Hover Details button.
+  // Inspector Close (the summary card has no Details button since item 222;
+  // a right-click on the unit opens the panel).
   await page.getByTestId('tile-24-5').scrollIntoViewIfNeeded();
   await page.getByTestId('tile-24-5').hover();
-  const details = await page.getByRole('button', { name: 'Details ℹ️' }).boundingBox();
-  expect(details!.width).toBeGreaterThanOrEqual(44);
-  expect(details!.height).toBeGreaterThanOrEqual(44);
-  // Inspector Close.
-  await page.getByRole('button', { name: 'Details ℹ️' }).click();
+  await page.getByTestId('tile-24-5').dispatchEvent('contextmenu');
+  await expect(page.getByTestId('inspector')).toBeVisible();
   const closeBtn = await page.getByRole('button', { name: 'Close unit details' }).boundingBox();
   expect(closeBtn!.width).toBeGreaterThanOrEqual(44);
   expect(closeBtn!.height).toBeGreaterThanOrEqual(44);
@@ -318,7 +318,8 @@ test('hud-basic-info/A1 hover and terrain content', async ({ page }) => {
   await expect(banner.getByText('HP 18 / 18')).toBeVisible();
   await expect(banner.getByText('Lord')).toBeVisible();
   await expect(banner.getByText('Rapier', { exact: true })).toBeVisible();
-  await expect(banner.getByRole('button', { name: 'Details ℹ️' })).toBeVisible();
+  await expect(banner.getByRole('button')).toHaveCount(0);
+  await expect(banner.getByTestId('hover-banner-terrain')).toContainText('Avo +');
   await page.getByTestId('tile-10-5').scrollIntoViewIfNeeded();
   await page.getByTestId('tile-10-5').hover();
   await page.waitForTimeout(800);
@@ -353,15 +354,14 @@ test('hud-basic-info/A2 banner tracks tile on scroll', async ({ page }) => {
   }).toBeGreaterThan(VW / 2);
 });
 
-test('hud-basic-info/A3 Details is the only click target', async ({ page }) => {
+test('hud-basic-info/A3 summary card has no buttons or hint lines', async ({ page }) => {
   await gotoBattle(page);
   await page.getByTestId('tile-24-5').scrollIntoViewIfNeeded();
   await page.getByTestId('tile-24-5').hover();
   const banner = page.getByTestId('hover-banner');
   await expect(banner).toBeVisible();
-  await expect(banner.getByRole('button')).toHaveCount(1);
-  const details = await banner.getByRole('button', { name: 'Details ℹ️' }).boundingBox();
-  expect(details!.height).toBeGreaterThanOrEqual(44);
+  await expect(banner.getByRole('button')).toHaveCount(0);
+  await expect(banner).not.toContainText(/tap|hold|click|full stats/i);
   // The banner container itself is not a button.
   expect(await banner.evaluate((el) => el.getAttribute('role'))).toBeNull();
 });

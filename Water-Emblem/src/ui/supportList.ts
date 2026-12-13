@@ -9,6 +9,8 @@ export type SupportRank = 'A' | 'B' | 'C' | '—';
 export interface SupportRow {
   readonly partnerId: string;
   readonly partnerName: string;
+  /** Portrait of the partner: the unit on the map first, else characters.json. */
+  readonly avatarUrl: string | null;
   readonly rank: SupportRank;
   readonly points: number;
   /** Points for the next rank; null once rank A is reached. */
@@ -24,7 +26,15 @@ function nameOf(id: string, allUnits: readonly GridUnit[]): string {
     ?? id;
 }
 
-export function listSupports(unit: GridUnit, allUnits: readonly GridUnit[]): SupportRow[] {
+function avatarOf(id: string, avatarOnMap?: (id: string) => string | undefined): string | null {
+  return avatarOnMap?.(id) || charactersJson.characters.find((c) => c.id === id)?.avatarUrl || null;
+}
+
+export function listSupports(
+  unit: GridUnit,
+  allUnits: readonly GridUnit[],
+  avatarOnMap?: (id: string) => string | undefined,
+): SupportRow[] {
   return supportsData.relationships
     .filter((relation) => relation.supportedId === unit.id)
     .map((relation) => {
@@ -45,6 +55,7 @@ export function listSupports(unit: GridUnit, allUnits: readonly GridUnit[]): Sup
       return {
         partnerId: relation.supporterId,
         partnerName: nameOf(relation.supporterId, allUnits),
+        avatarUrl: avatarOf(relation.supporterId, avatarOnMap),
         rank,
         points,
         nextAt,

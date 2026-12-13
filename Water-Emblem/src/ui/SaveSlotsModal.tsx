@@ -65,7 +65,7 @@ export const SaveSlotsModal: React.FC<SaveSlotsModalProps> = ({
     event.stopPropagation();
     soundManager.playSfx('select');
     setCopySourceSlot(slotId);
-    showToast(`Select a destination slot to copy from ${slotId.toUpperCase()}`);
+    showToast(`Copying ${slotId.toUpperCase()}`);
   };
 
   const handlePasteCopy = async (targetSlotId: string) => {
@@ -132,11 +132,6 @@ export const SaveSlotsModal: React.FC<SaveSlotsModalProps> = ({
               <span>{mode === 'save' ? '💾' : '📂'}</span>
               <span>{mode === 'save' ? 'SAVE GAME (SELECT FILE)' : 'FILE SELECT (LOAD GAME)'}</span>
             </h2>
-            <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#94a3b8' }}>
-              {mode === 'save'
-                ? 'Select a file slot below to record your current campaign progress.'
-                : 'Select a saved game to resume your journey, or begin a new file.'}
-            </p>
           </div>
 
           <button
@@ -287,8 +282,8 @@ export const SaveSlotsModal: React.FC<SaveSlotsModalProps> = ({
                       ) : (
                         <div style={{ marginTop: '4px', fontSize: '13px', color: '#64748b', fontStyle: 'italic' }}>
                           {isClear
-                            ? slot.slotId === 'clear_auto' ? '[Empty — written when you win a stage]' : '[Empty — fill it from a stage-clear screen]'
-                            : `[Empty Slot — Click to ${mode === 'save' ? 'save game here' : 'start New Game'}]`}
+                            ? slot.slotId === 'clear_auto' ? '[Empty — written when you win a stage]' : '[Empty — chosen at a stage clear]'
+                            : '[Empty Slot]'}
                         </div>
                       )}
                     </div>
@@ -298,7 +293,7 @@ export const SaveSlotsModal: React.FC<SaveSlotsModalProps> = ({
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     {isCopyTarget ? (
                       <span style={{ color: '#38bdf8', fontWeight: 'bold', fontSize: '13px' }}>
-                        ➔ Click to Paste here
+                        ➔ Paste here
                       </span>
                     ) : hasData ? (
                       <>

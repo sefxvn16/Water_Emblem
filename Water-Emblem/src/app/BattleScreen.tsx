@@ -4,7 +4,7 @@ import { Grid2D } from '../renderer/Grid2D';
 import { canOpenChest, canOpenDoor } from '../core/chapter/events';
 import { getClassDefinition } from '../core/class/classRules';
 import { BattleSettingsMenu, HUD_SIZE } from '../ui/BattleSettingsMenu';
-import { CompactForecastWindow } from '../ui/CompactForecastWindow';
+import { CompactForecastWindow, ForecastAttackButton } from '../ui/CompactForecastWindow';
 import { ActionMenuWindow } from '../ui/ActionMenuWindow';
 import { WeaponPickerWindow } from '../ui/WeaponPickerWindow';
 import { ForecastWeaponRow } from '../ui/ForecastWeaponRow';
@@ -92,7 +92,7 @@ export function BattleScreen({ g }: { readonly g: Game }) {
         autoEndTurn={autoEndTurn}
         onAutoEndTurn={setAutoEndTurnState}
         onToggleMute={handleToggleMute}
-        leading={turnState.activePhase === 'player_phase' && (
+        leading={turnState.activePhase === 'player_phase' && combatForecast === null && (
           <button
             onClick={handleEndTurn}
             disabled={isProcessingAI || pendingMovePos !== null || combatForecast !== null || activeMovingUnit !== null}
@@ -114,6 +114,7 @@ export function BattleScreen({ g }: { readonly g: Game }) {
           attacker={selectedExtUnit}
           defender={selectedTarget}
           onConfirm={handleConfirmAttack}
+          attackInRow
           onCancel={() => {
             // PLAN item 219: weapons are switched in the row under the
             // forecast, so Cancel goes straight back to the command popup.
@@ -129,6 +130,7 @@ export function BattleScreen({ g }: { readonly g: Game }) {
           weapons={usableWeaponsForTarget(selectedTarget)}
           selectedItemId={selectedExtUnit.weapon?.id ?? null}
           onPick={handlePickWeapon}
+          trailing={<ForecastAttackButton onConfirm={handleConfirmAttack} />}
         />
       )}
 

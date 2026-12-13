@@ -11,7 +11,7 @@ import type { Position } from '../core/grid/types';
 import { defaultTerrainRegistry } from '../core/grid/terrain';
 import { DS_COLORS, DS_FONTS, DS_RADII, DS_Z } from './designSystem';
 import { getItemDisplayName, getItemIcon } from './itemIcon';
-import { ItemSlot, SectionTitle, StatRow, WeaponCell } from './UnitInspectorParts';
+import { GearRow, SectionTitle, StatRow } from './UnitInspectorParts';
 import { INSPECTOR_HEIGHT, INSPECTOR_WIDTH, inspectorScale } from './inspectorScale';
 import { InspectorTabStrip, SkillsTab, SupportsTab, type InspectorTab } from './UnitInspectorTabs';
 
@@ -120,7 +120,7 @@ export const UnitInspectorWindow: React.FC<UnitInspectorWindowProps> = ({
 
   const hpPct = u.stats.maxHp > 0 ? Math.min(100, (u.stats.hp / u.stats.maxHp) * 100) : 0;
 
-  const supportRows = u.unit.faction === 'player' ? listSupports(u.unit, units) : [];
+  const supportRows = u.unit.faction === 'player' ? listSupports(u.unit, units, (id) => allUnits.find((e) => e.unit.id === id)?.avatarUrl) : [];
 
   return (
     <div
@@ -156,8 +156,11 @@ export const UnitInspectorWindow: React.FC<UnitInspectorWindowProps> = ({
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '6px 12px 6px 16px', borderBottom: `1px solid ${tone.hairline}`, flexShrink: 0 }}>
         <div
           style={{
-            width: 60,
-            height: 60,
+            // Owner 2026-12-13: the portrait runs from the top of the title line
+            // down to the bottom of the HP bar.
+            alignSelf: 'stretch',
+            aspectRatio: '1 / 1',
+            position: 'relative',
             flexShrink: 0,
             backgroundColor: tone.track,
             borderRadius: DS_RADII.large,
@@ -169,7 +172,7 @@ export const UnitInspectorWindow: React.FC<UnitInspectorWindowProps> = ({
           }}
         >
           {u.avatarUrl ? (
-            <img src={u.avatarUrl} alt={u.unit.name} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+            <img src={u.avatarUrl} alt={u.unit.name} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
           ) : (
             <span style={{ fontSize: '22px' }}>👤</span>
           )}
@@ -341,49 +344,33 @@ export const UnitInspectorWindow: React.FC<UnitInspectorWindowProps> = ({
       <div
         role="tabpanel"
         data-testid="inspector-panel-gear"
-        style={{ display: tab === 'gear' ? 'flex' : 'none', gap: 16, flex: 1, minHeight: 0, overflowY: 'auto', padding: '10px 16px 12px' }}
+        style={{ display: tab === 'gear' ? 'grid' : 'none', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', columnGap: 16, flex: 1, minHeight: 0, overflowY: 'auto', padding: '10px 16px 12px' }}
       >
-            <div style={{ width: 370, flexShrink: 0 }}>
+            {/* Owner 2026-12-13: three equal columns like the Stats tab; every
+                column ends on the same bottom line. */}
+            <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
               <SectionTitle>Weapons</SectionTitle>
-              <div data-testid="inspector-weapons" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
-                {weaponList.map((w, idx) => (
-                  <WeaponCell compact key={idx} name={w.name} uses={w.uses} icon={w.icon} tone={tone} />
+              <div data-testid="inspector-weapons" style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                {weaponList.slice(0, 4).map((w, idx) => (
+                  <GearRow key={idx} entry={w} tone={tone} />
                 ))}
                 {weaponList.length < 4 &&
-                  Array.from({ length: 4 - weaponList.length }).map((_, idx) => (
-                    <div
-                      key={`empty-w-${idx}`}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        backgroundColor: tone.panel,
-                        border: `1px solid ${tone.hairline}`,
-                        borderRadius: DS_RADII.panel,
-                        padding: '4px 10px',
-                        minHeight: 50,
-                        boxSizing: 'border-box',
-                        color: '#5b6b85',
-                        fontSize: '12px',
-                      }}
-                    >
-                      —
-                    </div>
-                  ))}
-              </div>
-              <div style={{ height: 8 }} />
-              <SectionTitle>Items</SectionTitle>
-              <div data-testid="inspector-items" style={{ display: 'flex', gap: 6 }}>
-                {itemList.slice(0, 4).map((it, idx) => (
-                  <ItemSlot key={idx} item={it} tone={tone} />
-                ))}
-                {itemList.length < 4 &&
-                  Array.from({ length: 4 - itemList.length }).map((_, idx) => <ItemSlot key={`empty-i-${idx}`} tone={tone} />)}
+                  Array.from({ length: 4 - weaponList.length }).map((_, idx) => <GearRow key={`empty-w-${idx}`} tone={tone} />)}
               </div>
             </div>
-            <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+              <SectionTitle>Items</SectionTitle>
+              <div data-testid="inspector-items" style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                {itemList.slice(0, 4).map((it, idx) => (
+                  <GearRow key={idx} entry={it} tone={tone} />
+                ))}
+                {itemList.length < 4 &&
+                  Array.from({ length: 4 - itemList.length }).map((_, idx) => <GearRow key={`empty-i-${idx}`} tone={tone} />)}
+              </div>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
               <SectionTitle>Skills</SectionTitle>
-              <SkillsTab skills={skillNames.map((s) => ({ id: s.id, name: s.name, description: s.description }))} tone={tone} />
+              <SkillsTab slots={2} skills={skillNames.map((s) => ({ id: s.id, name: s.name, description: s.description }))} tone={tone} />
             </div>
       </div>
       <div

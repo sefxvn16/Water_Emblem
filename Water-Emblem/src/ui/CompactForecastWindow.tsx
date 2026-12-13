@@ -1,8 +1,8 @@
 // Combat forecast for landscape phones (PLAN item 220, owner picked "F1"
 // 2026-12-13): one strip at the top centre with the two sides facing each
 // other (name, weapon, HP now → after with a bar, Dmg ×hits, Hit, Crit),
-// a big Attack button above the bottom-right HUD and the weapon row on the
-// bottom edge. The large portraits and the level badge of the desktop
+// the weapon row on the bottom edge with the Attack button at its end
+// (owner 2026-12-13; it used to sit above the bottom-right HUD). The large portraits and the level badge of the desktop
 // forecast are left out so the map around both units stays visible.
 // Owner follow-up 2026-12-13: big bold numbers with small muted labels,
 // ▲/▼ for weapon-triangle advantage, KO and No counter tags.
@@ -20,6 +20,8 @@ interface CompactForecastWindowProps {
   defender: ExtendedUnitState;
   onConfirm: () => void;
   onCancel: () => void;
+  /** The Attack button sits at the end of the weapon row instead (owner, 2026-12-13). */
+  attackInRow?: boolean;
 }
 
 export const GLASS_PANEL: React.CSSProperties = {
@@ -138,7 +140,30 @@ const Side: React.FC<{
   );
 };
 
-export const CompactForecastWindow: React.FC<CompactForecastWindowProps> = ({ forecast, attacker, defender, onConfirm, onCancel }) => {
+/**
+ * The one primary action of the forecast. Owner 2026-12-13: it sits at the end
+ * of the weapon row, where the finger already is after picking a weapon, and
+ * takes the row's height and corner radius.
+ */
+export const ForecastAttackButton: React.FC<{ onConfirm: () => void; style?: React.CSSProperties }> = ({ onConfirm, style }) => (
+  <button
+    type="button"
+    onClick={onConfirm}
+    aria-label="⚔️ Attack!"
+    data-testid="forecast-attack"
+    style={{
+      minWidth: '96px', minHeight: '56px', padding: '0 16px', borderRadius: '14px',
+      border: '2px solid #fde047', background: 'linear-gradient(rgb(250, 204, 21), rgb(234, 179, 8))', color: '#111827',
+      fontSize: '15px', fontWeight: 800, cursor: 'pointer', touchAction: 'manipulation',
+      boxShadow: '0 6px 18px rgba(0,0,0,0.45)',
+      ...style,
+    }}
+  >
+    Attack
+  </button>
+);
+
+export const CompactForecastWindow: React.FC<CompactForecastWindowProps> = ({ forecast, attacker, defender, onConfirm, onCancel, attackInRow = false }) => {
   const { attackerAfter, defenderAfter, counters } = forecastHpAfter(forecast, attacker.stats.hp, defender.stats.hp);
   const attackerWeapon = forecast.attacker.weapon ?? attacker.weapon;
   const defenderWeapon = forecast.defender.weapon ?? defender.weapon;
@@ -162,21 +187,22 @@ export const CompactForecastWindow: React.FC<CompactForecastWindowProps> = ({ fo
           padding: '6px 10px 8px',
         }}
       >
+        {/* Owner 2026-12-13: the close button sits top right, as in every other panel. */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+          <span style={{ width: '44px', flexShrink: 0 }} />
+          <span style={{ flex: 1, textAlign: 'center', fontSize: '11px', fontWeight: 700, letterSpacing: '0.12em', color: '#fde047' }}>COMBAT FORECAST</span>
           <button
             type="button"
             onClick={onCancel}
             aria-label="Cancel"
             style={{
-              width: '44px', height: '44px', flexShrink: 0, borderRadius: '22px', padding: 0,
+              width: '44px', height: '44px', flexShrink: 0, borderRadius: '6px', padding: 0,
               border: '1px solid rgba(255,255,255,0.3)', background: 'linear-gradient(rgb(30, 41, 59), rgb(30, 41, 59))', color: '#f1f5f9',
               fontSize: '18px', cursor: 'pointer', touchAction: 'manipulation',
             }}
           >
             <span aria-hidden="true">✕</span>
           </button>
-          <span style={{ flex: 1, textAlign: 'center', fontSize: '11px', fontWeight: 700, letterSpacing: '0.12em', color: '#fde047' }}>COMBAT FORECAST</span>
-          <span style={{ width: '44px', flexShrink: 0 }} />
         </div>
         <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
           <Side unit={attacker} side={forecast.attacker} edge={triangleEdge(attackerWeapon, defenderWeapon)} hpAfter={attackerAfter} strikes noCounter={false} color="#22c55e" align="left" />
@@ -184,24 +210,17 @@ export const CompactForecastWindow: React.FC<CompactForecastWindowProps> = ({ fo
           <Side unit={defender} side={forecast.defender} edge={triangleEdge(defenderWeapon, attackerWeapon)} hpAfter={defenderAfter} strikes={counters} noCounter={!forecast.defender.canCounter} color="#ef4444" align="right" />
         </div>
       </div>
-      <button
-        type="button"
-        onClick={onConfirm}
-        aria-label="⚔️ Attack!"
-        data-testid="forecast-attack"
-        style={{
-          position: 'fixed',
-          right: `calc(${HUD_EDGE}px + env(safe-area-inset-right, 0px))`,
-          bottom: `${HUD_EDGE + HUD_SIZE + 12}px`,
-          zIndex: DS_Z.forecast + 1,
-          width: '76px', height: '76px', borderRadius: '38px', padding: 0,
-          border: '2px solid #fde047', background: 'linear-gradient(rgb(250, 204, 21), rgb(234, 179, 8))', color: '#111827',
-          fontSize: '14px', fontWeight: 800, cursor: 'pointer', touchAction: 'manipulation',
-          boxShadow: '0 6px 18px rgba(0,0,0,0.5)',
-        }}
-      >
-        Attack
-      </button>
+      {!attackInRow && (
+        <ForecastAttackButton
+          onConfirm={onConfirm}
+          style={{
+            position: 'fixed',
+            right: `calc(${HUD_EDGE}px + env(safe-area-inset-right, 0px))`,
+            bottom: `${HUD_EDGE + HUD_SIZE + 12}px`,
+            zIndex: DS_Z.forecast + 1,
+          }}
+        />
+      )}
     </>
   );
 };

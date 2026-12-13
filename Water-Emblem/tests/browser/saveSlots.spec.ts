@@ -85,7 +85,7 @@ test.describe('Save Slots modal (H2)', () => {
 
     // Start a copy from File 1; File 2 becomes a paste target.
     await page.getByRole('button', { name: /Copy/i }).first().click();
-    await expect(page.getByText(/Select a destination slot to copy from SLOT1/i)).toBeVisible();
+    await expect(page.getByText(/Copying SLOT1/i)).toBeVisible();
 
     // Clicking the occupied File 2 row must ask before overwriting it.
     // (The confirm dialog opens synchronously inside the click handler, so

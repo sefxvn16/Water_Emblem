@@ -749,7 +749,7 @@
   },
   {
    "kind": "button",
-   "name": "Talk: Castor"
+   "name": "Talk"
   },
   {
    "kind": "tile",
@@ -1169,7 +1169,7 @@
   },
   {
    "kind": "button",
-   "name": "Seize Gate"
+   "name": "Seize"
   },
   {
    "kind": "button",

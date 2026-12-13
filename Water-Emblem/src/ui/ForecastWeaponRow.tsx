@@ -16,6 +16,8 @@ interface ForecastWeaponRowProps {
   weapons: readonly UsableWeapon[];
   selectedItemId: string | null;
   onPick: (itemId: string) => void;
+  /** Shown after the weapons in the same bottom group (the Attack button). */
+  trailing?: React.ReactNode;
 }
 
 // Same wording as the old weapon picker rows (name, range, uses), so the
@@ -29,18 +31,16 @@ function weaponLabel(unit: GridUnit, weapon: UsableWeapon): string {
 /** A weapon with this many uses or fewer left shows a red uses count (PLAN item 220). */
 export const LOW_USES = 3;
 
-export const ForecastWeaponRow: React.FC<ForecastWeaponRowProps> = ({ unit, weapons, selectedItemId, onPick }) => {
-  if (weapons.length === 0) return null;
-  return (
+export const ForecastWeaponRow: React.FC<ForecastWeaponRowProps> = ({ unit, weapons, selectedItemId, onPick, trailing }) => {
+  if (weapons.length === 0 && trailing === undefined) return null;
+  const row = weapons.length === 0 ? null : (
     <div
       data-testid="forecast-weapon-row"
       aria-label="Weapon"
       style={{
-        position: 'fixed',
-        left: '50%',
-        bottom: 'calc(8px + env(safe-area-inset-bottom, 0px))',
-        transform: 'translateX(-50%)',
-        zIndex: 1200,
+        ...(trailing === undefined
+          ? { position: 'fixed', left: '50%', bottom: 'calc(8px + env(safe-area-inset-bottom, 0px))', transform: 'translateX(-50%)', zIndex: 1200 }
+          : { minWidth: 0 }),
         display: 'flex',
         gap: '8px',
         padding: '6px',
@@ -116,6 +116,28 @@ export const ForecastWeaponRow: React.FC<ForecastWeaponRowProps> = ({ unit, weap
           </button>
         );
       })}
+    </div>
+  );
+  if (trailing === undefined) return row;
+  // Weapons and Attack as one bottom group: the finger that picked the weapon
+  // is already next to Attack.
+  return (
+    <div
+      data-testid="forecast-bottom-group"
+      style={{
+        position: 'fixed',
+        left: '50%',
+        bottom: 'calc(8px + env(safe-area-inset-bottom, 0px))',
+        transform: 'translateX(-50%)',
+        zIndex: 1200,
+        display: 'flex',
+        alignItems: 'stretch',
+        gap: '12px',
+        maxWidth: 'calc(100vw - 16px)',
+      }}
+    >
+      {row}
+      {trailing}
     </div>
   );
 };

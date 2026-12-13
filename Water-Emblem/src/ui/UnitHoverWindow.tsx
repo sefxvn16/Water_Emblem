@@ -2,16 +2,26 @@ import React from 'react';
 import { getClassDefinition } from '../core/class/classRules';
 import type { ExtendedUnitState } from '../core/data/chapterData';
 import type { Position } from '../core/grid/types';
-import { DS_COLORS, DS_RADII, DS_Z, primaryButtonStyle, sharedPanelStyle } from './designSystem';
+import { DS_COLORS, DS_RADII, DS_Z, sharedPanelStyle } from './designSystem';
+import { defaultTerrainRegistry } from '../core/grid/terrain';
+import type { TerrainDefinition } from '../core/grid/types';
 import { getTileRect } from './tileAnchor';
 import { useAnchoredOverlay, type OverlayCorner } from './overlayAnchor';
 import { getItemIcon } from './itemIcon';
+
+/** "Def +1 · Avo +20%", plus healing when the tile heals. */
+export function terrainBonusText(t: Pick<TerrainDefinition, 'defenseBonus' | 'avoidBonus' | 'healPercent'>): string {
+  const parts = [`Def +${t.defenseBonus}`, `Avo +${t.avoidBonus}%`];
+  if (t.healPercent > 0) parts.push(`Heal ${t.healPercent}%`);
+  return parts.join(' · ');
+}
 
 interface UnitHoverWindowProps {
   unit: ExtendedUnitState;
   tile: Position;
   hasActionBar?: boolean;
-  onInspect?: () => void;
+  /** Terrain under the unit: its bonus is shown on the card (owner 2026-12-13). */
+  terrainId?: string;
   onMouseEnter?: () => void;
   onMouseLeave?: () => void;
 }
@@ -21,7 +31,7 @@ export const UnitHoverWindow: React.FC<UnitHoverWindowProps> = ({
   unit: u,
   tile,
   hasActionBar,
-  onInspect,
+  terrainId,
   onMouseEnter,
   onMouseLeave,
 }) => {
@@ -43,6 +53,7 @@ export const UnitHoverWindow: React.FC<UnitHoverWindowProps> = ({
     avoidHudCluster: true,
     avoidActionBar: hasActionBar,
   });
+  const terrain = terrainId ? defaultTerrainRegistry.get(terrainId) : undefined;
   const weaponIcon = u.weapon ? getItemIcon(u.weapon.id, u.weapon.type) : '';
   const className = getClassDefinition(u.unit.classId)?.name ?? u.unit.classId ?? '—';
   const equippedInv = u.weapon ? u.inventory.find((inv) => inv.itemId === u.weapon!.id) : undefined;
@@ -111,7 +122,7 @@ export const UnitHoverWindow: React.FC<UnitHoverWindowProps> = ({
         )}
       </div>
 
-      {/* Column 3: Equipped Weapon & Details Action */}
+      {/* Column 3: equipped weapon, then what the unit's tile gives it */}
       <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', height: '62px' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '6px' }}>
           <span style={{ fontWeight: 'bold', fontSize: '14px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -127,23 +138,9 @@ export const UnitHoverWindow: React.FC<UnitHoverWindowProps> = ({
           )}
         </div>
 
-        {onInspect && (
-          <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '6px' }}>
-            <span style={{ fontSize: '11px', color: DS_COLORS.caption }}>Tap for full stats</span>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onInspect();
-              }}
-              style={{
-                ...primaryButtonStyle(),
-                padding: '10px 14px',
-                fontSize: '13px',
-              }}
-            >
-              Details ℹ️
-            </button>
+        {terrain && (
+          <div data-testid="hover-banner-terrain" style={{ textAlign: 'right', fontSize: '12.5px', color: '#cbd5e1', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <span style={{ color: DS_COLORS.muted }}>{terrain.name}:</span> {terrainBonusText(terrain)}
           </div>
         )}
       </div>

@@ -3,6 +3,7 @@ import itemsJson from '../../data/items.json' with { type: 'json' };
 import { defaultTerrainRegistry } from '../core/grid/terrain';
 import { calculateMovementRange } from '../core/grid/pathfinding';
 import { Position } from '../core/grid/types';
+import { showTiles } from './battleCamera';
 import { type ItemDefinition } from '../core/combat/types';
 import { defaultRNG } from '../core/combat/rng';
 import { isFastAnimation, runMovementAnimation } from '../renderer/movementAnimation';
@@ -55,9 +56,9 @@ export function useBattleFlow(g: GameStateApi & ChapterLoadingApi & BoardDerived
     setIsProcessingAI(true);
     const fastPlayback = isFastAnimation();
     const sleep = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, fastPlayback ? 0 : ms));
-    const scrollToTile = (pos: Position) => {
-      document.querySelector(`[data-testid="tile-${pos.x}-${pos.y}"]`)?.scrollIntoView({ behavior: fastPlayback ? 'auto' : 'smooth', block: 'center', inline: 'center' });
-    };
+    // PLAN item 222: the camera goes to each acting enemy, follows its walk
+    // and keeps the attacker and its target on screen.
+    const showOnScreen = (positions: readonly Position[]) => showTiles(positions, { smooth: !fastPlayback });
     // PLAN item 54: the whole enemy phase is resolved by the core first; this
     // function only plays it back (walk, popup, sounds, log) step by step.
     const phase = runEnemyPhase(extendedUnits, {
@@ -89,7 +90,10 @@ export function useBattleFlow(g: GameStateApi & ChapterLoadingApi & BoardDerived
       const path = range.get(`${dest.x},${dest.y}`)?.path;
       if (path && path.length > 1) {
         await new Promise<void>((resolve) => {
-          runMovementAnimation(path, enemy.unit.moveType, soundManager, (pos) => setActiveMovingUnit({ unitId: enemy.unit.id, pos }), () => {
+          runMovementAnimation(path, enemy.unit.moveType, soundManager, (pos) => {
+            setActiveMovingUnit({ unitId: enemy.unit.id, pos });
+            void showTiles([pos], { smooth: !fastPlayback, settleMs: 0 });
+          }, () => {
             setExtendedUnits(withPosition(board, enemy.unit.id, dest));
             setActiveMovingUnit(null);
             resolve();
@@ -106,13 +110,14 @@ export function useBattleFlow(g: GameStateApi & ChapterLoadingApi & BoardDerived
       const enemy = step.unitsBefore.find((u) => u.unit.id === step.enemy.unit.id) ?? step.enemy;
       const { decision } = step;
       if (decision.type !== 'wait') {
-        scrollToTile(enemy.unit.position);
+        await showOnScreen([enemy.unit.position, step.movePosition]);
         await animateEnemyMove(step.unitsBefore, enemy, step.movePosition);
         await sleep(decision.type === 'move_only' ? 100 : 200);
       }
       if (decision.type === 'attack' && step.combatResult && step.rawCombatResult && step.hpBefore) {
         const targetEntry = step.unitsBefore.find((u) => u.unit.id === decision.targetUnit.id);
         if (targetEntry) {
+          await showOnScreen([step.movePosition, targetEntry.unit.position]);
           const popup = buildCombatPopup(++popupIdRef.current, { ...enemy, weapon: decision.weapon }, targetEntry, step.hpBefore, step.rawCombatResult);
           setPopupQueue((queue) => [...queue, popup]);
           // PLAN item 140: hold the phase on this combat's popup until it
