@@ -41,29 +41,28 @@ Mặc định ai có địa chỉ cũng mở được. Cloudflare Access thêm m
 
 Nếu sau này gắn tên miền riêng, cần tạo thêm một application cho tên miền đó trong **Zero Trust** > **Access controls** > **Applications**. Nếu không tạo, màn hình đăng nhập vẫn hiện nhưng không đăng nhập được.
 
-## Phần 3. Đăng nhập bằng tài khoản Darkoi (PLAN mục 184)
+## Phần 3. Đăng nhập Darkoi để lưu game lên mây (PLAN mục 184, 214, 215)
 
-Thay cho Phần 2 (không cần bật cả hai). Code nằm ở `Water-Emblem/functions/_middleware.ts` và `Water-Emblem/server/`: Cloudflare Pages chạy nó trước mọi file của trang, nên chưa đăng nhập thì không tải được gì của game. Chỉ người chơi có mã trong danh sách mới vào được, vì ai cũng tự tạo được tài khoản Darkoi.
+Game mở công khai: ai vào `https://we.darkoi.com` cũng chơi được, không cần đăng nhập (chủ dự án 2026-12-13). Đăng nhập Darkoi là tùy chọn, chỉ để lưu 3 file save lên mây và chơi tiếp ở máy khác. Mọi tài khoản Darkoi đều đăng nhập được ("ai có tài khoản Darkoi cũng đăng nhập được"). Trang quản trị vẫn chỉ admin vào được (Phần 4).
 
-Làm theo đúng thứ tự, trước khi gộp nhánh `cs/darkoi-login` vào `main` (gộp trước thì trang báo "Sign-in is not set up" và không ai vào được):
+Code: `Water-Emblem/functions/_middleware.ts` chuyển `/auth/*` và `/api/saves/*` sang `server/playerAccount.ts` và `server/cloudSaves.ts`; mọi đường dẫn khác của game đi thẳng, không qua đăng nhập. Thiếu cấu hình thì game vẫn chạy và lưu trên máy, màn hình tiêu đề báo "Cloud saves are not set up".
+
+Các bước để bật lưu trên mây:
 
 1. Dịch vụ tài khoản phải chạy bản có OIDC (Master-site nhánh `cs/game-oidc`, kể cả migration `0005_game_oidc.sql`).
 2. Ở dịch vụ tài khoản, thêm nguồn `https://we.darkoi.com` với game `water-emblem` vào danh sách được phép, và đăng ký client theo lệnh mẫu trong `Darkoi/accounts/README.md` của Master-site, với:
    - `clientId` và `id`: `water-emblem`; tên: `Water Emblem`
    - `redirectUris`: `["https://we.darkoi.com/auth/callback"]`
    Spec accounts R15, R22 yêu cầu game qua kiểm an ninh trước khi thêm (D-79).
-3. Tạo tài khoản Darkoi của bạn ở accounts.darkoi.com (chọn tên người chơi, đồng ý điều khoản), rồi lấy mã người chơi của bạn (`player_id` trong bảng `player_profile`).
-4. Cloudflare: **Workers & Pages** > `water-emblem` > **Settings** > **Variables and Secrets**, cho môi trường Production thêm:
-   - `SESSION_SECRET` (kiểu Secret): một chuỗi ngẫu nhiên dài ít nhất 32 ký tự, ví dụ kết quả của `openssl rand -base64 48`. Đổi chuỗi này thì mọi người phải đăng nhập lại.
-   - `ALLOWED_PLAYER_IDS`: mã người chơi được vào, cách nhau bằng dấu phẩy. Bỏ một mã ra thì người đó mất quyền vào ngay ở lần tải file kế tiếp.
-5. Cùng trang **Settings** > **Runtime** > **Fail open / closed**: chọn **Fail closed**. Nếu để mặc định "Fail open", khi hết hạn mức Functions miễn phí trong ngày, Cloudflare bỏ qua cổng và trả file game cho bất kỳ ai.
-6. Gộp nhánh vào `main`; Cloudflare tự dựng lại.
-7. Thử: mở `https://we.darkoi.com` trong cửa sổ ẩn danh, phải được chuyển sang accounts.darkoi.com; đăng nhập xong quay lại đúng trang. Mở `https://water-emblem.pages.dev` phải bị chuyển về `we.darkoi.com`. Đăng xuất khỏi game: `https://we.darkoi.com/auth/logout`.
+3. Cloudflare: **Workers & Pages** > `water-emblem` > **Settings** > **Variables and Secrets**, cho môi trường Production thêm `SESSION_SECRET` (kiểu Secret): một chuỗi ngẫu nhiên dài ít nhất 32 ký tự, ví dụ kết quả của `openssl rand -base64 48`. Đổi chuỗi này thì mọi người phải đăng nhập lại. `ALLOWED_PLAYER_IDS` không còn dùng.
+4. Save trên mây nằm chung namespace KV với trang quản trị (binding `WE_ADMIN_KV`, Phần 4), khóa bắt đầu bằng `save:`. Chưa gắn KV thì đăng nhập được nhưng báo không lưu lên mây được.
+5. Thử: mở `https://we.darkoi.com` trong cửa sổ ẩn danh, game phải hiện ngay. Bấm "Sign in with Darkoi" ở màn hình tiêu đề, đăng nhập xong quay lại game; lưu một file rồi mở game ở máy khác, đăng nhập cùng tài khoản, file phải hiện ra.
 
 Lưu ý:
-- Mọi lần tải file đều qua Functions, tính vào hạn mức miễn phí 100.000 yêu cầu/ngày của Workers. Một người chơi dùng rất ít so với hạn mức.
-- Cổng chỉ bảo vệ bản chạy trên Cloudflare. Ai đọc được repo GitHub vẫn tự dựng và chạy game trên máy mình.
-- Các bản preview của nhánh khác cũng bị chuyển về `we.darkoi.com` (địa chỉ trả về duy nhất đã đăng ký), nên không xem riêng được bản preview khi bật cổng.
+- Hạn mức miễn phí của Workers KV là 1.000 lần ghi mỗi ngày cho cả trang. Game chỉ tải lên khi người chơi tự lưu một file (game không tự lưu), và máy chủ nhận tối đa 1 lần ghi mỗi 20 giây và 20 lần mỗi ngày cho mỗi file, tức 60 lần một người chơi. Hết lượt thì save vẫn nằm trên máy, lần mở game sau sẽ tải lên.
+- Mỗi file trên mây giữ thêm bản nó vừa thay, để lấy lại nếu chọn nhầm. Khi cả máy và mây cùng đổi một file, game hỏi giữ bản nào (giống Steam Cloud).
+- Đăng nhập chỉ chạy ở `we.darkoi.com` (địa chỉ trả về duy nhất đã đăng ký). Ở `water-emblem.pages.dev` vẫn chơi được, save chỉ nằm trên máy.
+- **Settings** > **Runtime** > **Fail open / closed**: giờ game công khai nên để **Fail open** cũng an toàn: khi hết hạn mức Functions trong ngày, game vẫn tải được, chỉ đăng nhập, lưu trên mây và trang quản trị tạm không dùng được (API ghi nội dung chỉ có trong Functions nên lúc đó không ai ghi được; điều này suy ra từ code, chưa thử trên Cloudflare). **Fail closed** thì lúc đó cả game không tải được.
 
 ## Phần 4. Trang quản trị trên web (PLAN mục 210)
 

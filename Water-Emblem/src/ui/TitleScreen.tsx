@@ -2,6 +2,7 @@ import React from 'react';
 import { soundManager } from '../audio/soundManager';
 import { UI_TEXTS } from '../content/uiTexts';
 import { DIFFICULTIES, type Difficulty } from '../core/chapter/difficulty';
+import { CloudSavePanel } from './CloudSavePanel';
 
 interface TitleScreenProps {
   onStartNewGame: () => void;
@@ -69,6 +70,11 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
           <span>{isMuted ? '🔇' : '🔊'}</span>
           <span>{isMuted ? 'Audio: Muted' : 'Audio: On'}</span>
         </button>
+      </div>
+
+      {/* Optional Darkoi sign-in for cloud saves (PLAN item 215); hidden where no server runs. */}
+      <div style={{ width: '100%', maxWidth: '960px', display: 'flex', justifyContent: 'flex-end' }}>
+        <CloudSavePanel />
       </div>
 
       {/* Center Emblem & Title Logo */}

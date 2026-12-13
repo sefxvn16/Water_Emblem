@@ -1,5 +1,5 @@
 // GET /api/content: the admin record for the game to start with (PLAN item 210).
-// The sign-in gate (functions/_middleware.ts) runs first, so only allowed, signed-in players reach this.
+// The game is public (PLAN item 214), so any visitor may read the admin record the game starts with.
 import { contentResponse, type ContentEnv } from '../../server/contentApi';
 
 interface PagesContext {

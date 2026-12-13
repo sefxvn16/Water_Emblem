@@ -1,15 +1,32 @@
 {
-  "task_id": "191-pages-functions-build",
+  "task_id": "192-public-game",
   "plan_items": [
-    213
+    214,
+    215
   ],
   "declared_by": "claude",
-  "declared_at": "2026-12-12",
+  "declared_at": "2026-12-13",
   "allow": [
     "PLAN.md",
-    "Water-Emblem/src/content/contentSources.ts",
-    "Water-Emblem/src/ui/itemIcon.ts",
-    "Water-Emblem/tests/core/functionsBundle.test.ts"
+    "Game_Design/deploy_cloudflare.md",
+    "Water-Emblem/functions/_middleware.ts",
+    "Water-Emblem/functions/api/content.ts",
+    "Water-Emblem/server/publicSite.ts",
+    "Water-Emblem/server/playerAccount.ts",
+    "Water-Emblem/server/cloudSaves.ts",
+    "Water-Emblem/server/darkoiGate.ts",
+    "Water-Emblem/src/appMain.tsx",
+    "Water-Emblem/src/account/cloudSync.ts",
+    "Water-Emblem/src/account/cloudBoot.ts",
+    "Water-Emblem/src/storage/saveEvents.ts",
+    "Water-Emblem/src/storage/saveLoad.ts",
+    "Water-Emblem/src/ui/CloudSavePanel.tsx",
+    "Water-Emblem/src/ui/TitleScreen.tsx",
+    "Water-Emblem/tests/core/publicSite.test.ts",
+    "Water-Emblem/tests/core/cloudSaves.test.ts",
+    "Water-Emblem/tests/core/cloudSync.test.ts",
+    "Water-Emblem/tests/core/adminApi.test.ts",
+    "Water-Emblem/tests/core/darkoiGate.test.ts"
   ],
-  "note": "Cloudflare Pages Functions build: plain JSON imports on the server path."
+  "note": "Public game; optional Darkoi sign-in for cloud saves; /admin still gated. Owner approved the 2 old gate test edits (2026-12-13 'Cho sửa')."
 }

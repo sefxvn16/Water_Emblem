@@ -289,8 +289,8 @@ describe('PLAN 184: the game is only served after a Darkoi sign-in', () => {
     expect(safeReturnTo('/auth/logout')).toBe('/');
   });
 
-  it('the Cloudflare Pages entry point runs the gate', async () => {
+  it('the Cloudflare Pages entry point serves the game without a sign-in (PLAN 214, 215)', async () => {
     const res = await onRequest({ request: asset('/assets/index.js'), env: ENV, next: async () => new Response('game') });
-    expect(res.status).toBe(401);
+    expect(res.status).toBe(200);
   });
 });

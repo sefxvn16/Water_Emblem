@@ -37,14 +37,14 @@ export interface GateDeps {
   crypto: Crypto;
 }
 
-interface Session extends Tokens {
+export interface Session extends Tokens {
   playerId: string;
   handle: string;
   checkedAt: number;
   expiresAt: number;
 }
 
-interface Pending {
+export interface Pending {
   state: string;
   verifier: string;
   at: number;
@@ -64,7 +64,7 @@ export function safeReturnTo(path: string): string {
 const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 const str = (v: unknown): string | null => (typeof v === 'string' ? v : null);
 
-function readSession(v: Record<string, unknown> | null): Session | null {
+export function readSession(v: Record<string, unknown> | null): Session | null {
   if (!v || v.v !== 1) return null;
   const playerId = str(v.playerId), accessToken = str(v.accessToken), handle = str(v.handle);
   const accessExpiresAt = num(v.accessExpiresAt), checkedAt = num(v.checkedAt), expiresAt = num(v.expiresAt);
@@ -74,7 +74,7 @@ function readSession(v: Record<string, unknown> | null): Session | null {
   return { playerId, handle, accessToken, refreshToken, accessExpiresAt, checkedAt, expiresAt };
 }
 
-function readPending(v: Record<string, unknown> | null): Pending | null {
+export function readPending(v: Record<string, unknown> | null): Pending | null {
   if (!v || v.v !== 1) return null;
   const state = str(v.state), verifier = str(v.verifier), returnTo = str(v.returnTo), at = num(v.at);
   return state && verifier && returnTo !== null && at !== null ? { state, verifier, at, returnTo: safeReturnTo(returnTo) } : null;
@@ -84,19 +84,19 @@ const isNavigation = (request: Request): boolean =>
   request.method === 'GET' &&
   (request.headers.get('sec-fetch-mode') === 'navigate' || (request.headers.get('accept') ?? '').includes('text/html'));
 
-function withCookies(response: Response, cookies: string[]): Response {
+export function withCookies(response: Response, cookies: string[]): Response {
   if (cookies.length === 0) return response;
   const out = new Response(response.body, response);
   for (const c of cookies) out.headers.append('Set-Cookie', c);
   return out;
 }
 
-function redirect(location: string, status: 302 | 303 | 308, cookies: string[] = []): Response {
+export function redirect(location: string, status: 302 | 303 | 308, cookies: string[] = []): Response {
   const res = new Response(null, { status, headers: { Location: location, 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' } });
   return withCookies(res, cookies);
 }
 
-function json(status: number, body: object, cookies: string[] = []): Response {
+export function json(status: number, body: object, cookies: string[] = []): Response {
   return withCookies(new Response(JSON.stringify(body), { status, headers: { ...SECURITY_HEADERS, 'Content-Type': 'application/json' } }), cookies);
 }
 
@@ -108,12 +108,13 @@ function privateCopy(response: Response, cookies: string[]): Response {
   return out;
 }
 
-type Verdict =
+export type Verdict =
   | { ok: true; session: Session }
   | { ok: false; response: () => Response; revoke: Tokens | null };
 
-/** Asks accounts who holds these tokens and whether they may play; refreshes the access token when needed. */
-async function verify(deps: GateDeps, allowed: Set<string>, tokens: Tokens, base: { expiresAt: number; checkedAt: number }): Promise<Verdict | 'offline'> {
+/** Asks accounts who holds these tokens and whether they may play; refreshes the access token when needed.
+ * `allowed` null lets any active Darkoi account in (cloud saves, PLAN item 215). */
+export async function verify(deps: GateDeps, allowed: Set<string> | null, tokens: Tokens, base: { expiresAt: number; checkedAt: number }): Promise<Verdict | 'offline'> {
   const now = deps.now();
   let current = tokens;
   if (current.accessExpiresAt <= now + 30_000) {
@@ -135,12 +136,12 @@ async function verify(deps: GateDeps, allowed: Set<string>, tokens: Tokens, base
   return judge(answer, allowed, current, { expiresAt: base.expiresAt, checkedAt: now });
 }
 
-function judge(account: Account, allowed: Set<string>, tokens: Tokens, times: { expiresAt: number; checkedAt: number }): Verdict {
+function judge(account: Account, allowed: Set<string> | null, tokens: Tokens, times: { expiresAt: number; checkedAt: number }): Verdict {
   if (account.state === 'locked') {
     return { ok: false, response: () => pages.locked(account.reason, lockDay(account.expiresAt)), revoke: tokens };
   }
   if (account.state === 'anonymous') return { ok: false, response: () => pages.unfinished(), revoke: tokens };
-  if (!allowed.has(account.playerId)) return { ok: false, response: () => pages.notAllowed(account.handle), revoke: tokens };
+  if (allowed && !allowed.has(account.playerId)) return { ok: false, response: () => pages.notAllowed(account.handle), revoke: tokens };
   return { ok: true, session: { ...tokens, playerId: account.playerId, handle: account.handle, ...times } };
 }
 

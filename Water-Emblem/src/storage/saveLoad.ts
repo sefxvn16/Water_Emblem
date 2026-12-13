@@ -11,6 +11,7 @@ import type { ItemDefinition } from '../core/combat/types';
 import { chapters, type ExtendedUnitState, type InventoryEntry } from '../core/data/chapterData';
 import type { GamePhase } from '../core/turn/turnManager';
 import { getClassDefinition, getDismountedClassId, isGroundDismountedForm } from '../core/class/classRules';
+import { notifySaved } from './saveEvents';
 
 const mapsById: Record<string, { width: number; height: number }> = {
   chapter_01_talys: talysMapJson,
@@ -379,9 +380,22 @@ export async function saveGameState(snapshot: GameSnapshot, slot: SaveSlotId = S
     } else if (slot === SAVE_SLOT) {
       await database.saves.put({ ...record, slot: 'slot1' });
     }
+    notifySaved(slot === SAVE_SLOT ? 'slot1' : slot);
     return true;
   } catch (error) {
     console.error('Failed to save game:', error);
+    return false;
+  }
+}
+
+/** Writes a save fetched from the cloud as it is, keeping its time (PLAN item 215). */
+export async function storeSaveAsIs(data: SaveGameData, slot: SaveSlotId): Promise<boolean> {
+  try {
+    await database.saves.put({ ...data, slot });
+    if (slot === 'slot1') await database.saves.put({ ...data, slot: SAVE_SLOT });
+    return true;
+  } catch (error) {
+    console.error('Failed to store cloud save:', error);
     return false;
   }
 }

@@ -8,11 +8,8 @@ import ReactDOM from 'react-dom/client';
 import App from './App';
 import { defaultRNG } from './core/combat/rng';
 import { STAGE_PLAY_KEY, registerStage } from './core/data/customStage';
-import { browserWatchHost, startAccountWatch } from './account/accountWatch';
 import { ADMIN_PATH } from './content/adminPaths';
-
-// On the hosted site, a locked or signed-out Darkoi account stops the game (PLAN item 184).
-if (import.meta.env.PROD && window.location.pathname !== ADMIN_PATH) startAccountWatch(browserWatchHost(window));
+import { startCloudSync } from './account/cloudBoot';
 
 // ?seed=<int> makes combat RNG reproducible for browser tests (dev server only).
 const seedParam = import.meta.env.DEV ? new URLSearchParams(window.location.search).get('seed') : null;
@@ -40,6 +37,10 @@ const ContentAdmin = lazy(() => import('./ui/contentAdmin/ContentAdmin'));
 // `/?admin` still opens it locally; on the hosted site it moves to `/admin`.
 const wantsAdmin = window.location.pathname === ADMIN_PATH || new URLSearchParams(window.location.search).has('admin');
 if (import.meta.env.PROD && wantsAdmin && window.location.pathname !== ADMIN_PATH) window.location.replace(ADMIN_PATH);
+
+// Cloud saves start only for the game itself, not the editor or the admin page (PLAN item 215).
+const playingGame = !new URLSearchParams(window.location.search).has('editor') && !wantsAdmin && stageError === null;
+if (playingGame) startCloudSync();
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

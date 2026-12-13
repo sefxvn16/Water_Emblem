@@ -170,7 +170,7 @@ describe('admin routes in front of the site (PLAN 210)', () => {
     expect(await adminAssetAllowed(new Request(`${SITE}/assets/index-abc.js`), env(), deps)).toBe(false);
   });
 
-  it('sends admin addresses to the admin check and everything else to the player sign-in', async () => {
+  it('sends admin addresses to the admin check and serves the game to everyone (PLAN 214)', async () => {
     const context = (path: string) => ({ request: new Request(`${SITE}${path}`), env: {}, next: pagesNext });
     const admin = await onRequest(context('/admin'));
     expect(admin.status).toBe(503);
@@ -178,9 +178,9 @@ describe('admin routes in front of the site (PLAN 210)', () => {
     const api = await onRequest(context('/api/admin/content'));
     expect(await api.text()).toContain('Admin page is not set up');
     const game = await onRequest(context('/'));
-    expect(await game.text()).toContain('Sign-in is not set up');
+    expect(await game.text()).not.toContain('Sign-in is not set up');
     const content = await onRequest(context('/api/content'));
-    expect(await content.text()).toContain('Sign-in is not set up');
+    expect(await content.text()).not.toContain('Sign-in is not set up');
     const otherHost = await onRequest({ request: new Request('https://water-emblem.pages.dev/admin'), env: {}, next: pagesNext });
     expect(otherHost.status).toBe(308);
     expect(otherHost.headers.get('location')).toBe(`${SITE}/admin`);
