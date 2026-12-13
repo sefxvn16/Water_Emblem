@@ -115,6 +115,12 @@ function threatReach(e: ExtendedUnitState): number {
   return unit.aiRole === 'stationary' || unit.isBoss ? range : (unit.mov ?? 5) + range;
 }
 
+// How many living enemies (other than `skip`) could reach `pos` next phase.
+function threatsAt(pos: Position, enemies: ExtendedUnitState[], skip?: ExtendedUnitState): number {
+  return enemies.filter((e) => e !== skip
+    && Math.abs(pos.x - e.unit.position.x) + Math.abs(pos.y - e.unit.position.y) <= threatReach(e)).length;
+}
+
 test('Chapter 1 can be played from opening to seize and Chapter 2 preparation', async ({ page }) => {
   test.setTimeout(300_000);
   await page.goto('/?seed=' + SEED);
@@ -168,8 +174,14 @@ test('Chapter 1 can be played from opening to seize and Chapter 2 preparation', 
             return null;
           }
 
+          // Early on, don't end a turn where two or more enemies can pile on
+          // (FE12 balance, PLAN 224: piecemeal charges lost the army by T8).
+          const cautious = turn <= 20;
+          const threats = threatsAt(position, enemies, isLethal ? target : undefined);
+          if (cautious && !isLethal && threats >= 2) return null;
+
           if (isLethal) {
-            let score = 300 - target.stats.hp;
+            let score = 300 - target.stats.hp - (cautious ? threats * 40 : 0);
             if (target.unit.id === 'enemy_thief') score += 100;
             if (target.unit.id === 'gazzak') score += 50;
             return { position, target, score };
@@ -180,7 +192,7 @@ test('Chapter 1 can be played from opening to seize and Chapter 2 preparation', 
             if (actor.stats.hp <= 8 && counterDmg > 0) return null;
           }
 
-          let score = 100 - target.stats.hp;
+          let score = 100 - target.stats.hp - (cautious ? threats * 40 : 0);
           if (target.unit.id === 'enemy_thief') score += 50;
           if (target.unit.id === 'gazzak') score += 20;
           if (canCounter) {
@@ -258,9 +270,17 @@ test('Chapter 1 can be played from opening to seize and Chapter 2 preparation', 
           { x: unit.position.x, y: unit.position.y + 1 },
           { x: unit.position.x, y: unit.position.y - 1 },
         ]);
+        // routeDistance is 999 when every tile next to an enemy is blocked;
+        // fall back to straight-line distance so the unit still advances.
+        const goalDist = (p: Position) => {
+          const route = Math.min(...goals.map((goal) => routeDistance(p, goal, actor.unit.moveType, actor.unit.classId)));
+          if (route < 999) return route;
+          return 50 + Math.min(...goals.map((goal) => Math.abs(p.x - goal.x) + Math.abs(p.y - goal.y)));
+        };
+        const threatCost = (p: Position) => (turn <= 20 && threatsAt(p, enemies) >= 2 ? 20 : 0);
         destination = destinations.sort((a, b) => {
-          const distA = Math.min(...goals.map((goal) => routeDistance(a, goal, actor.unit.moveType, actor.unit.classId)));
-          const distB = Math.min(...goals.map((goal) => routeDistance(b, goal, actor.unit.moveType, actor.unit.classId)));
+          const distA = goalDist(a) + threatCost(a);
+          const distB = goalDist(b) + threatCost(b);
           const terrainA = map.grid[a.y]?.[a.x];
           const terrainB = map.grid[b.y]?.[b.x];
           const bonusA = terrainA === 'fort' ? -5 : (terrainA === 'forest' ? -2 : 0);
