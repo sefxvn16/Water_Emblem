@@ -170,6 +170,10 @@ Nguồn tham khảo: `../reports/bao_cao_nghien_cuu_co_che_tactical_rpg.md`. Bá
 - Chủ dự án: "mà thôi, bỏ hết đi cho giống FE12, tham khảo cho chính xác". FE11 và FE12 không có hệ kỹ năng ([Skills](https://fireemblemwiki.org/wiki/Skills)), nên không quân nào, ta hay địch, có kỹ năng. Dữ liệu kỹ năng vẫn nằm trong skills.json, characters.json và classes.json; đặt `skillsEnabled: true` trong balance.json để bật lại. Khi tắt, bảng thông tin quân ẩn cột Skills và tab thứ hai tên là Gear.
 - Đặc tính lớp có trong FE12 vẫn giữ, vì đó là thông số của lớp chứ không phải kỹ năng: Sniper chí mạng +5, Berserker chí mạng +10 ([Critical hit](https://fireemblemwiki.org/wiki/Critical_hit)), Blade Dancer né +10 ([Avoid](https://fireemblemwiki.org/wiki/Avoid)), lớp Thief mở cửa và rương không cần chìa. Marauder trước có chí mạng +10, trang Critical hit không ghi lớp này nên đã bỏ.
 
+### Support hiển thị hai chiều (PLAN mục 224, 2026-12-13)
+
+FE11/FE12 tính support theo từng chiều riêng ("one-way", trong 3 ô; [Fire Emblem Wiki: Support](https://fireemblemwiki.org/wiki/Support)), `data/supports.json` giữ đúng như vậy. Bảng thông tin quân giờ liệt kê mỗi bạn support một lần ở cả hai quân: cột "Gives you" (bạn kia cho quân này) và "You give" (quân này cho bạn kia), mỗi chiều có rank và điểm riêng. Dòng "Bonus now" cộng bonus đang có hiệu lực (bạn đứng trong 3 ô, rank C trở lên), gồm cả Dodge +5 ở rank A. Cách tính trong trận không đổi.
+
 ### Các luật khác theo FE12 (PLAN mục 224, 2026-12-13)
 
 - Chủ dự án: "Chỉnh các cơ chế cho giống FE12, cái nào không có thì sẽ giống FE11."

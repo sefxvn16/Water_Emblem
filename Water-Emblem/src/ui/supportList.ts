@@ -17,7 +17,14 @@ export interface SupportRow {
   readonly nextAt: number | null;
   /** null when the partner is not on this map (or is down). */
   readonly inRange: boolean | null;
+  /** Bonus this unit gets from the partner at the current rank (FE11/FE12: Hit, Avoid, Crit, Crit avoid). */
   readonly bonus: { readonly hit: number; readonly avoid: number; readonly crit: number } | null;
+  /** Crit avoid ("dodge") from the partner at the current rank; 0 below A. */
+  readonly critAvoid: number;
+  /** False when only this unit supports the partner (supports are one-way in FE11/FE12). */
+  readonly receives: boolean;
+  /** What this unit gives the partner; null when the partner gets nothing from this unit. */
+  readonly gives: { readonly rank: SupportRank; readonly points: number; readonly nextAt: number | null } | null;
 }
 
 function nameOf(id: string, allUnits: readonly GridUnit[]): string {
@@ -30,37 +37,63 @@ function avatarOf(id: string, avatarOnMap?: (id: string) => string | undefined):
   return avatarOnMap?.(id) || charactersJson.characters.find((c) => c.id === id)?.avatarUrl || null;
 }
 
+type Relation = (typeof supportsData.relationships)[number];
+
+function rankOf(points: number, r: Relation): { rank: SupportRank; nextAt: number | null } {
+  const rank: SupportRank = points >= r.pointsA ? 'A' : points >= r.pointsB ? 'B' : points >= r.pointsC ? 'C' : '—';
+  const nextAt = rank === 'A' ? null : rank === 'B' ? r.pointsA : rank === 'C' ? r.pointsB : r.pointsC;
+  return { rank, nextAt };
+}
+
+// Supports in this game follow FE11/FE12: each direction is its own one-way
+// relation. The panel lists every partner once, with both directions, so a pair
+// shows on both units (owner 2026-12-13).
 export function listSupports(
   unit: GridUnit,
   allUnits: readonly GridUnit[],
   avatarOnMap?: (id: string) => string | undefined,
 ): SupportRow[] {
-  return supportsData.relationships
-    .filter((relation) => relation.supportedId === unit.id)
-    .map((relation) => {
-      const points = unit.supportPoints?.[relation.supporterId] ?? relation.startingPoints;
-      const rank: SupportRank = points >= relation.pointsA ? 'A'
-        : points >= relation.pointsB ? 'B'
-        : points >= relation.pointsC ? 'C'
-        : '—';
-      const nextAt = rank === 'A' ? null
-        : rank === 'B' ? relation.pointsA
-        : rank === 'C' ? relation.pointsB
-        : relation.pointsC;
-      const ally = allUnits.find((u) => u.id === relation.supporterId && !u.isDead && u.faction === unit.faction);
-      const inRange = ally
-        ? Math.abs(ally.position.x - unit.position.x) + Math.abs(ally.position.y - unit.position.y) <= supportsData.activationRange
-        : null;
-      const raw = rank === '—' ? null : supportsData.rankBonuses[rank];
-      return {
-        partnerId: relation.supporterId,
-        partnerName: nameOf(relation.supporterId, allUnits),
-        avatarUrl: avatarOf(relation.supporterId, avatarOnMap),
-        rank,
-        points,
-        nextAt,
-        inRange,
-        bonus: raw ? { hit: raw.hit, avoid: raw.avoid, crit: raw.crit } : null,
-      };
-    });
+  const partnerIds: string[] = [];
+  for (const r of supportsData.relationships) {
+    const partner = r.supportedId === unit.id ? r.supporterId : r.supporterId === unit.id ? r.supportedId : null;
+    if (partner && !partnerIds.includes(partner)) partnerIds.push(partner);
+  }
+  return partnerIds.map((partnerId) => {
+    const inbound = supportsData.relationships.find((r) => r.supporterId === partnerId && r.supportedId === unit.id);
+    const outbound = supportsData.relationships.find((r) => r.supporterId === unit.id && r.supportedId === partnerId);
+    const ally = allUnits.find((u) => u.id === partnerId && !u.isDead && u.faction === unit.faction);
+    const inRange = ally
+      ? Math.abs(ally.position.x - unit.position.x) + Math.abs(ally.position.y - unit.position.y) <= supportsData.activationRange
+      : null;
+    const points = inbound ? unit.supportPoints?.[partnerId] ?? inbound.startingPoints : 0;
+    const got = inbound ? rankOf(points, inbound) : { rank: '—' as SupportRank, nextAt: null };
+    const raw = got.rank === '—' ? null : supportsData.rankBonuses[got.rank];
+    let gives: SupportRow['gives'] = null;
+    if (outbound) {
+      const partnerPoints = (ally ?? allUnits.find((u) => u.id === partnerId))?.supportPoints?.[unit.id] ?? outbound.startingPoints;
+      gives = { points: partnerPoints, ...rankOf(partnerPoints, outbound) };
+    }
+    return {
+      partnerId,
+      partnerName: nameOf(partnerId, allUnits),
+      avatarUrl: avatarOf(partnerId, avatarOnMap),
+      rank: got.rank,
+      points,
+      nextAt: got.nextAt,
+      inRange,
+      bonus: raw ? { hit: raw.hit, avoid: raw.avoid, crit: raw.crit } : null,
+      critAvoid: raw?.dodge ?? 0,
+      receives: Boolean(inbound),
+      gives,
+    };
+  });
+}
+
+/** Total bonus active right now: partners in range at rank C or higher. */
+export function activeSupportTotal(rows: readonly SupportRow[]): { hit: number; avoid: number; crit: number; dodge: number } | null {
+  const live = rows.filter((r) => r.inRange && r.bonus);
+  if (live.length === 0) return null;
+  return live.reduce((t, r) => ({
+    hit: t.hit + r.bonus!.hit, avoid: t.avoid + r.bonus!.avoid, crit: t.crit + r.bonus!.crit, dodge: t.dodge + r.critAvoid,
+  }), { hit: 0, avoid: 0, crit: 0, dodge: 0 });
 }
