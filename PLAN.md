@@ -923,6 +923,12 @@ Mỗi cơ chế phải được chốt luật trong `Game_Design/battle.md` ho�
   - Kết quả: ĐANG LÀM: 2026-12-12 trên nhánh `cs/190-hide-tile-coords`. Nguyên nhân: repo chưa có ảnh ô 2D nào nên `Grid2D.tsx` vẽ màu phẳng kèm emoji (`terrainStyle2d.ts`), và toạ độ góc ô là chữ gỡ lỗi luôn bật. Nay mỗi địa hình có hoạ tiết riêng bằng gradient CSS trong `src/renderer/terrainTexture.ts` (cỏ, cây, núi, núi tuyết, sóng, ván cầu, đường, gạch, tường thành, đá vụn, mái nhà...), chỉ dùng đen/trắng trong mờ phủ lên màu địa hình nên đổi "Màu ô" ở trang quản trị thì hoạ tiết đổi theo. Ảnh ô tải lên ở trang quản trị vẫn thay cho hoạ tiết. Bỏ emoji trên ô. Toạ độ ẩn (vẫn trong trang để test trình duyệt tìm ô). Trường "Biểu tượng" của địa hình vẫn còn trong gói nội dung để không làm hỏng gói đã lưu, nhưng bàn cờ không dùng nữa.
   - Kiểm bởi: tôi
 
+- [ ] 213. Sửa lỗi dựng Cloudflare Pages: phần Functions không dựng được từ lần gộp trang quản trị.
+  - Nguồn: Chủ 2026-12-13: "dùng chrome extension để kiểm tra lại đi" (đọc nhật ký dựng trên Cloudflare). Nhật ký lần dựng main 5af6f0c: wrangler 3.114.17 báo `Expected ";" but found "with"` tại `src/content/contentSources.ts:4`, "Failed building Pages Functions".
+  - Tiêu chí xong: test: Water-Emblem/tests/core/functionsBundle.test.ts > no file reached from functions/ uses import attributes
+  - Kết quả: ĐANG LÀM: 2026-12-13 trên nhánh `cs/191-pages-functions-build`. Nguyên nhân: Cloudflare dựng `functions/` bằng wrangler 3 có sẵn, bộ đóng gói này không hiểu cú pháp `with { type: 'json' }`. Trang quản trị (210) cho máy chủ đọc `contentSources.ts` và `itemIcon.ts`, hai file này nhập JSON theo cú pháp đó. Bỏ `with { type: 'json' }` ở hai file (Vite, TypeScript và Vitest vẫn đọc JSON như cũ); test mới dò mọi file mà Functions dùng tới để lỗi này không quay lại.
+  - Kiểm bởi: tôi
+
 ## Lịch sử: mục 1–45 (do các phiên trước ghi)
 
 Bản đầy đủ trước khi lập lại kế hoạch lưu ở `work/plan-rebuild/PLAN.before-2026-11-17.md` (thư mục `work/` không được git theo dõi); phần đã commit nằm trong git của `PLAN.md`. Bảng dưới đây ghi tóm tắt, không phải bằng chứng hiện tại. Trạng thái thật của code và dữ liệu ghi ở phần "Hiện trạng đã kiểm".

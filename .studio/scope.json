@@ -1,17 +1,15 @@
 {
-  "task_id": "190-hide-tile-coords",
+  "task_id": "191-pages-functions-build",
   "plan_items": [
-    212
+    213
   ],
   "declared_by": "claude",
   "declared_at": "2026-12-12",
   "allow": [
     "PLAN.md",
-    "Water-Emblem/src/renderer/Grid2D.tsx",
-    "Water-Emblem/src/renderer/terrainTexture.ts",
-    "Water-Emblem/tests/browser/tileCoords.spec.ts",
-    "Water-Emblem/tests/core/terrainTexture.test.ts",
-    "Water-Emblem/src/ui/contentAdmin/ContentAdmin.tsx"
+    "Water-Emblem/src/content/contentSources.ts",
+    "Water-Emblem/src/ui/itemIcon.ts",
+    "Water-Emblem/tests/core/functionsBundle.test.ts"
   ],
-  "note": "2D board: code-drawn terrain textures, no emoji, hidden debug coordinates."
+  "note": "Cloudflare Pages Functions build: plain JSON imports on the server path."
 }
