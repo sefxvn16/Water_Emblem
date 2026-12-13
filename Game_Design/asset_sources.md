@@ -1,3 +1,5 @@
+> Ghi chú 2026-12-13: game chỉ còn 2D, đã gỡ toàn bộ model 3D và thư viện three. Phần về model 3D dưới đây chỉ là tư liệu cũ, không còn dùng.
+
 # Nguồn Asset và Quy trình Trích xuất 3D (Asset Sources & Extraction Pipeline)
 
 Tài liệu này lưu trữ vị trí kho tài nguyên gốc bên ngoài và quy định quy trình để AI tự động trích xuất asset phục vụ lập trình cho dự án **Water Emblem - Mystery of Nothing**.

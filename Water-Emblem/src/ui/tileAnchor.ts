@@ -14,7 +14,7 @@ export const HUD_CLUSTER_WIDTH = 200;
 export const ACTION_MENU_WIDTH = 190;
 export const ACTION_MENU_GAP = 8;
 
-/** On-screen rectangle of a 2D grid tile, or null when it is not rendered (3D view, hidden). */
+/** On-screen rectangle of a 2D grid tile, or null when it is not rendered. */
 export function getTileRect(tile: Position | null): ScreenRect | null {
   if (!tile || typeof document === 'undefined') return null;
   const element = document.querySelector(`[data-testid="tile-${tile.x}-${tile.y}"]`);

@@ -40,7 +40,7 @@ export function tileKey(x: number, y: number): string {
   return `${x},${y}`;
 }
 
-/** Builds the renderer-neutral board model shared by the 2D and 3D views. Tiles are indexed [y][x]. */
+/** Builds the renderer-neutral board model used by the 2D map. Tiles are indexed [y][x]. */
 export function buildBoardView(input: BoardViewInput): BoardView {
   const { map, units, reachableKeys, dangerZoneKeys, attackTargetKeys, selected, inspected } = input;
   const unitAt = new Map<string, string>();

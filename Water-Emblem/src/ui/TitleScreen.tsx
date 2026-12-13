@@ -317,7 +317,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
 
       {/* Footer Info */}
       <footer style={{ textAlign: 'center', fontSize: '12px', color: '#64748b' }}>
-        <span>Engineered with TypeScript Strict, Three.js 3D & React.</span>
+        <span>Engineered with TypeScript Strict & React.</span>
       </footer>
     </div>
   );

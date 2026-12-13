@@ -95,7 +95,6 @@ describe('PLAN item 222: owner UI fixes', () => {
 
   it('has no how-to hint lines anywhere in the game screens', () => {
     // Owner rule: never "tap to…", "hold to…", "giữ để…", "chạm để…" lines.
-    // The frozen 3D scene (parked) is left out.
     const files: string[] = [];
     const walk = (dir: string) => {
       for (const name of readdirSync(dir)) {

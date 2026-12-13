@@ -1,5 +1,4 @@
 import { getAttackWeapons, getUsableWeapons } from '../core/combat/equip';
-import { ThreeScene } from '../renderer/ThreeScene';
 import { Grid2D } from '../renderer/Grid2D';
 import { canOpenChest, canOpenDoor } from '../core/chapter/events';
 import { getClassDefinition } from '../core/class/classRules';
@@ -16,42 +15,28 @@ import type { Game } from './types';
 // PLAN item 57: part of the battle screen markup, moved out of App.tsx unchanged.
 export function BattleScreen({ g }: { readonly g: Game }) {
   const {
-    activeMovingUnit, activeScreen, activeVillageDialogue, arenaOpen, attackTargetKeys,
+    activeMovingUnit, activeScreen, activeVillageDialogue, arenaOpen,
     attackTargeting, attackableTargets, autoEndTurn, boardView, canArena, canShop, canStorage,
-    chapterObjective, chapterOutcome, combatForecast, combinedDangerZoneKeys, currentChapter,
+    chapterObjective, chapterOutcome, combatForecast, currentChapter,
     currentChapterId, currentChestAtPendingPos, currentVillageAtPendingPos, danceTarget,
     doorAtPendingPos, extendedUnits, getUnitDisplay, gold, handleAttack, handleCancelMove,
     handleConfirmAttack, handleConfirmWait, handleDance, handleEndTurn, handleEquip, handleEscape,
     handleImitate, handleLoad, handleOpenChest, handleOpenDoor, handlePickWeapon, handlePromote,
     handleSave, handleSeize, handleStaff, handleTalk, handleTileClick, handleTileHover,
     handleToggleMounted, handleToggleMute, handleTrade, handleTransform, handleUseVulnerary,
-    handleVisitVillage, handleVolume, imitateTarget, isMuted, isProcessingAI, loadChapter, mapData,
-    moveCommitted, pendingMovePos, plannedPath, reachableKeys, selectedExtUnit, selectedTarget,
+    handleVisitVillage, handleVolume, imitateTarget, isMuted, isProcessingAI, loadChapter,
+    moveCommitted, pendingMovePos, plannedPath, selectedExtUnit, selectedTarget,
     setActiveScreen, setArenaOpen, setAutoEndTurnState, setCombatForecast, setInspectedTile,
-    setSaveSlotsMode, setSelectedTarget, setShopOpen, setStorageOpen, setViewMode,
+    setSaveSlotsMode, setSelectedTarget, setShopOpen, setStorageOpen,
     setWeaponPickerOpen, shopChangedRef, shopOpen, showPreparation, showStoryIntro, staffTargeting,
     storageChangedRef, storageOpen, talkTarget, tradePartners, tradeState, tradeTargeting,
-    turnState, usableWeaponsForTarget, viewMode, volume, warpTargeting, weaponPickerOpen,
+    turnState, usableWeaponsForTarget, volume, warpTargeting, weaponPickerOpen,
   } = g;
 
   return (
     <>
 {/* Map fills the whole viewport; this is the only scroll container */}
       <div style={{ position: 'fixed', inset: 0, overflow: 'auto', backgroundColor: '#111' }}>
-        {viewMode === '3d' ? (
-          <div style={{ width: '100%', height: '100%' }}>
-            <ThreeScene
-              mapData={mapData}
-              units={extendedUnits}
-              reachableKeys={reachableKeys}
-              dangerZoneKeys={combinedDangerZoneKeys}
-              selectedPos={pendingMovePos || (selectedExtUnit ? selectedExtUnit.unit.position : null)}
-              attackTargetKeys={attackTargetKeys}
-              onTileClick={handleTileClick}
-              onTileHover={handleTileHover}
-            />
-          </div>
-        ) : (
           <div style={{ display: 'flex', width: 'max-content', minWidth: '100%', minHeight: '100%', boxSizing: 'border-box', padding: `${HUD_CLEAR}px ${HUD_CLEAR}px ${HUD_CLEAR}px 8px` }}>
             <Grid2D
               board={boardView}
@@ -64,7 +49,6 @@ export function BattleScreen({ g }: { readonly g: Game }) {
               onTileInspect={(x, y) => setInspectedTile({ x, y })}
             />
           </div>
-        )}
       </div>
 
       <BattleSettingsMenu
@@ -75,7 +59,6 @@ export function BattleScreen({ g }: { readonly g: Game }) {
         gold={gold}
         turnNumber={turnState.turnNumber}
         activePhase={turnState.activePhase}
-        viewMode={viewMode}
         isMuted={isMuted}
         volume={volume}
         onVolume={handleVolume}
@@ -88,7 +71,6 @@ export function BattleScreen({ g }: { readonly g: Game }) {
         }}
         onSave={() => handleSave()}
         onLoad={() => handleLoad()}
-        onViewMode={setViewMode}
         autoEndTurn={autoEndTurn}
         onAutoEndTurn={setAutoEndTurnState}
         onToggleMute={handleToggleMute}

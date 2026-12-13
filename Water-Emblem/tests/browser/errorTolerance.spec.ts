@@ -14,8 +14,6 @@ test.describe('Game Error Tolerance & Resilience Suite', () => {
   const resumeBtn = page.getByRole('button', { name: /RESUME BATTLE/i });
   if (await resumeBtn.isVisible()) await resumeBtn.click();
     await page.getByRole('button', { name: /(?:Start Battle|Vào trận đánh)/i }).click();
-    await openSettings(page);
-    await page.getByRole('button', { name: /2D Grid/ }).click();
 
     // Select Marth at (24, 5) in Chapter 1
     const tile = (x: number, y: number) => page.getByText(`${x},${y}`, { exact: true });

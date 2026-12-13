@@ -4,9 +4,9 @@ Cập nhật: 2026-11-17 · Lập lại toàn bộ kế hoạch sau rà soát co
 
 Mục tiêu: game chiến thuật theo lượt chạy trên trình duyệt, tái hiện bản đồ, nhân vật và mạch chương FE3, với luật chơi lấy từ các bản FE đời mới theo `Game_Design/decisions.md`.
 
-Phạm vi hiện tại: FE3 Book 1 Chương 1–3 trên giao diện 2D. Theo thứ tự: dọn nền → kiểm lại dữ liệu FE3 → tách luật khỏi UI vào `src/core/` → bổ sung cơ chế đã chọn còn thiếu → mở rộng chương → port 3D. Không làm: Book 2, chương 4+ và tính năng 3D mới cho đến khi chủ dự án mở giai đoạn đó.
+Phạm vi hiện tại: FE3 Book 1 Chương 1–3 trên giao diện 2D. Theo thứ tự: dọn nền → kiểm lại dữ liệu FE3 → tách luật khỏi UI vào `src/core/` → bổ sung cơ chế đã chọn còn thiếu → mở rộng chương. Không làm: Book 2, chương 4+ cho đến khi chủ dự án mở giai đoạn đó.
 
-Hướng 2D (chủ dự án quyết 2026-12-12): chỉ làm giao diện 2D; mọi mục 3D (41, 72, 97 và `src/renderer/ThreeScene.tsx`) **tạm gác**, giữ nguyên trong kế hoạch, không làm cho đến khi chủ dự án mở lại.
+Chỉ 2D (chủ dự án 2026-12-13: "bỏ toàn bộ mọi thứ liên quan đến 3D đi, kể cả là trong settings."): đã gỡ ThreeScene, model 3D, thư viện three và nút 3D; mục 41, 72, 97 bỏ.
 
 Quy tắc làm việc, kiến trúc và định dạng mục: theo `AGENTS.md`. Mỗi mục chỉ được đánh `[x]` khi dòng Kết quả là `PASS: <bằng chứng>` và đã chạy `node .studio/gate.mjs`. Mục nào cần chủ dự án quyết thì ghi `CHỜ NGƯỜI DÙNG` kèm câu hỏi.
 
@@ -241,16 +241,16 @@ Mỗi cơ chế phải được chốt luật trong `Game_Design/battle.md` ho�
   - Kết quả: CHỜ NGƯỜI DÙNG: Đã có: Q10 bản đồ giải đố là mục 118 (mục tiêu `puzzle`: tới ô đích hoặc hạ quân đích trong số lượt cho trước), Q12 bản đồ ngẫu nhiên là mục 119 (Random Skirmish ở màn hình tiêu đề, bản đồ 12×10 sinh theo seed). Chờ chủ dự án đánh dấu đóng.
   - Kiểm bởi: tôi
 
-- [ ] 41. Port 3D và đo chi phí render.
+- [ ] 41. [BỎ] Port 3D và đo chi phí render.
   - Tiêu chí xong: 3D đọc cùng state/sự kiện như 2D; chọn model 3D theo dữ liệu (thêm trường như `modelId` trong `characters.json`/`classes.json`) thay cho các ID viết cứng `'ogma'`, `'navarre'`, `'julian'` trong `characterModelFor` của `ThreeScene.tsx` (ngoại lệ còn lại của mục 56); chốt thiết bị và ngân sách (fps, draw calls, tam giác); đo trước và sau trên bản chạy thật; test 3D PASS.
-  - Kết quả: CHỜ NGƯỜI DÙNG: TẠM GÁC theo hướng chỉ làm 2D (chủ dự án 2026-12-12). Mở giai đoạn port 3D khi nào, và thiết bị mục tiêu là gì?
+  - Kết quả: CHỜ NGƯỜI DÙNG: BỎ theo chủ dự án 2026-12-13 (gỡ toàn bộ 3D, mục 223).
   - Kiểm bởi: tôi
 
-- [ ] 72. Thử dựng prop địa hình 3D bằng code thay cho Blender (chủ dự án yêu cầu ghi 2026-11-17; thuộc giai đoạn port 3D, mục 41).
+- [ ] 72. [BỎ] Thử dựng prop địa hình 3D bằng code thay cho Blender (chủ dự án yêu cầu ghi 2026-11-17; thuộc giai đoạn port 3D, mục 41).
   - Tiêu chí xong: Dựng bằng Three.js có sẵn (`IcosahedronGeometry`, `LatheGeometry`, `ExtrudeGeometry`, `TubeGeometry`) cộng đẩy đỉnh bằng noise và RNG có seed, không thêm dependency; làm thử ít nhất đá/núi, cây, pháo đài, cầu trên một ô; prop tái lập giống hệt mỗi lần tải (test seed); chủ dự án duyệt ảnh chụp so với hướng chibi low-poly toon trong `Game_Design/art_ui.md`; đo tam giác và draw calls trong ngân sách mục 41. Nhân vật vẫn dùng GLB, không thuộc mục này.
   - Yêu cầu tái sử dụng (chủ dự án, 2026-11-17: game có rất nhiều hình trùng lặp): mỗi loại vật thể là một "công thức" viết một lần trong một thư viện prop chung của renderer (ví dụ `src/renderer/props/`), gọi theo `propId` + tham số (kích thước, màu, seed); bản đồ và chương chỉ khai báo `propId` trong JSON, không viết code dựng hình riêng cho từng chương hay từng ô. Geometry và material của mỗi tổ hợp (`propId`, tham số) chỉ dựng một lần rồi lưu cache; các ô cùng loại dùng chung qua `InstancedMesh`. Công thức con (thân cây, mái, tường, ván) ghép lại được để tạo biến thể mà không chép code. Kiểm bằng: thêm một ô cùng loại không làm tăng số geometry đã dựng (test đếm cache); thêm một biến thể mới chỉ cần sửa dữ liệu hoặc ghép công thức có sẵn.
   - Nguồn ý tưởng: repo `Noniv/abyssal-garden` (MIT, commit `a596354`, đã đọc toàn bộ `source/src/`): đá từ icosphere đẩy noise + cắt mặt phẳng (`world.js` `meshChunk`), lathe có noise (`meshLathe`), ghép thanh theo đường (`meshShip`, `Mesh.sweep` trong `math.js`), seed RNG riêng từng hệ (`rseed`). Chỉ lấy ý, không chép mã: repo dùng WebGPU thuần, không qua Three.js, phong cách tả thực.
-  - Kết quả: CHỜ NGƯỜI DÙNG: TẠM GÁC theo hướng chỉ làm 2D (chủ dự án 2026-12-12). Làm khi mở giai đoạn port 3D (mục 41).
+  - Kết quả: CHỜ NGƯỜI DÙNG: BỎ theo chủ dự án 2026-12-13 (gỡ toàn bộ 3D, mục 223).
   - Kiểm bởi: người dùng
 
 - [ ] 9. Kiểm thử, tối ưu và phát hành.
@@ -342,10 +342,10 @@ Mỗi cơ chế phải được chốt luật trong `Game_Design/battle.md` ho�
   - Kết quả: PASS: đã làm trên nhánh `cs/weapon-durability`. `CombatForecastWindow` viết lại thành thanh đối đầu ngang 660px: ô quân đánh bên trái, ô quân thủ bên phải đối xứng (avatar ở mép ngoài), giữ nguyên toàn bộ số liệu dự báo (HP hiện tại → sau + thanh hai màu, Dmg/Hit/Avo/Crit/AS, "Cannot counter"). Giữa hai ô là nút tròn vàng 60px hình thanh kiếm (SVG nét navy, viền vàng nhạt, phát sáng khi hover) thay Attack — vẫn là hành động chính duy nhất, nhãn truy cập "⚔️ Attack!". Góc phải trên là nút tròn 44px dấu X đỏ (nét đỏ trên nền slate phụ) thay Cancel, nhãn truy cập "Cancel". Ảnh tham chiếu lưu ở `work/water-forecast-96/`. Kiểm chứng: `tsc --noEmit` PASS; Vitest 34 file/222 test PASS (test A1/A3/A4 giữ nguyên cấu trúc nhãn–giá trị nên vẫn xanh; test trình duyệt A2 vẫn đúng vì kiếm nền vàng #eab308, X nền slate #1e293b, cả hai ≥44px). Gate đầy đủ chạy lại 2026-11-19: Result: PASS (test + build + integration).
   - Kiểm bởi: tôi
 
-- [ ] 97. Chỉ dấu di chuyển trong 3D: chevron lơ lửng + cung cong trên không (làm khi chuyển sang 3D).
+- [ ] 97. [BỎ] Chỉ dấu di chuyển trong 3D: chevron lơ lửng + cung cong trên không (làm khi chuyển sang 3D).
   - Nguồn: chủ dự án yêu cầu 2026-11-19 17:24 kèm ảnh tham chiếu (ảnh 1): "khi làm 3D: thì không có đổi mũi tên và đường dẫn đó, làm kiểu như ảnh 1 (viết mô tả lại để sau làm)". Mô tả đã ghi ở `Game_Design/art_ui.md` mục "Chỉ dấu di chuyển trong 3D". Mục này chỉ làm khi bắt đầu giai đoạn 3D (3D hiện đóng băng theo AGENTS.md).
   - Tiêu chí xong: (1) Trong 3D, quân đang chọn có dấu chevron trắng lơ lửng phía trên; đường di chuyển dự kiến là cung cong trên không tới ô đích (ô đích tô nổi), không dùng đường/mũi tên mặt đất kiểu 2D. (2) Test Vitest + Playwright. (3) Gate Result: PASS.
-  - Kết quả: CHỜ NGƯỜI DÙNG: TẠM GÁC theo hướng chỉ làm 2D (chủ dự án 2026-12-12). chủ dự án mở giai đoạn port 3D thì mới làm mục này. Mới ghi nhận 2026-11-19, chưa làm (chờ giai đoạn 3D).
+  - Kết quả: CHỜ NGƯỜI DÙNG: BỎ theo chủ dự án 2026-12-13 (gỡ toàn bộ 3D, mục 223).
   - Kiểm bởi: tôi
 
 - [x] 98. Luồng di chuyển mới + bảng chức năng nút tròn góc dưới phải.
@@ -974,6 +974,12 @@ Mỗi cơ chế phải được chốt luật trong `Game_Design/battle.md` ho�
   - Nguồn: Chủ 2026-12-13, 7 điểm: "Nút visit (hoặc nút talk, sieze...) bỏ cái target kiểu Visit (làng, tiền) đi", "Thống nhất 1 vị trí cho tất cả các bảng" (nút X), "nên để nút Attack đó nằm trên đầu quân địch hoặc dưới bảng dự báo ... hoặc nơi nào đó (cho phép đề xuất)", "kéo chiều dài 2 skill ... cho mép dưới bằng với mép dưới của hàng item", "Tab gear thì item bị che mất tên rồi. Các số về số lần còn dùng quá bé", "Tab support trước đây là có avatar + tên", "Avatar nhân vật cho to lên hơn 1 chút, để mép dưới avatar ngang với mép dưới thanh HP". Rồi: "khi đến lượt quân địch di chuyển ... nên dịch màn hình đến từng nhân vật đó để theo dõi, nếu quân địch tấn công quân ta thì phải hiển thị nó ở trong màn hình". Rồi: "vẫn còn dòng \"Tap for full stats\" ... Tìm kiếm mọi chỗ trong code game có dòng tương tự và xoá đi. Bỏ cái nút Detail ... Cái cần hiển thị thêm ở thông tin sơ bộ là đứng ở chỗ ô đó thì được lợi thế gì".
   - Tiêu chí xong: test: Water-Emblem/tests/core/uiFixes222.test.ts > special commands show only the command, without a target name · test: Water-Emblem/tests/core/uiFixes222.test.ts > puts the forecast close button on the right, like every other panel · test: Water-Emblem/tests/core/uiFixes222.test.ts > places Attack at the end of the weapon row, one bottom group · test: Water-Emblem/tests/core/uiFixes222.test.ts > shows two equal skill slots, the empty one dashed · test: Water-Emblem/tests/core/uiFixes222.test.ts > gives each weapon or item row its full name and large uses · test: Water-Emblem/tests/core/uiFixes222.test.ts > shows each support partner with an avatar · test: Water-Emblem/tests/core/uiFixes222.test.ts > stretches the header portrait down to the bottom of the HP bar · test: Water-Emblem/tests/core/uiFixes222.test.ts > moves the camera only when the action would be off screen · test: Water-Emblem/tests/core/uiFixes222.test.ts > has no how-to hint lines anywhere in the game screens · test: Water-Emblem/tests/core/uiFixes222.test.ts > shows on the summary card what the unit's tile gives it
   - Kết quả: ĐANG LÀM: 2026-12-13 trên nhánh `cs/222-ui-fixes`. Lệnh đặc biệt chỉ ghi tên lệnh (Talk, Visit, Seize, Dance, Imitate); bài thử và bản ghi chơi lại sửa theo tên mới. Nút đóng bảng dự báo sang góc phải. Nút Attack ở cuối hàng vũ khí dưới đáy (ngón tay đã ở đó sau khi chọn vũ khí); nút End Turn ẩn khi bảng dự báo mở. Tab Gear & Skills chia 3 cột bằng nhau: Weapons 4 hàng, Items 4 hàng (tên đầy đủ, số lần dùng 15px đậm), Skills 2 ô bằng nhau kéo tới mép dưới hàng Items. Chưa từng có icon riêng cho kỹ năng trong lịch sử repo, giữ dấu ✦. Tab Supports có avatar cạnh tên. Chân dung đầu bảng kéo từ dòng đầu tới mép dưới thanh HP. Lượt địch: màn hình tới từng quân địch, theo bước đi, và giữ cả hai bên trong màn hình khi đánh (`battleCamera.ts`). Thẻ sơ bộ bỏ nút Details và dòng "Tap for full stats", thêm lợi thế ô đang đứng (Def, Avo, hồi máu); bảng chi tiết mở bằng giữ lâu (điện thoại) hoặc chuột phải. Xoá các dòng hướng dẫn khác: "Click or press any key to dismiss", "Select a file slot below...", "Select a saved game...", "Click to save game here", "Click to Paste here", "Select a destination slot...", "Select units for deployment". Cảnh 3D (đang đóng băng) giữ nguyên. Các bài thử trình duyệt mở bảng chi tiết bằng chuột phải thay cho nút Details.
+  - Kiểm bởi: tôi
+
+- [ ] 223. Gỡ toàn bộ 3D khỏi game.
+  - Nguồn: chủ dự án 2026-12-13: "bỏ toàn bộ mọi thứ liên quan đến 3D đi, kể cả là trong settings."
+  - Tiêu chí xong: không còn ThreeScene, model trong public/models, thư viện three; Settings không còn nút 3D/2D; game luôn vẽ 2D. test: tests/core/no3d.test.ts > every case
+  - Kết quả: ĐANG LÀM: đã gỡ ThreeScene, public/models, three và @types/three, nút 3D/2D trong Settings; viewMode chưa từng được lưu nên không cần chuyển dữ liệu cũ.
   - Kiểm bởi: tôi
 
 ## Lịch sử: mục 1–45 (do các phiên trước ghi)

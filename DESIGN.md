@@ -117,7 +117,7 @@ Specs: `specs/design-system.md`, `specs/hud-basic-info.md`, `specs/unit-inspecto
 2. Status — gold, Turn, phase in one group.
 3. Navigation — Title, World Map, Save Files, Save Game, Load Game under one
    heading, one shared secondary treatment except Save Game (primary).
-4. View & Sound — 3D/2D toggle + mute.
+4. Sound — mute.
 5. Combat Log — "No battle engagements yet." when empty.
 - The menu opens upward from the gear (bottom-right, next to End Turn, gear on the
   right — owner decision 2026-11-19). It auto-closes on chapter change and when

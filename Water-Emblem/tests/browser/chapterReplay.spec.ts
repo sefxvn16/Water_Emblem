@@ -8,7 +8,7 @@ import { closeSettings, dismissRewardPopup, expectPlayerPhase, openSettings } fr
 import { existsSync, readFileSync } from 'node:fs';
 
 // Recorded buttons that now live in the Settings menu (PLAN.md item 71).
-const SETTINGS_BUTTONS = /(2D Grid|3D View|Save Game|Load Game|Manage Saves|World Map|Title)/;
+const SETTINGS_BUTTONS = /(Save Game|Load Game|Manage Saves|World Map|Title)/;
 
 type ReplayStep =
   | { kind: 'tile'; testId: string }

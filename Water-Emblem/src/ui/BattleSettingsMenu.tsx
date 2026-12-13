@@ -11,7 +11,6 @@ interface BattleSettingsMenuProps {
   gold: number;
   turnNumber: number;
   activePhase: string;
-  viewMode: '3d' | '2d';
   isMuted: boolean;
   /** Master volume 0..1 (PLAN item 128); 0 = muted. */
   volume: number;
@@ -22,7 +21,6 @@ interface BattleSettingsMenuProps {
   onSaveFiles: () => void;
   onSave: () => void;
   onLoad: () => void;
-  onViewMode: (mode: '3d' | '2d') => void;
   /** Auto End Turn toggle (PLAN item 138): when on, the player phase
       ends automatically once every unit has acted. */
   autoEndTurn: boolean;
@@ -261,19 +259,9 @@ export const BattleSettingsMenu: React.FC<BattleSettingsMenuProps> = (props) => 
             </div>
           </section>
 
-          {/* View & Sound */}
+          {/* Sound */}
           <section style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <h3 style={sectionHeadingStyle}>View &amp; Sound</h3>
-            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-              <div style={{ display: 'flex', flex: 1, backgroundColor: DS_COLORS.navyDark, borderRadius: DS_RADII.medium, padding: '2px', border: `1px solid ${DS_COLORS.secondaryBorder}`, minHeight: 44 }}>
-                <button onClick={() => props.onViewMode('3d')} style={viewButtonStyle(props.viewMode === '3d')}>
-                  🎮 3D View
-                </button>
-                <button onClick={() => props.onViewMode('2d')} style={viewButtonStyle(props.viewMode === '2d')}>
-                  🗺️ 2D Grid
-                </button>
-              </div>
-            </div>
+            <h3 style={sectionHeadingStyle}>Sound</h3>
             {/* Volume slider (PLAN item 128): drag to 0 = muted. */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minHeight: 44, padding: '0 4px' }}>
               <span aria-hidden="true" style={{ fontSize: '18px' }}>{props.volume <= 0 ? '🔇' : props.volume < 0.5 ? '🔉' : '🔊'}</span>

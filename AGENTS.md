@@ -15,12 +15,10 @@ Water Emblem - Mystery of Nothing là game chiến thuật theo lượt chạy t
 1. **Giống bản gốc FE3:** bản đồ (từng ô), tên nhân vật, vị trí công trình, nhân vật và vật thể phải chính xác như FE3 đúng Book, đúng chương. Không ước lượng, không "gần đúng"; ô hoặc vị trí chưa xác nhận được thì ghi là chưa xác nhận, không đánh PASS.
 2. **Theo FE đời mới:** công thức, class, growth rate, chỉ số và cơ chế lấy từ các bản FE mới hơn có nguồn, theo `Game_Design/decisions.md`; không lấy số liệu FE3 cho phần này.
 
-## Giai đoạn hiện tại: 2D trước, 3D sau
+## Giai đoạn hiện tại: chỉ 2D
 
-- Giao diện 2D là giao diện chuẩn và mặc định. Mọi việc khớp bản đồ, vị trí quân, công trình và luồng chơi theo FE3 được làm và kiểm trên 2D.
-- 3D (`src/renderer/ThreeScene.tsx`) tạm đóng băng: không thêm tính năng, không sửa trừ khi lỗi 3D làm hỏng build hoặc chặn việc 2D. 3D sẽ được port sau, khi chủ dự án mở giai đoạn đó.
-- Renderer 2D và 3D cùng đọc một state và một danh sách sự kiện từ `src/core/`. Không renderer nào chứa luật chơi, để việc port 3D chỉ còn là viết lại phần hiển thị.
-- Test trình duyệt kiểm luồng 3D thuộc giai đoạn port. Muốn tạm hoãn hay sửa test đó phải ghi lý do trong `PLAN.md` và được chủ dự án duyệt; không tự `skip` để gate qua.
+- Game chỉ có giao diện 2D. Toàn bộ 3D (ThreeScene, model GLB, thư viện three, nút 3D trong Settings) đã bị gỡ theo yêu cầu chủ dự án ngày 2026-12-13. Không thêm lại 3D khi chủ dự án chưa yêu cầu.
+- Renderer chỉ hiển thị; luật chơi nằm trong `src/core/`.
 
 ## Cách làm việc chung
 
@@ -52,23 +50,23 @@ Mã nguồn, dữ liệu, asset dùng trong game, test và cấu hình build n�
 | core | `src/core/` | data | Toàn bộ luật chơi; chạy được trong Node, không cần trình duyệt |
 | storage | `src/storage/` | core, data | Lưu/tải Dexie, kiểm và nâng phiên bản bản lưu |
 | audio | `src/audio/` | core | Phát nhạc và SFX theo sự kiện từ core |
-| renderer | `src/renderer/` | core | Vẽ state: lưới 2D và scene 3D |
+| renderer | `src/renderer/` | core | Vẽ state: lưới 2D |
 | ui | `src/ui/` | core, storage, audio, data | Màn hình, menu, panel, hội thoại |
 | app | `src/App.tsx`, `src/main.tsx` | tất cả | Lắp ghép module và giữ state cấp ứng dụng |
 
 Quy tắc bắt buộc:
 
-- **Luật chỉ nằm trong `src/core/`.** Di chuyển, lượt, combat, AI, EXP, loot, thăm làng, chiếm thành, chiêu mộ, điều kiện thắng/thua, viện binh, sự kiện chương đều là luật. `src/core/` không import React, Three.js, Dexie, Howler, `src/ui`, `src/renderer`, `src/storage`, `src/audio`.
+- **Luật chỉ nằm trong `src/core/`.** Di chuyển, lượt, combat, AI, EXP, loot, thăm làng, chiếm thành, chiêu mộ, điều kiện thắng/thua, viện binh, sự kiện chương đều là luật. `src/core/` không import React, Dexie, Howler, `src/ui`, `src/renderer`, `src/storage`, `src/audio`.
 - **Hàm luật dạng thuần:** nhận state + input + nguồn RNG, trả state mới + danh sách sự kiện (`GameEvent[]`: trúng, trượt, crit, chết, rơi đồ, lên cấp, làng bị phá...). Không sửa trực tiếp object đầu vào. UI, renderer, audio chỉ đọc sự kiện để hiển thị log, hoạt cảnh và phát âm thanh; không tự tính lại kết quả.
 - **`App.tsx` chỉ lắp ghép:** chuyển màn hình, giữ state ứng dụng, gọi hàm core và chuyển kết quả cho UI/renderer. Không viết luật, vòng lượt địch, công thức hay xử lý thưởng trong `App.tsx` hoặc component React. Lưới 2D là renderer, đặt trong `src/renderer/`, không vẽ inline trong `App.tsx`.
 - **Không hard-code nội dung trong `src/`:** không so sánh ID nhân vật, chương, boss, item cụ thể (`'marth'`, `'castor'`, `'gazzak'`...). Ai được chiếm thành, ai chiêu mộ ai, thoại boss, thưởng làng, rơi đồ khai báo trong JSON chương/nhân vật và đọc qua `src/core/data/chapterData.ts`.
-- **Kích thước file:** file mã nguồn không quá khoảng 400 dòng; vượt thì tách theo trách nhiệm. File đang vượt (`src/App.tsx`, `src/ui/WorldMapModal.tsx`, `src/renderer/ThreeScene.tsx`, `src/core/data/chapterData.ts`) được tách dần theo mục trong `PLAN.md`; khi sửa không được làm chúng dài thêm.
+- **Kích thước file:** file mã nguồn không quá khoảng 400 dòng; vượt thì tách theo trách nhiệm. File đang vượt (`src/App.tsx`, `src/ui/WorldMapModal.tsx`, `src/core/data/chapterData.ts`) được tách dần theo mục trong `PLAN.md`; khi sửa không được làm chúng dài thêm.
 - **Kiểu:** TypeScript strict, không `any`, không dùng `as` để ép kiểu dữ liệu JSON chưa kiểm; dữ liệu JSON được kiểm khi nạp.
 - Khi gặp vi phạm các quy tắc trên ngoài phạm vi việc đang làm, ghi vào `PLAN.md`, không sửa chen ngang.
 
 ### Stack
 
-TypeScript strict, React hooks, Three.js, Vite, Howler.js, IndexedDB qua Dexie, Vitest, Playwright. XState v5 chạy vòng phase (Player Phase ↔ Enemy Phase) trong `src/core/turn/turnMachine.ts`; `TurnManager` gửi sự kiện vào máy đó (chủ dự án chọn dùng XState ngày 2026-12-12, PLAN mục 59). Đường đi dùng thuật toán grid tự viết. Asset 3D dùng GLB; âm thanh ưu tiên OGG, có MP3 khi cần cho Safari. Không đổi stack hoặc thêm dependency khi chưa được chủ dự án duyệt.
+TypeScript strict, React hooks, Vite, Howler.js, IndexedDB qua Dexie, Vitest, Playwright. XState v5 chạy vòng phase (Player Phase ↔ Enemy Phase) trong `src/core/turn/turnMachine.ts`; `TurnManager` gửi sự kiện vào máy đó (chủ dự án chọn dùng XState ngày 2026-12-12, PLAN mục 59). Đường đi dùng thuật toán grid tự viết. Âm thanh ưu tiên OGG, có MP3 khi cần cho Safari. Không đổi stack hoặc thêm dependency khi chưa được chủ dự án duyệt.
 
 ### Dữ liệu
 
@@ -103,10 +101,9 @@ Dữ liệu nhân vật, class, vật phẩm, kỹ năng, bản đồ, chương 
 | Dexie/IndexedDB và kiểm bản lưu | `src/storage/saveLoad.ts` |
 | Nhạc và SFX | `src/audio/soundManager.ts`, file âm thanh trong `public/audio/` |
 | Renderer 2D | `src/renderer/` (tách từ `App.tsx` theo `PLAN.md`) |
-| Renderer 3D (đóng băng) | `src/renderer/ThreeScene.tsx` |
 | Màn Title, chọn Book, ô lưu, World Map | `src/ui/TitleScreen.tsx`, `src/ui/BookSelectModal.tsx`, `src/ui/SaveSlotsModal.tsx`, `src/ui/WorldMapModal.tsx` |
 | Lắp ghép ứng dụng | `src/App.tsx`, `src/main.tsx` |
-| Chân dung, ảnh bản đồ và asset tĩnh game thực dùng, đã kiểm quyền | `public/avatars/`, `public/maps/`, `public/models/` |
+| Chân dung, ảnh bản đồ và asset tĩnh game thực dùng, đã kiểm quyền | `public/avatars/`, `public/maps/` |
 | Kho asset gốc FE3 (ngoài repo) và pipeline trích xuất | `Game_Design/asset_sources.md` |
 | Script nhập/sắp xếp avatar phục vụ nội bộ | `tools/download_fe3.py`, `tools/sync_avatars.py`; kiểm quyền ảnh trước khi phát hành |
 | Cốt truyện và kịch bản nhân vật chính Hardin | `Story/hardin_chronicles.md` |
@@ -130,7 +127,7 @@ Kho asset gốc FE3 (trước đây là `public/models/Original/`) nằm ngoài 
 
 ## Hình ảnh và hiệu năng
 
-Đích cuối là phong cách chibi, 3D low-poly, shading phẳng hoặc toon, bản đồ theo ô có cao độ và camera góc 3/4; áp dụng khi mở giai đoạn port 3D. Thiết kế asset và renderer theo ngân sách hiệu năng đã được chốt cho thiết bị mục tiêu; đo trên bản chạy thực tế trước khi ghi PASS. Tái sử dụng đối tượng trong render loop và hạn chế draw calls khi có số đo cho thấy cần tối ưu.
+Giao diện 2D theo ô. Thiết kế asset và renderer theo ngân sách hiệu năng đã được chốt cho thiết bị mục tiêu; đo trên bản chạy thực tế trước khi ghi PASS. Tái sử dụng đối tượng trong render loop và hạn chế draw calls khi có số đo cho thấy cần tối ưu.
 
 ## Kiểm thử
 

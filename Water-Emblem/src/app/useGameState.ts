@@ -27,7 +27,6 @@ export function useGameState() {
   const [turnManager] = useState<TurnManager>(() => new TurnManager(extendedUnits.map((u) => u.unit)));
   const [turnState, setTurnState] = useState(turnManager.getState());
   // Giao tranh & Hành động
-  const [viewMode, setViewMode] = useState<'3d' | '2d'>('2d');
   const [showStoryIntro, setShowStoryIntro] = useState<boolean>(true);
   const [showPreparation, setShowPreparation] = useState<boolean>(false);
   const [chapterOutcome, setChapterOutcome] = useState<'ongoing' | 'victory' | 'defeat'>('ongoing');
@@ -167,7 +166,7 @@ export function useGameState() {
   return {
     currentChapterId, setCurrentChapterId, currentChapter, mapData, currentDialogues,
     chapterObjective, lordName, extendedUnits, setExtendedUnits, reserveUnits, setReserveUnits,
-    turnManager, turnState, setTurnState, viewMode, setViewMode, showStoryIntro, setShowStoryIntro,
+    turnManager, turnState, setTurnState, showStoryIntro, setShowStoryIntro,
     showPreparation, setShowPreparation, chapterOutcome, setChapterOutcome, statusNotice,
     setStatusNotice, noticeTimerRef, showNotice, pendingMovePos, setPendingMovePos, plannedPath,
     setPlannedPath, moveCommitted, setMoveCommitted, moveOrigin, setMoveOrigin, activeMovingUnit,
