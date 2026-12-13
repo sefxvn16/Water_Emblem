@@ -35,6 +35,9 @@
     "Water-Emblem/tests/core/draugPirateCombat.test.ts",
     "Water-Emblem/tests/core/unitPanelTabs.test.ts",
     "Water-Emblem/tests/browser/inspectorJ2.spec.ts",
-    "Water-Emblem/src/ui/UnitInspectorWindow.tsx"
+    "Water-Emblem/src/ui/UnitInspectorWindow.tsx",
+    "Water-Emblem/src/core/progression/experience.ts",
+    "Water-Emblem/src/core/combat/staff.ts",
+    "Water-Emblem/tests/core/combat.test.ts"
   ]
 }

@@ -169,3 +169,12 @@ Nguồn tham khảo: `../reports/bao_cao_nghien_cuu_co_che_tactical_rpg.md`. Bá
 
 - Chủ dự án: "mà thôi, bỏ hết đi cho giống FE12, tham khảo cho chính xác". FE11 và FE12 không có hệ kỹ năng ([Skills](https://fireemblemwiki.org/wiki/Skills)), nên không quân nào, ta hay địch, có kỹ năng. Dữ liệu kỹ năng vẫn nằm trong skills.json, characters.json và classes.json; đặt `skillsEnabled: true` trong balance.json để bật lại. Khi tắt, bảng thông tin quân ẩn cột Skills và tab thứ hai tên là Gear.
 - Đặc tính lớp có trong FE12 vẫn giữ, vì đó là thông số của lớp chứ không phải kỹ năng: Sniper chí mạng +5, Berserker chí mạng +10 ([Critical hit](https://fireemblemwiki.org/wiki/Critical_hit)), Blade Dancer né +10 ([Avoid](https://fireemblemwiki.org/wiki/Avoid)), lớp Thief mở cửa và rương không cần chìa. Marauder trước có chí mạng +10, trang Critical hit không ghi lớp này nên đã bỏ.
+
+### Các luật khác theo FE12 (PLAN mục 224, 2026-12-13)
+
+- Chủ dự án: "Chỉnh các cơ chế cho giống FE12, cái nào không có thì sẽ giống FE11."
+- Trúng đòn dùng 1 số ngẫu nhiên (1RN): FE11 ghi rõ, FE12 thuộc nhóm game trước The Binding Blade ([True hit](https://fireemblemwiki.org/wiki/True_hit)).
+- Thưởng Hit theo lớp: chỉ Sniper +5 ([Hit rate](https://fireemblemwiki.org/wiki/Hit_rate)). Blade Dancer +10 là luật FE11 nên đã bỏ.
+- EXP ([Experience](https://fireemblemwiki.org/wiki/Experience)): chênh cấp = (cấp địch + 15 nếu đã thăng) − (cấp quân ta + 15 nếu đã thăng). Không giết: (31 + chênh)/3 khi chênh ≥ 0, (33 + chênh)/3 khi chênh < 0, Manakete chia 5 (FE12). Giết (FE12 không ghi nên theo FE11): chênh > 0 là 30 + chênh×3,33; từ 0 đến −2 là 30; dưới −2 là 37 + chênh×3,33; cộng 20 nếu địch là boss hoặc lớp Thief; dưới 15 thì lấy (54 + chênh)/3; thấp nhất 8, cao nhất 100. Đánh không gây sát thương: 0 EXP. Có gây sát thương mà công thức ra dưới 1 thì vẫn được 1 (giả định, nguồn không ghi).
+- Gậy: rank C/B/A hồi thêm 1/2/3 máu (FE12, [Weapon level](https://fireemblemwiki.org/wiki/Weapon_level)).
+- Đã khớp sẵn, không đổi: tam giác vũ khí (rank E–D ±5 Hit, C–B ±10, A ±10 và ±1 Atk), thưởng rank vũ khí, đánh 2 lần khi Spd hơn từ 4, chí mạng ×3, vũ khí hiệu quả nhân 3 Mt.
