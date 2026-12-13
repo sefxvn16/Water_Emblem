@@ -201,7 +201,7 @@ export const CompactForecastWindow: React.FC<CompactForecastWindowProps> = ({ fo
           onClick={onCancel}
           aria-label="Cancel"
           data-testid="forecast-cancel"
-          style={{ ...ACTION_BUTTON, border: '2px solid rgba(255,255,255,0.3)', background: 'rgb(30, 41, 59)', color: '#f1f5f9' }}
+          style={{ ...ACTION_BUTTON, border: '2px solid rgba(255,255,255,0.3)', background: 'linear-gradient(rgb(30, 41, 59), rgb(30, 41, 59))', color: '#f1f5f9' }}
         >
           {UI_TEXTS.forecast_cancel}
         </button>
