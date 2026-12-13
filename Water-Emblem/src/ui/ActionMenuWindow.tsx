@@ -100,7 +100,9 @@ export const ActionMenuWindow: React.FC<ActionMenuWindowProps> = (props) => {
     const box = rootRef.current;
     const anchor = visible ? getTileRect(props.anchorTile) : null;
     let next: SideMenuPlacement | null = null;
-    if (box && anchor) {
+    // Owner 2026-12-13: Mount/Dismount alone (unit selected, not moved yet)
+    // sits in the bottom-right corner so it never covers the tile beside the unit.
+    if (box && anchor && actions !== null) {
       const avoid = (actions?.targetPositions ?? [])
         .map((tile) => getTileRect(tile))
         .filter((rect): rect is NonNullable<typeof rect> => rect !== null);
@@ -200,10 +202,10 @@ export const ActionMenuWindow: React.FC<ActionMenuWindowProps> = (props) => {
     <div
       ref={rootRef}
       data-testid="action-menu"
-      data-side={placement?.side}
+      data-side={actions === null ? 'corner' : placement?.side}
       style={{
         position: 'fixed',
-        ...(placement
+        ...(placement && actions !== null
           ? { left: `${placement.left}px`, top: `${placement.top}px` }
           : { right: '16px', bottom: '16px' }),
         zIndex: 900,

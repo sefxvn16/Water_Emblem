@@ -49,6 +49,7 @@
     "Water-Emblem/src/ui/BattleSettingsMenu.tsx",
     "Water-Emblem/tests/core/sideMenuHud.test.ts",
     "Water-Emblem/src/ui/supportList.ts",
-    "Water-Emblem/tests/core/supportTwoWay.test.ts"
+    "Water-Emblem/tests/core/supportTwoWay.test.ts",
+    "Water-Emblem/tests/core/dismountCorner.test.ts"
   ]
 }

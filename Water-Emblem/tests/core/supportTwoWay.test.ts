@@ -40,3 +40,12 @@ describe('PLAN item 224: supports show on both partners (one-way relations, FE11
     expect(html).toContain('You give');
   });
 });
+
+describe('support rank bonuses (PLAN 224, FE12 values from data/supports.json)', () => {
+  it('lists C, B and A with the values the data declares', async () => {
+    const { SUPPORT_RANK_BONUSES } = await import('../../src/ui/supportList');
+    const data = (await import('../../data/supports.json')).default as { rankBonuses: Record<string, unknown> };
+    expect(SUPPORT_RANK_BONUSES.map((b) => b.rank)).toEqual(['C', 'B', 'A']);
+    for (const b of SUPPORT_RANK_BONUSES) expect({ ...data.rankBonuses[b.rank] as object, rank: b.rank }).toEqual(b);
+  });
+});

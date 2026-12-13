@@ -3,7 +3,7 @@
 // only button stays Close (design-system/A1).
 import React from 'react';
 import type { FactionTone } from '../core/grid/factionTones';
-import { activeSupportTotal, type SupportRank, type SupportRow } from './supportList';
+import { activeSupportTotal, SUPPORT_RANK_BONUSES, type SupportRank, type SupportRow } from './supportList';
 import { DS_COLORS, DS_RADII } from './designSystem';
 import { SKILLS_ENABLED } from '../core/class/classRules';
 
@@ -115,6 +115,8 @@ const cell: React.CSSProperties = { padding: '6px 10px', textAlign: 'left', vert
 const bonusText = (b: { hit: number; avoid: number; crit: number }, dodge: number) =>
   `Hit +${b.hit} · Avo +${b.avoid}${b.crit ? ` · Crit +${b.crit}` : ''}${dodge ? ` · Dodge +${dodge}` : ''}`;
 
+const RANK_C = SUPPORT_RANK_BONUSES.find((b) => b.rank === 'C');
+
 const RankCell: React.FC<{ rank: SupportRank | null; points: number; nextAt: number | null }> = ({ rank, points, nextAt }) => {
   if (rank === null) return <td style={{ ...cell, color: '#5b6b85' }}>—</td>;
   return (
@@ -145,7 +147,7 @@ export const SupportsTab: React.FC<{ rows: readonly SupportRow[]; tone: FactionT
             <th style={cell}>Gives you</th>
             <th style={cell}>You give</th>
             <th style={cell}>In range</th>
-            <th style={cell}>Bonus</th>
+            <th style={cell}>You get</th>
           </tr>
         </thead>
         <tbody>
@@ -173,13 +175,22 @@ export const SupportsTab: React.FC<{ rows: readonly SupportRow[]; tone: FactionT
                   {row.inRange === null ? '—' : row.inRange ? '✓' : '✗'}
                 </td>
                 <td style={{ ...cell, color: active ? '#4ade80' : '#7b8aa3' }}>
-                  {row.bonus ? bonusText(row.bonus, row.critAvoid) : '—'}
+                  {row.bonus ? bonusText(row.bonus, row.critAvoid)
+                    : row.receives && row.nextAt !== null && RANK_C ? `C: ${bonusText(RANK_C, RANK_C.dodge)}` : '—'}
                 </td>
               </tr>
             );
           })}
         </tbody>
       </table>
+      <div data-testid="support-rank-bonuses" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, padding: '10px 10px 2px', borderTop: `1px solid ${tone.hairline}`, fontSize: 12.5 }}>
+        {SUPPORT_RANK_BONUSES.map((b) => (
+          <span key={b.rank} style={{ color: DS_COLORS.inspectorLabel }}>
+            <span style={{ fontWeight: 800, color: '#facc15', marginRight: 6 }}>{b.rank}</span>
+            {bonusText(b, b.dodge)}
+          </span>
+        ))}
+      </div>
     </div>
   );
 };

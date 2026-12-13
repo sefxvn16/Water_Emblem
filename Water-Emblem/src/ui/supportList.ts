@@ -97,3 +97,10 @@ export function activeSupportTotal(rows: readonly SupportRow[]): { hit: number; 
     hit: t.hit + r.bonus!.hit, avoid: t.avoid + r.bonus!.avoid, crit: t.crit + r.bonus!.crit, dodge: t.dodge + r.critAvoid,
   }), { hit: 0, avoid: 0, crit: 0, dodge: 0 });
 }
+
+/** FE11/FE12 support bonus per rank, as data/supports.json declares it (PLAN 224). */
+export interface RankBonus { readonly rank: 'C' | 'B' | 'A'; readonly hit: number; readonly avoid: number; readonly crit: number; readonly dodge: number }
+export const SUPPORT_RANK_BONUSES: readonly RankBonus[] = (['C', 'B', 'A'] as const).map((rank) => ({
+  rank,
+  ...(supportsData.rankBonuses as Record<'C' | 'B' | 'A', { hit: number; avoid: number; crit: number; dodge: number }>)[rank],
+}));
