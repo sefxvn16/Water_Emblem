@@ -1,30 +1,41 @@
 // Weapon row under the combat forecast (PLAN item 219, owner 2026-12-13):
 // picking an enemy shows the forecast at once; the weapons that can hit that
-// enemy sit as icons in one row along the bottom screen edge, and tapping one
+// enemy sit as icons in one row along the top screen edge (the forecast
+// panel and its buttons sit at the bottom for now), and tapping one
 // re-equips it and redraws the forecast. The small number on each icon is the
 // weapon's might, so two weapons of the same type can be told apart; the
 // full name is in the forecast and in each button's label.
 import React from 'react';
 import type { UsableWeapon } from '../core/combat/equip';
+import type { GridUnit } from '../core/grid/types';
+import { getAttackRange } from '../core/class/classRules';
 import { getItemIcon } from './itemIcon';
 
 interface ForecastWeaponRowProps {
+  unit: GridUnit;
   weapons: readonly UsableWeapon[];
   selectedItemId: string | null;
   onPick: (itemId: string) => void;
 }
 
-export const ForecastWeaponRow: React.FC<ForecastWeaponRowProps> = ({ weapons, selectedItemId, onPick }) => {
+// Same wording as the old weapon picker rows (name, range, uses), so the
+// recorded chapter replays still find each weapon by its accessible name.
+function weaponLabel(unit: GridUnit, weapon: UsableWeapon): string {
+  const range = getAttackRange(unit, weapon.definition);
+  const rng = range.min === range.max ? `Rng ${range.min}` : `Rng ${range.min}-${range.max}`;
+  return `${weapon.definition.name} ${rng} · ${weapon.uses}/${weapon.definition.maxUses}`;
+}
+
+export const ForecastWeaponRow: React.FC<ForecastWeaponRowProps> = ({ unit, weapons, selectedItemId, onPick }) => {
   if (weapons.length === 0) return null;
   return (
     <div
       data-testid="forecast-weapon-row"
-      role="radiogroup"
       aria-label="Weapon"
       style={{
         position: 'fixed',
         left: '50%',
-        bottom: 'calc(8px + env(safe-area-inset-bottom, 0px))',
+        top: 'calc(8px + env(safe-area-inset-top, 0px))',
         transform: 'translateX(-50%)',
         zIndex: 1200,
         display: 'flex',
@@ -46,10 +57,9 @@ export const ForecastWeaponRow: React.FC<ForecastWeaponRowProps> = ({ weapons, s
           <button
             key={weapon.itemId}
             type="button"
-            role="radio"
-            aria-checked={selected}
+            aria-pressed={selected}
             data-testid={`forecast-weapon-${weapon.itemId}`}
-            aria-label={`${weapon.definition.name}, might ${weapon.definition.might}, ${weapon.uses} uses left`}
+            aria-label={weaponLabel(unit, weapon)}
             title={`${weapon.definition.name} · Mt ${weapon.definition.might} · ${weapon.uses}/${weapon.definition.maxUses}`}
             onClick={() => { if (!selected) onPick(weapon.itemId); }}
             style={{

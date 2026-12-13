@@ -125,6 +125,7 @@ export function BattleScreen({ g }: { readonly g: Game }) {
 
       {combatForecast && selectedExtUnit && selectedTarget && !activeMovingUnit && (
         <ForecastWeaponRow
+          unit={selectedExtUnit.unit}
           weapons={usableWeaponsForTarget(selectedTarget)}
           selectedItemId={selectedExtUnit.weapon?.id ?? null}
           onPick={handlePickWeapon}

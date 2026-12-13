@@ -157,7 +157,6 @@ export const ActionMenuWindow: React.FC<ActionMenuWindowProps> = (props) => {
       <button
         key={key}
         type="button"
-        role="menuitem"
         className={variant === 'primary' ? 'we-action-primary' : undefined}
         data-testid={`action-${key}`}
         aria-label={label}
@@ -200,7 +199,6 @@ export const ActionMenuWindow: React.FC<ActionMenuWindowProps> = (props) => {
       ref={rootRef}
       data-testid="action-menu"
       data-side={placement?.side}
-      role="menu"
       style={{
         position: 'fixed',
         ...(placement
