@@ -242,8 +242,11 @@ test('Chapter 1 can be played from opening to seize and Chapter 2 preparation', 
           })[0] ?? actor.unit.position;
         }
       } else if (enemies.length === 0) {
-        // All enemies defeated, allies hold position
-        destination = actor.unit.position;
+        // All enemies defeated: Marth walks to the gate, allies hold position.
+        destination = id === 'marth'
+          ? (destinations.sort((a, b) => routeDistance(a, gate, actor.unit.moveType, actor.unit.classId)
+            - routeDistance(b, gate, actor.unit.moveType, actor.unit.classId))[0] ?? actor.unit.position)
+          : actor.unit.position;
       } else if (actor.stats.hp <= 8 && enemies.some((e) => Math.abs(actor.unit.position.x - e.unit.position.x) + Math.abs(actor.unit.position.y - e.unit.position.y) <= threatReach(e))) {
         // Low HP ally stays safe or seeks defensive terrain (only when
         // actually threatened; otherwise it must keep advancing or the
