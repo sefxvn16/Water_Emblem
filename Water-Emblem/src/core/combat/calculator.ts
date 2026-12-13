@@ -77,7 +77,9 @@ export function calculateDisplayedCombatStats(
   const support = calculateSupportBonus(unit, allUnits);
   const classDefinition = getClassDefinition(unit.classId);
   const as = calculateAttackSpeed(stats, weapon);
-  const avoid = as + Math.floor(stats.lck / 2) + terrainRegistry.getAvoidBonus(terrainId, unit.moveType) + support.avoid;
+  // FE12 avoid (fireemblemwiki.org/wiki/Avoid): Spd + Lck/2 + terrain + support + class bonus.
+  const avoid = stats.spd + Math.floor(stats.lck / 2) + terrainRegistry.getAvoidBonus(terrainId, unit.moveType)
+    + support.avoid + (classDefinition?.avoidBonus ?? 0);
   if (!weapon) {
     return { atk: 0, hit: 0, avoid, crit: 0, as };
   }
@@ -96,10 +98,13 @@ export function isWeaponEffective(weapon: ItemDefinition, defenderUnit: GridUnit
   return weapon.effectiveAgainst.includes(defenderUnit.moveType);
 }
 
-export function calculateAttackSpeed(stats: UnitCombatStats, weapon?: ItemDefinition): number {
-  if (!weapon) return stats.spd;
-  const speedPenalty = Math.max(0, weapon.weight - stats.str);
-  return Math.max(0, stats.spd - speedPenalty);
+/**
+ * FE12 (New Mystery of the Emblem) has no weapon weight: attack speed is the
+ * unit's Spd (fireemblemwiki.org/wiki/Attack_speed). Item weight stays in the
+ * data but no longer affects combat (owner request 2026-12-13, PLAN item 224).
+ */
+export function calculateAttackSpeed(stats: UnitCombatStats, _weapon?: ItemDefinition): number {
+  return Math.max(0, stats.spd);
 }
 
 export function calculateCombatSide(
@@ -191,8 +196,8 @@ export function calculateCombatSide(
   // far side of the opponent (bonus in data/balance.json).
   const pincer = allUnits ? hasPincerAlly(unit, opponentUnit, allUnits) : false;
   const accuracy = weapon.hit + stats.skill + Math.floor(stats.lck / 2) + triangle.hit + unitSupport.hit + rankBonus.hit + (classDefinition?.hitBonus ?? 0) + heightBonus + (pincer ? balanceConfig.pincer.hit : 0) + (skillMods?.hit ?? 0);
-  const opponentAs = calculateAttackSpeed(opponentStats, opponentWeapon);
-  const opponentAvoid = opponentAs + Math.floor(opponentStats.lck / 2) + terrainRegistry.getAvoidBonus(opponentTerrainId, opponentUnit.moveType) + opponentSupport.avoid + (opponentSkillMods?.avoid ?? 0);
+  const opponentClassAvoid = getClassDefinition(opponentUnit.classId)?.avoidBonus ?? 0;
+  const opponentAvoid = opponentStats.spd + opponentClassAvoid + Math.floor(opponentStats.lck / 2) + terrainRegistry.getAvoidBonus(opponentTerrainId, opponentUnit.moveType) + opponentSupport.avoid + (opponentSkillMods?.avoid ?? 0);
   const hitRate = Math.min(100, Math.max(0, accuracy - opponentAvoid));
 
   // Tính Crit

@@ -4,12 +4,12 @@ import type { WeaponRank } from '../grid/types';
 import balanceConfig from '../../../data/balance.json' with { type: 'json' };
 
 /**
- * Weapon experience (PLAN item 90; FE5 rules in Game_Design/battle.md
- * "Rank vũ khí (WEx)"): 1 WEx per strike that hits, thresholds
- * E→D 50, D→C 100, C→B 150, B→A 200. This game's ranks cap at A (no
- * S/★ weapons in data). Staff WEx per use by staff rank is a [Giả định]
- * within the researched FE5 range of 1–10. Thresholds are declared in
- * data/balance.json (PLAN item 134).
+ * Weapon experience, FE12 rules (PLAN item 224; fireemblemwiki.org/wiki/
+ * Weapon_experience and /Weapon_level): 2 WEx per combat round with the
+ * weapon used (a follow-up adds nothing; here a round counts when at least
+ * one strike lands) and 2 WEx per staff use. Rank totals E 1, D 31, C 76,
+ * B 136, A 196, so the steps are E→D 30, D→C 45, C→B 60, B→A 60. Ranks cap
+ * at A. Numbers live in data/balance.json.
  *
  * Pure helpers: inputs are not mutated.
  */
@@ -41,7 +41,9 @@ export function gainWeaponExp(
   return { ...entry, unit: { ...entry.unit, weaponRanks: ranks, weaponExp: progress } };
 }
 
-/** Award 1 WEx per landed strike to the weapon type used in the combat. */
+const WEX_PER_COMBAT: number = balanceConfig.weaponExp.wexPerCombat;
+
+/** Award the FE12 per-combat WEx to the weapon type used, when a strike landed. */
 export function applyCombatWeaponExp(
   units: readonly ExtendedUnitState[],
   result: CombatResult,
@@ -53,6 +55,6 @@ export function applyCombatWeaponExp(
     const hits = result.events.filter(
       (event) => event.attackerId === entry.unit.id && event.isHit,
     ).length;
-    return hits > 0 ? gainWeaponExp(entry, side.weapon.type, hits) : entry;
+    return hits > 0 ? gainWeaponExp(entry, side.weapon.type, WEX_PER_COMBAT) : entry;
   });
 }

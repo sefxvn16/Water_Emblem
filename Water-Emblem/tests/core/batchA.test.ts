@@ -44,7 +44,8 @@ describe('height advantage (PLAN item 104, V07)', () => {
     // Marth's raw accuracy is 108 (displayed 100), so the +10 shows on the
     // defender's side and the -10 shows on Marth's side.
     expect(up1.attacker.hitRate).toBe(100);
-    expect(down1.attacker.hitRate).toBe(98);
+    // PLAN 224: FE12 avoid (Spd, not attack speed) moved this from 98 to 95.
+    expect(down1.attacker.hitRate).toBe(95);
     expect(up1.defender.hitRate).toBe(flat.defender.hitRate - 10);
     expect(up3.defender.hitRate).toBe(flat.defender.hitRate - 20);
   });

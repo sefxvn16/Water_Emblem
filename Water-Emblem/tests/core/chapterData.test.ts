@@ -39,11 +39,11 @@ function hasFootRoute(map: MapData, start: { x: number; y: number }, target: { x
 }
 
 describe('chapter data', () => {
-  it('keeps Navarre in FE3 Mercenary class with FE11-derived Mercenary stats and growth', () => {
+  it('keeps Navarre in FE3 Mercenary class with FE11-derived Mercenary stats and temporary FE12 growths (PLAN 224)', () => {
     const navarre = charactersJson.characters.find((character) => character.id === 'navarre');
     expect(navarre?.classId).toBe('mercenary');
     expect(navarre?.baseStats).toEqual({ hp: 19, str: 6, mag: 0, skill: 8, spd: 10, lck: 8, def: 7, res: 0 });
-    expect(navarre?.growths).toEqual({ hp: 100, str: 40, mag: 0, skill: 45, spd: 45, lck: 40, def: 10, res: 0 });
+    expect(navarre?.growths).toEqual({ hp: 90, str: 45, mag: 0, skill: 50, spd: 70, lck: 70, def: 20, res: 5 });
   });
 
   it('loads prototype Chapter 1 Talys 30x13 map and units successfully', () => {

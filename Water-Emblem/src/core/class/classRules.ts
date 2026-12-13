@@ -31,10 +31,14 @@ export interface ClassDefinition {
   /** Chameleon imitation (PLAN items 124, 134). */
   readonly canImitate?: boolean;
   readonly hitBonus?: number;
+  /** FE12 class avoid bonus (Swordmaster +10). */
+  readonly avoidBonus?: number;
   readonly critBonus?: number;
   /** Class skill id (PLAN item 113, N02). */
   readonly classSkill?: string;
   readonly sourceClass?: string;
+  /** Where the class growth numbers come from (PLAN item 224). */
+  readonly growthSource?: string;
   readonly growths?: Readonly<Record<string, number>>;
 }
 
@@ -234,9 +238,29 @@ export function useVulnerary(entry: ExtendedUnitState, item: ItemDefinition): Ex
 }
 
 /**
- * Itemless promotion (owner decision A10, PLAN item 95): at level 10+ the
- * player simply chooses to promote — no Master Seal or other item needed.
+ * Itemless promotion (owner decision A10, PLAN item 95). Superseded in play
+ * by promoteWithMasterSeal (PLAN item 224); kept for the core tests.
  */
 export function promoteWithoutItem(entry: ExtendedUnitState, targetClassId: string): ExtendedUnitState | null {
   return promoteUnit(entry, targetClassId, true);
 }
+
+/** Item id of the Master Seal, the one promotion item (PLAN item 224). */
+export const MASTER_SEAL_ID = 'master_seal';
+
+export function hasMasterSeal(entry: ExtendedUnitState): boolean {
+  return entry.inventory.some((item) => item.itemId === MASTER_SEAL_ID && item.uses > 0);
+}
+
+/**
+ * FE12 rule (fireemblemwiki.org/wiki/Master_Seal, PLAN item 224): every base
+ * class promotes with a Master Seal at level 10 or higher; the seal is used up.
+ */
+export function promoteWithMasterSeal(entry: ExtendedUnitState, targetClassId: string): ExtendedUnitState | null {
+  const spent = spendItem(entry, MASTER_SEAL_ID);
+  if (!spent) return null;
+  return promoteUnit(spent, targetClassId, true);
+}
+
+/** Level needed to promote (data/balance.json promotionLevel). */
+export const PROMOTION_LEVEL: number = balanceConfig.promotionLevel;

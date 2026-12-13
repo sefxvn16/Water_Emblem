@@ -1,7 +1,7 @@
 import { getAttackWeapons, getUsableWeapons } from '../core/combat/equip';
 import { Grid2D } from '../renderer/Grid2D';
 import { canOpenChest, canOpenDoor } from '../core/chapter/events';
-import { getClassDefinition } from '../core/class/classRules';
+import { getClassDefinition, hasMasterSeal, PROMOTION_LEVEL } from '../core/class/classRules';
 import { BattleSettingsMenu, HUD_SIZE } from '../ui/BattleSettingsMenu';
 import { CompactForecastWindow, ForecastAttackButton } from '../ui/CompactForecastWindow';
 import { ActionMenuWindow } from '../ui/ActionMenuWindow';
@@ -132,7 +132,7 @@ export function BattleScreen({ g }: { readonly g: Game }) {
           talkTargetName: talkTarget?.unit.name ?? null,
           canUseVulnerary: Boolean(selectedExtUnit && selectedExtUnit.stats.hp < selectedExtUnit.stats.maxHp
             && selectedExtUnit.inventory.some((i) => i.itemId === 'vulnerary' && i.uses > 0)),
-          promotions: selectedExtUnit && selectedExtUnit.level >= 10
+          promotions: selectedExtUnit && selectedExtUnit.level >= PROMOTION_LEVEL && hasMasterSeal(selectedExtUnit)
             ? (getClassDefinition(selectedExtUnit.unit.classId)?.promotions ?? []).map((id) => ({ id, name: getClassDefinition(id)?.name ?? id })) : [],
           villageName: currentVillageAtPendingPos?.name ?? null,
           hasAttackTargets: attackableTargets.length > 0,

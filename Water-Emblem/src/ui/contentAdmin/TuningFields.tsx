@@ -43,7 +43,7 @@ export const TUNING_GROUPS: Record<TuningSection, readonly TuningGroup[]> = {
     { label: 'Tăng trưởng của lớp (%)', fields: stats('growths') },
   ],
   items: [
-    { label: 'Thông số', fields: ['might', 'hit', 'crit', 'weight', 'maxUses', 'price', 'minRange', 'maxRange'], hint: 'Số lần dùng mới áp dụng cho vũ khí nhận sau khi lưu.' },
+    { label: 'Thông số', fields: ['might', 'hit', 'crit', 'maxUses', 'price', 'minRange', 'maxRange'], hint: 'Số lần dùng mới áp dụng cho vũ khí nhận sau khi lưu.' },
   ],
   terrains: [
     { label: 'Thưởng địa hình', fields: ['avoidBonus', 'defenseBonus', 'healPercent'] },

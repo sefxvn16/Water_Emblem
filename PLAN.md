@@ -982,6 +982,12 @@ Mỗi cơ chế phải được chốt luật trong `Game_Design/battle.md` ho�
   - Kết quả: ĐANG LÀM: đã gỡ ThreeScene, public/models, three và @types/three, nút 3D/2D trong Settings; viewMode chưa từng được lưu nên không cần chuyển dữ liệu cũ.
   - Kiểm bởi: tôi
 
+- [ ] 224. Cơ chế FE12 (thiếu thì FE11): trọng lượng vũ khí, growth từng nhân vật, rank vũ khí, né tránh, Master Seal.
+  - Nguồn: chủ dự án 2026-12-13: "code lại cho tôi các cơ chế của FE11 và FE12 (ưu tiên FE12, chỉ có cái nào không có thì sẽ tham khảo FE11)"; "tìm hiểu lại cơ chế của FE12 và FE11 về trọng lượng vũ khí ... Làm giống vậy là được"; "cứ lấy tạm của từng nhân vật trong FE12"; "mọi nhân vật chỉ cần dùng Master Seal để up class". Tra cứu fireemblemwiki.org: Attack_speed, Avoid, Weapon_experience, Weapon_level, Master_Seal, trang từng nhân vật và lớp.
+  - Tiêu chí xong: AS = Spd; Avoid = Spd + Lck/2 + địa hình + support + bonus lớp (Blade Dancer +10); WEx 2 mỗi trận có đòn trúng, ngưỡng 30/45/60/60, trượng 2; growth riêng tạm theo tổng FE12 (bảng Game_Design/growth_fe12_tam.md); thăng cấp cần và tiêu Master Seal, tiệm bán 2500. test: tests/core/fe12Mechanics.test.ts > every case
+  - Kết quả: ĐANG LÀM: đã code trên nhánh cs/224-fe12-mechanics, Vitest và tsc đạt, chờ GitHub CI và chủ dự án đồng ý gộp. Thay chốt A10 của mục 95 (thăng cấp không cần đồ).
+  - Kiểm bởi: tôi
+
 ## Lịch sử: mục 1–45 (do các phiên trước ghi)
 
 Bản đầy đủ trước khi lập lại kế hoạch lưu ở `work/plan-rebuild/PLAN.before-2026-11-17.md` (thư mục `work/` không được git theo dõi); phần đã commit nằm trong git của `PLAN.md`. Bảng dưới đây ghi tóm tắt, không phải bằng chứng hiện tại. Trạng thái thật của code và dữ liệu ghi ở phần "Hiện trạng đã kiểm".

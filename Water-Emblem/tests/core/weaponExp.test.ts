@@ -42,9 +42,9 @@ describe('weapon experience (PLAN item 90)', () => {
     expect(marth.unit.weaponExp).toBeUndefined();
   });
 
-  it('ranks up at the FE5 threshold and carries the remainder', () => {
+  it('ranks up at the FE12 threshold (E->D 30) and carries the remainder', () => {
     const marth = find(freshUnits(), 'marth');
-    marth.unit = { ...marth.unit, weaponRanks: { sword: 'E' }, weaponExp: { sword: 49 } };
+    marth.unit = { ...marth.unit, weaponRanks: { sword: 'E' }, weaponExp: { sword: 29 } };
 
     const updated = gainWeaponExp(marth, 'sword', 3);
 
@@ -62,7 +62,7 @@ describe('weapon experience (PLAN item 90)', () => {
     expect(updated.unit.weaponExp?.sword).toBe(0);
   });
 
-  it('awards 1 WEx per landed strike in combat, misses excluded', () => {
+  it('awards 2 WEx per combat with a landed hit (FE12), none to a side that only missed', () => {
     const units = freshUnits();
     const result = makeResult(units, [
       strike('marth', 'enemy_pirate_5', true),

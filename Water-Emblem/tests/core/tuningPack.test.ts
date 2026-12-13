@@ -25,7 +25,7 @@ const row = (rows: DataRow[], id: string): DataRow => rows.find((r) => r.id === 
 describe('tuning pack (PLAN 210)', () => {
   it('reads the original numbers of every section', () => {
     const base = collectTuningBase(makeSources());
-    expect(base.characters.marth).toMatchObject({ level: 1, 'baseStats.hp': 18, 'personalGrowths.hp': 40 });
+    expect(base.characters.marth).toMatchObject({ level: 1, 'baseStats.hp': 18, 'personalGrowths.hp': 50 });
     expect(base.classes.lord).toMatchObject({ baseMov: 7, 'maxStats.hp': 60, 'growths.mag': -10 });
     expect(base.items.iron_sword).toMatchObject({ might: 5, hit: 100, maxUses: 40, minRange: 1, maxRange: 1 });
     expect(base.terrains.mountain).toMatchObject({ 'movementCosts.foot': 4, 'movementCosts.armor': null });

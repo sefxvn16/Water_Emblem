@@ -155,18 +155,19 @@
   },
   "weaponExp": {
     "staffWexByRank": {
-      "A": 10,
-      "B": 6,
-      "C": 4,
+      "E": 2,
       "D": 2,
-      "E": 1
+      "C": 2,
+      "B": 2,
+      "A": 2
     },
     "thresholds": {
-      "B": 200,
-      "C": 150,
-      "D": 100,
-      "E": 50
-    }
+      "E": 30,
+      "D": 45,
+      "C": 60,
+      "B": 60
+    },
+    "wexPerCombat": 2
   },
   "staffExpPerUse": 14,
   "pincer": {
@@ -178,7 +179,11 @@
     "maxHitBonus": 20
   },
   "triangleAttack": {
-    "trioUnitIds": ["palla", "catria", "est"]
+    "trioUnitIds": [
+      "palla",
+      "catria",
+      "est"
+    ]
   },
   "ballista": {
     "maxRange": 10,

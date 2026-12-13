@@ -362,7 +362,7 @@
       "itemRole": "healing"
     },
     {
-      "buyable": false,
+      "buyable": true,
       "crit": 0,
       "effectiveAgainst": [],
       "hit": 0,
@@ -374,7 +374,7 @@
       "name": "Master Seal",
       "nameVi": "Ấn thăng cấp",
       "price": 2500,
-      "sourceGame": "FE11",
+      "sourceGame": "FE12",
       "type": "consumable",
       "weight": 0
     },

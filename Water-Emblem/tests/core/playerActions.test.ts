@@ -108,15 +108,19 @@ describe('player actions in core (PLAN 55)', () => {
     expect(useHealingItem(units, 'marth', itemById.get('iron_sword')!)).toBeNull();
   });
 
-  it('thăng cấp không cần vật phẩm từ cấp 10 và từ chối khi chưa đủ cấp', () => {
-    const units = board([{ id: 'marth', patch: { level: 10 } }]);
+  it('thăng cấp bằng Master Seal từ cấp 10, dùng hết ấn, từ chối khi chưa đủ cấp hoặc không có ấn (PLAN 224)', () => {
+    const sealed = (level: number) => board([{ id: 'marth', patch: { level } }]).map((e) => (e.unit.id === 'marth'
+      ? { ...e, inventory: [...e.inventory, { itemId: 'master_seal', uses: 1 }] } : e));
+    expect(promotePlayerUnit(board([{ id: 'marth', patch: { level: 10 } }]), 'marth', 'warlord')).toBeNull();
+    const units = sealed(10);
     const snapshot = structuredClone(units);
     const promoted = promotePlayerUnit(units, 'marth', 'warlord')!;
     expect(units).toEqual(snapshot);
     expect(unit(promoted.units, 'marth').unit.classId).toBe('warlord');
     expect(unit(promoted.units, 'marth').level).toBe(1);
     expect(promoted.log).toContain('Warlord');
-    expect(promotePlayerUnit(board([{ id: 'marth', patch: { level: 9 } }]), 'marth', 'warlord')).toBeNull();
+    expect(unit(promoted.units, 'marth').inventory.some((i) => i.itemId === 'master_seal')).toBe(false);
+    expect(promotePlayerUnit(sealed(9), 'marth', 'warlord')).toBeNull();
   });
 
   it('lên xuống ngựa đổi class mà không sửa đầu vào, quân đã hành động thì không đổi', () => {

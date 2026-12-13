@@ -505,7 +505,7 @@
       "sourceClass": "FE11 Dracoknight",
       "mountKind": "flying",
       "growths": {
-        "hp": 40,
+        "hp": 30,
         "str": 10,
         "mag": -15,
         "skill": 20,
@@ -515,7 +515,8 @@
         "res": 0
       },
       "classSkill": "lancefaire",
-      "dismountedClassId": "dismounted_pegasus"
+      "dismountedClassId": "dismounted_pegasus",
+      "growthSource": "FE12 class growth modifier (fireemblemwiki.org/wiki/Dracoknight), PLAN 224"
     },
     {
       "id": "archer",
@@ -753,16 +754,17 @@
       ],
       "sourceClass": "FE11 Mercenary",
       "growths": {
-        "hp": 60,
+        "hp": 50,
         "str": 20,
         "mag": -20,
         "skill": 25,
         "spd": 20,
         "lck": 0,
-        "def": 5,
+        "def": 10,
         "res": -10
       },
-      "classSkill": "swordfaire"
+      "classSkill": "swordfaire",
+      "growthSource": "FE12 class growth modifier (fireemblemwiki.org/wiki/Mercenary), PLAN 224"
     },
     {
       "id": "hero",
@@ -798,16 +800,17 @@
       "promotions": [],
       "sourceClass": "FE11 Hero",
       "growths": {
-        "hp": 60,
+        "hp": 50,
         "str": 20,
         "mag": -20,
         "skill": 25,
         "spd": 20,
         "lck": 0,
-        "def": 5,
+        "def": 10,
         "res": -10
       },
-      "classSkill": "swordfaire"
+      "classSkill": "swordfaire",
+      "growthSource": "FE12 class growth modifier (fireemblemwiki.org/wiki/Hero), PLAN 224"
     },
     {
       "id": "blade_dancer",
@@ -843,16 +846,18 @@
       "sourceClass": "FE11 Swordmaster",
       "hitBonus": 10,
       "growths": {
-        "hp": 50,
+        "hp": 40,
         "str": 10,
         "mag": -10,
         "skill": 20,
-        "spd": 25,
+        "spd": 30,
         "lck": 0,
         "def": 5,
         "res": -5
       },
-      "classSkill": "swordfaire"
+      "classSkill": "swordfaire",
+      "growthSource": "FE12 class growth modifier (fireemblemwiki.org/wiki/Swordmaster), PLAN 224",
+      "avoidBonus": 10
     },
     {
       "id": "thief",
@@ -984,16 +989,17 @@
       ],
       "sourceClass": "FE11 Fighter",
       "growths": {
-        "hp": 80,
+        "hp": 70,
         "str": 40,
         "mag": -20,
-        "skill": 15,
+        "skill": 25,
         "spd": 10,
         "lck": 0,
-        "def": 0,
+        "def": 5,
         "res": -15
       },
-      "classSkill": "axefaire"
+      "classSkill": "axefaire",
+      "growthSource": "FE12 class growth modifier (fireemblemwiki.org/wiki/Fighter), PLAN 224"
     },
     {
       "id": "marauder",
@@ -1029,16 +1035,17 @@
       "sourceClass": "FE11 Berserker",
       "critBonus": 10,
       "growths": {
-        "hp": 80,
+        "hp": 70,
         "str": 40,
         "mag": -20,
-        "skill": 15,
+        "skill": 25,
         "spd": 10,
         "lck": 0,
-        "def": 0,
+        "def": 5,
         "res": -15
       },
-      "classSkill": "axefaire"
+      "classSkill": "axefaire",
+      "growthSource": "FE12 class growth modifier (fireemblemwiki.org/wiki/Warrior), PLAN 224"
     },
     {
       "id": "axe_knight",
@@ -1121,16 +1128,17 @@
       ],
       "sourceClass": "FE11 Pirate",
       "growths": {
-        "hp": 80,
-        "str": 40,
+        "hp": 70,
+        "str": 30,
         "mag": -20,
         "skill": 15,
-        "spd": 10,
+        "spd": 30,
         "lck": 0,
         "def": 0,
         "res": -15
       },
-      "classSkill": "axefaire"
+      "classSkill": "axefaire",
+      "growthSource": "FE12 class growth modifier (fireemblemwiki.org/wiki/Pirate), PLAN 224"
     },
     {
       "id": "berserker",
@@ -1166,16 +1174,17 @@
       "sourceClass": "FE11 Berserker",
       "critBonus": 10,
       "growths": {
-        "hp": 80,
-        "str": 40,
+        "hp": 70,
+        "str": 30,
         "mag": -20,
         "skill": 15,
-        "spd": 10,
+        "spd": 30,
         "lck": 0,
         "def": 0,
         "res": -15
       },
-      "classSkill": "axefaire"
+      "classSkill": "axefaire",
+      "growthSource": "FE12 class growth modifier (fireemblemwiki.org/wiki/Berserker), PLAN 224"
     },
     {
       "id": "curate",
@@ -1665,7 +1674,18 @@
       "promotions": [
         "enchantress"
       ],
-      "sourceClass": "FE12 Dancer"
+      "sourceClass": "FE12 Dancer",
+      "growths": {
+        "hp": 30,
+        "str": 10,
+        "mag": -20,
+        "skill": 30,
+        "spd": 40,
+        "lck": 0,
+        "def": 5,
+        "res": -10
+      },
+      "growthSource": "FE12 class growth modifier (fireemblemwiki.org/wiki/Dancer), PLAN 224"
     },
     {
       "id": "enchantress",
@@ -1699,7 +1719,18 @@
       "tier": "promoted",
       "promotions": [],
       "sourceClass": "FE12 Dancer (class analogue)",
-      "classSkill": "tomefaire"
+      "classSkill": "tomefaire",
+      "growths": {
+        "hp": 30,
+        "str": 10,
+        "mag": -20,
+        "skill": 30,
+        "spd": 40,
+        "lck": 0,
+        "def": 5,
+        "res": -10
+      },
+      "growthSource": "FE12 class growth modifier (fireemblemwiki.org/wiki/Dancer), PLAN 224"
     },
     {
       "id": "manakete",

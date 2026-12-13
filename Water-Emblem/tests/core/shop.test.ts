@@ -28,14 +28,14 @@ describe('shop (PLAN item 91)', () => {
     }
   });
 
-  it('stock excludes personal weapons, Master Seal, Devil Axe and Warp', () => {
+  it('stock excludes personal weapons, Devil Axe and Warp; sells the Master Seal (PLAN 224)', () => {
     const stockIds = getShopStock(itemById).map((definition) => definition.id);
     expect(stockIds).toContain('iron_sword');
     expect(stockIds).toContain('vulnerary');
     expect(stockIds).toContain('heal_staff');
     expect(stockIds).not.toContain('rapier');
     expect(stockIds).not.toContain('wing_spear');
-    expect(stockIds).not.toContain('master_seal');
+    expect(stockIds).toContain('master_seal');
     expect(stockIds).not.toContain('devil_axe');
     expect(stockIds).not.toContain('warp_staff');
   });
@@ -66,7 +66,7 @@ describe('shop (PLAN item 91)', () => {
     const units = freshUnits();
     expect(buyItem(units, [], 399, 'marth', 'iron_sword', itemById)).toBeNull();
     expect(buyItem(units, [], 99999, 'marth', 'rapier', itemById)).toBeNull();
-    expect(buyItem(units, [], 99999, 'marth', 'master_seal', itemById)).toBeNull();
+    expect(buyItem(units, [], 99999, 'marth', 'devil_axe', itemById)).toBeNull();
     expect(buyItem(units, [], 99999, 'nobody', 'iron_sword', itemById)).toBeNull();
   });
 

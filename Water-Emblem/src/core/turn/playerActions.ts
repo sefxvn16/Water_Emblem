@@ -6,7 +6,7 @@ import { executeCombat } from '../combat/calculator';
 import { resolveCombatConsequences, type CombatSoundCue } from '../combat/combatResolution';
 import { bossStartEvent, type DialogueTable, type GameEvent, type VillageState } from '../chapter/events';
 import { evaluateChapterOutcome, type ChapterObjective, type ChapterOutcome } from '../chapter/types';
-import { changeMountedState, getClassDefinition, promoteWithoutItem, useVulnerary } from '../class/classRules';
+import { changeMountedState, getClassDefinition, promoteWithMasterSeal, useVulnerary } from '../class/classRules';
 
 /**
  * Player actions as pure functions (PLAN item 55). Each one takes the board
@@ -117,11 +117,11 @@ export function useHealingItem(units: readonly ExtendedUnitState[], unitId: stri
   };
 }
 
-/** Itemless promotion to the chosen class (PLAN item 95). */
+/** Promotion to the chosen class, using up a Master Seal (PLAN item 224). */
 export function promotePlayerUnit(units: readonly ExtendedUnitState[], unitId: string, targetClassId: string): UnitChangeResult | null {
   const entry = units.find((u) => u.unit.id === unitId);
   if (!entry) return null;
-  const changed = promoteWithoutItem(entry, targetClassId);
+  const changed = promoteWithMasterSeal(entry, targetClassId);
   if (!changed) return null;
   return {
     units: replaceEntry(units, changed),

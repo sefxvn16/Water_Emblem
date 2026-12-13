@@ -41,15 +41,15 @@ describe('experience and growth', () => {
     expect(awardExperience(marth, 100, new SeededRNG(1)).entry).toBe(marth);
   });
 
-  it('combines sourced FE11 personal and class growths without double counting', () => {
+  it('combines the temporary FE12 personal and class growths (PLAN 224) without double counting', () => {
     const marth = chapter01Data.units.find(({ unit }) => unit.id === 'marth')!;
     expect(getEffectiveGrowthRates(marth)).toEqual(marth.growths);
     const promoted = { ...marth, unit: { ...marth.unit, classId: 'warlord' } };
-    expect(getEffectiveGrowthRates(promoted)).toMatchObject({ hp: 80, str: 50, skill: 45, spd: 40, def: 30 });
+    expect(getEffectiveGrowthRates(promoted)).toMatchObject({ hp: 90, str: 60, skill: 70, spd: 55, def: 40 });
     const dismounted = { ...promoted, unit: { ...promoted.unit, classId: 'lord', mountedClassId: 'warlord' } };
     expect(getEffectiveGrowthRates(dismounted)).toEqual(getEffectiveGrowthRates(promoted));
     const navarre = { ...marth, unit: { ...marth.unit, id: 'navarre', classId: 'mercenary' } };
-    expect(getEffectiveGrowthRates(navarre)).toMatchObject({ hp: 100, str: 40, mag: 0, skill: 45, spd: 45, lck: 40, def: 10, res: 0 });
+    expect(getEffectiveGrowthRates(navarre)).toMatchObject({ hp: 90, str: 45, mag: 0, skill: 50, spd: 70, lck: 70, def: 20, res: 5 });
   });
 
   it('recreates every sourced player growth rate at the starting class', () => {
@@ -65,6 +65,7 @@ describe('experience and growth', () => {
       checked += 1;
     }
     // PLAN item 157: Tiki and Xane gained FE11 personal growths (17 -> 19).
-    expect(checked).toBe(19);
+    // PLAN item 224: Feena gained temporary FE12 personal growths (19 -> 20).
+    expect(checked).toBe(20);
   });
 });
