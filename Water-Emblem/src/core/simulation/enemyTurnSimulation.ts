@@ -134,7 +134,7 @@ export function executeSingleEnemyAction(
   let workingUnits: ExtendedUnitState[] = currentUnits.map((entry) => ({
     ...entry, unit: { ...entry.unit }, stats: { ...entry.stats },
   }));
-  const statsMap = new Map(workingUnits.map((u) => [u.unit.id, statsWithHeld(u.stats, u.inventory)]));
+  const statsMap = new Map(workingUnits.map((u) => [u.unit.id, statsWithHeld(u.stats, u.inventory, u.weapon)]));
   const weaponsMap = new Map(workingUnits.map((u) => [u.unit.id, u.weapon]));
 
   let workingVillageStates = { ...context.villageStates };

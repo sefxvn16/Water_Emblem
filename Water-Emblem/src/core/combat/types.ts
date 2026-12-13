@@ -21,6 +21,8 @@ export interface ItemDefinition {
   /** Item role declared in data/items.json (PLAN item 134): healing consumable, door key, or the lord's chest key. */
   readonly itemRole?: 'healing' | 'masterKey' | 'lordChestKey' | 'heldStatBonus';
   /** FE12 Star Shards / Starsphere: stat bonus while carried, not capped (PLAN 224). */
+  /** FE12 Dragonstone: stats added while the stone is equipped, in battle only. */
+  readonly stoneBonus?: Partial<Record<'str' | 'mag' | 'skill' | 'spd' | 'lck' | 'def' | 'res', number>>;
   readonly heldStatBonus?: Partial<Record<'str' | 'mag' | 'skill' | 'spd' | 'lck' | 'def' | 'res', number>>;
   /** Shop price in gold (PLAN item 91; FE11 values in data/items.json). */
   readonly price?: number;

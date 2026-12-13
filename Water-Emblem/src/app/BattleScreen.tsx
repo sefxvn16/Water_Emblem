@@ -7,7 +7,7 @@ import { CompactForecastWindow, ForecastAttackButton } from '../ui/CompactForeca
 import { ActionMenuWindow } from '../ui/ActionMenuWindow';
 import { WeaponPickerWindow } from '../ui/WeaponPickerWindow';
 import { ForecastWeaponRow } from '../ui/ForecastWeaponRow';
-import { canTransform } from '../core/combat/transform';
+import { canTransform, TRANSFORM_MODE } from '../core/combat/transform';
 import { getStaffTargets, getUsableStaves, isHealStaff, isWarpStaff } from '../core/combat/staff';
 import { ITEM_BY_ID, HUD_CLEAR } from './constants';
 import type { Game } from './types';
@@ -151,7 +151,7 @@ export function BattleScreen({ g }: { readonly g: Game }) {
           canArena,
           canEscape: chapterObjective.type === 'escape' && Boolean(pendingMovePos
             && (chapterObjective.escapeTiles ?? []).some((t) => t.x === pendingMovePos.x && t.y === pendingMovePos.y)),
-          canTransform: Boolean(selectedExtUnit && canTransform(selectedExtUnit)),
+          canTransform: TRANSFORM_MODE !== 'stone' && Boolean(selectedExtUnit && canTransform(selectedExtUnit)),
           danceTargetName: danceTarget?.unit.name ?? null,
           imitateTargetName: imitateTarget?.unit.name ?? null,
           staffOptions: selectedExtUnit

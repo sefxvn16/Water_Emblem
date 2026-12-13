@@ -58,6 +58,9 @@
     "Water-Emblem/src/app/useActionCore.ts",
     "Water-Emblem/src/core/combat/arena.ts",
     "Water-Emblem/src/core/simulation/enemyTurnSimulation.ts",
-    "Water-Emblem/tests/core/starShards.test.ts"
+    "Water-Emblem/tests/core/starShards.test.ts",
+    "Water-Emblem/data/chapters/test_chapter_01.json",
+    "Water-Emblem/src/core/combat/transform.ts",
+    "Water-Emblem/tests/core/dragonstone.test.ts"
   ]
 }

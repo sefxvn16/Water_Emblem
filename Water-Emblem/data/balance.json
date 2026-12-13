@@ -210,7 +210,9 @@
       "spd": 3,
       "str": 5
     },
-    "turns": 5
+    "turns": 5,
+    "mode": "stone",
+    "_modeNote": "'stone' = FE12 Dragonstones (bonuses only in battle while a stone is equipped). 'turns' = the old turn-based transform."
   },
   "imitate": {
     "turns": 5

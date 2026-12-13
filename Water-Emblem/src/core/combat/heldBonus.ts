@@ -28,13 +28,30 @@ export function heldStatBonus(inventory: readonly { readonly itemId: string }[])
   return total;
 }
 
-/** Stats used in combat: stored stats plus whatever the carried shards give. */
-export function statsWithHeld<T extends UnitCombatStats>(stats: T, inventory: readonly { readonly itemId: string }[]): T {
+/** FE12 caps Dragonstone Def/Res so they top out at 30 (SF dragonstones page). */
+const STONE_CAPPED: readonly BonusStat[] = ['def', 'res'];
+const STONE_CAP = 30;
+
+/**
+ * Stats used in combat: stored stats plus whatever the carried shards give,
+ * plus the equipped Dragonstone's bonus (FE12: a Manakete is a dragon only
+ * during battle, https://serenesforest.net/light-and-shadow/inventory/dragonstones/).
+ */
+export function statsWithHeld<T extends UnitCombatStats>(
+  stats: T,
+  inventory: readonly { readonly itemId: string }[],
+  weapon?: Pick<ItemDefinition, 'stoneBonus'> | null,
+): T {
   const bonus = heldStatBonus(inventory);
-  if (Object.keys(bonus).length === 0) return stats;
+  const stone = weapon?.stoneBonus;
+  if (Object.keys(bonus).length === 0 && !stone) return stats;
   const next: T = { ...stats };
   for (const [stat, value] of Object.entries(bonus) as [BonusStat, number][]) {
     next[stat] = next[stat] + value;
+  }
+  for (const [stat, value] of Object.entries(stone ?? {}) as [BonusStat, number][]) {
+    const raised = next[stat] + value;
+    next[stat] = STONE_CAPPED.includes(stat) ? Math.min(raised, Math.max(next[stat], STONE_CAP)) : raised;
   }
   return next;
 }

@@ -142,6 +142,8 @@ export function isWeaponUsable(unit: GridUnit, weapon: ItemDefinition): boolean 
   if (weapon.type === 'consumable') return false;
   const definition = getClassDefinition(unit.classId);
   if (definition && !definition.usableWeapons.includes(weapon.type)) return false;
+  // FE12: only Manaketes use Dragonstones, and Manaketes use nothing else (PLAN 224).
+  if (Boolean(weapon.stoneBonus) !== (definition?.canTransform === true)) return false;
   const ranks = ['E', 'D', 'C', 'B', 'A'];
   const held = unit.weaponRanks?.[weapon.type] ?? 'E';
   return ranks.indexOf(held) >= ranks.indexOf(weapon.requiredRank ?? 'E');

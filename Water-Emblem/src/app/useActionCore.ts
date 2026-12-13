@@ -73,10 +73,10 @@ export function useActionCore(g: GameStateApi & ChapterLoadingApi & BoardDerived
     const holds = (entry: ExtendedUnitState, itemId: string) => entry.inventory.some((i) => i.itemId === itemId);
     setCombatForecast(calculateCombatForecast(
       selectedExtUnit.unit,
-      statsWithHeld(selectedExtUnit.stats, selectedExtUnit.inventory),
+      statsWithHeld(selectedExtUnit.stats, selectedExtUnit.inventory, selectedExtUnit.weapon),
       attackWeapon ?? selectedExtUnit.weapon,
       target.unit,
-      statsWithHeld(target.stats, target.inventory),
+      statsWithHeld(target.stats, target.inventory, target.weapon),
       target.weapon,
       dist,
       defaultTerrainRegistry,

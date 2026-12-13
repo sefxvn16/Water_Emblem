@@ -55,6 +55,7 @@ export function applyCombatWeaponExp(
     const hits = result.events.filter(
       (event) => event.attackerId === entry.unit.id && event.isHit,
     ).length;
-    return hits > 0 ? gainWeaponExp(entry, side.weapon.type, WEX_PER_COMBAT) : entry;
+    // FE12: Dragonstones give WEx 0.
+    return hits > 0 && !side.weapon.stoneBonus ? gainWeaponExp(entry, side.weapon.type, WEX_PER_COMBAT) : entry;
   });
 }

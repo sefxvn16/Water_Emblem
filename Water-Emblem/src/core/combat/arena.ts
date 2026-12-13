@@ -146,7 +146,7 @@ export function runArenaFight(
     rounds = round + 1;
     const forecast = calculateCombatForecast(
       working.unit,
-      statsWithHeld(structuredClone(working.stats), working.inventory),
+      statsWithHeld(structuredClone(working.stats), working.inventory, working.weapon),
       working.weapon,
       opponent.unit,
       { ...opponent.stats, hp: opponentHp },

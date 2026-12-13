@@ -64,7 +64,7 @@ export const UnitInspectorWindow: React.FC<UnitInspectorWindowProps> = ({
   }, [onClose]);
 
   const units = allUnits.map((item) => item.unit);
-  const combat = calculateDisplayedCombatStats(u.unit, statsWithHeld(u.stats, u.inventory), u.weapon, terrainId, defaultTerrainRegistry, units);
+  const combat = calculateDisplayedCombatStats(u.unit, statsWithHeld(u.stats, u.inventory, u.weapon), u.weapon, terrainId, defaultTerrainRegistry, units);
   const hoveredTerrain = defaultTerrainRegistry.get(terrainId);
   const sup = u.unit.faction === 'player' ? calculateSupportBonus(u.unit, units) : null;
   const hasSupport = Boolean(sup && (sup.hit > 0 || sup.avoid > 0 || sup.crit > 0));

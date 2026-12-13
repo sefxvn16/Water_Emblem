@@ -1773,7 +1773,8 @@
         "res": -10
       },
       "canTransform": true,
-      "transformWeaponId": "dragon_breath"
+      "transformWeaponId": "dragon_breath",
+      "_fe12Note": "FE12: fights with a Dragonstone, transforming only during battle (PLAN 224). The old turn-based transform is switched off by balance.json transform.mode."
     },
     {
       "id": "chameleon",

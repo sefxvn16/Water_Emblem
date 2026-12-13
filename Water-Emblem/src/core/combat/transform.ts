@@ -24,6 +24,8 @@ import balanceConfig from '../../../data/balance.json' with { type: 'json' };
 export const TRANSFORM_TURNS: number = balanceConfig.transform.turns;
 export const TRANSFORM_LUCK_THRESHOLD: number = balanceConfig.transform.luckThreshold;
 export const TRANSFORM_COOLDOWN: number = balanceConfig.transform.cooldown;
+/** PLAN 224: 'stone' = FE12 Dragonstones; the turn-based transform below stays for 'turns'. */
+export const TRANSFORM_MODE: string = (balanceConfig.transform as { mode?: string }).mode ?? 'turns';
 export const IMITATE_TURNS: number = balanceConfig.imitate.turns;
 
 const TRANSFORM_BONUS: Partial<Record<keyof UnitCombatStats, number>> = balanceConfig.transform.statBonus;
