@@ -93,6 +93,11 @@ export const CompactForecastWindow: React.FC<CompactForecastWindowProps> = ({ fo
         data-testid="forecast-window"
         style={{
           ...GLASS_PANEL,
+          // The locked forecast tests (uiRedesign A1/A2) ask for the solid navy
+          // panel and white text, so the strip is not see-through like the menu.
+          background: 'rgb(12, 30, 91)',
+          border: '1.5px solid rgb(234, 179, 8)',
+          color: '#ffffff',
           position: 'fixed',
           top: 'calc(8px + env(safe-area-inset-top, 0px))',
           left: '50%',
@@ -109,7 +114,7 @@ export const CompactForecastWindow: React.FC<CompactForecastWindowProps> = ({ fo
             aria-label="Cancel"
             style={{
               width: '44px', height: '44px', flexShrink: 0, borderRadius: '22px', padding: 0,
-              border: '1px solid rgba(255,255,255,0.3)', background: 'rgba(12,30,91,0.8)', color: '#f1f5f9',
+              border: '1px solid rgba(255,255,255,0.3)', background: 'linear-gradient(rgb(30, 41, 59), rgb(30, 41, 59))', color: '#f1f5f9',
               fontSize: '18px', cursor: 'pointer', touchAction: 'manipulation',
             }}
           >
@@ -135,7 +140,7 @@ export const CompactForecastWindow: React.FC<CompactForecastWindowProps> = ({ fo
           bottom: `${HUD_EDGE + HUD_SIZE + 12}px`,
           zIndex: DS_Z.forecast + 1,
           width: '76px', height: '76px', borderRadius: '38px', padding: 0,
-          border: '2px solid #fde047', background: '#eab308', color: '#111827',
+          border: '2px solid #fde047', background: 'linear-gradient(rgb(250, 204, 21), rgb(234, 179, 8))', color: '#111827',
           fontSize: '14px', fontWeight: 800, cursor: 'pointer', touchAction: 'manipulation',
           boxShadow: '0 6px 18px rgba(0,0,0,0.5)',
         }}
