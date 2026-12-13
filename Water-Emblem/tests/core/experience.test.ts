@@ -6,10 +6,10 @@ import charactersJson from '../../data/characters.json';
 import { getClassDefinition } from '../../src/core/class/classRules';
 
 describe('experience and growth', () => {
-  it('grants one EXP for a missed or zero damage combat and no EXP after death', () => {
+  it('grants no EXP for a missed or zero damage combat (FE12) and no EXP after death', () => {
     const marth = chapter01Data.units.find(({ unit }) => unit.id === 'marth')!;
     const gazzak = chapter01Data.units.find(({ unit }) => unit.id === 'gazzak')!;
-    expect(calculateCombatExp(marth, gazzak, false, false)).toBe(1);
+    expect(calculateCombatExp(marth, gazzak, false, false)).toBe(0); // FE12: no EXP without damage (PLAN 224)
     expect(calculateCombatExp(marth, gazzak, true, true))
       .toBeGreaterThan(calculateCombatExp(marth, { ...gazzak, isBoss: false }, true, true));
     const dead = structuredClone(marth);

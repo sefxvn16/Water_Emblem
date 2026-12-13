@@ -10,6 +10,14 @@ import { getUsableWeapons } from './equip';
 import { STAFF_WEX_BY_RANK, gainWeaponExp } from './weaponExp';
 import balanceConfig from '../../../data/balance.json' with { type: 'json' };
 
+/** FE12 staff level bonus to healing: C +1, B +2, A +3 (PLAN item 224). */
+export function staffRankHealBonus(user: ExtendedUnitState): number {
+  const rank = user.unit.weaponRanks?.staff;
+  const table = balanceConfig.staffHealRankBonus as Readonly<Record<string, number | string>>;
+  const bonus = rank ? table[rank] : undefined;
+  return typeof bonus === 'number' ? bonus : 0;
+}
+
 /**
  * Staff use (PLAN item 89, C10; rules in Game_Design/battle.md
  * "Dùng trượng"): healing staves (Heal/Mend in current data) restore
@@ -192,7 +200,8 @@ export function applyStaffUse(
 
   const healAmount = (staff.healBase ?? 0)
     + Math.floor(user.stats.mag / (staff.healMagDivisor ?? 1))
-    + getHealBonus(skillIdsOf(user));
+    + getHealBonus(skillIdsOf(user))
+    + staffRankHealBonus(user);
   const healed = Math.min(healAmount, target.stats.maxHp - target.stats.hp);
 
   const staffIndex = user.inventory.findIndex((item) => item.itemId === staffId);

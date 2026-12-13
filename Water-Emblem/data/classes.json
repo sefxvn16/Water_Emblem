@@ -844,7 +844,6 @@
       "tier": "promoted",
       "promotions": [],
       "sourceClass": "FE11 Swordmaster",
-      "hitBonus": 10,
       "growths": {
         "hp": 40,
         "str": 10,

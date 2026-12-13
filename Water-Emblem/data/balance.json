@@ -120,7 +120,7 @@
   "effectiveMultipliesOnlyMight": true,
   "doubleAttackSpeedThreshold": 4,
   "critMultiplier": 3,
-  "rngMode": "2RN",
+  "rngMode": "1RN",
   "aiWeights": {
     "counterDamagePenalty": 1,
     "damageMultiplier": 2,
@@ -141,17 +141,25 @@
   },
   "promotionLevel": 10,
   "experience": {
-    "bossKillBonus": 40,
     "expPerLevel": 100,
-    "killExpBase": 20,
-    "killExpLevelMultiplier": 3,
     "maxExp": 100,
     "maxLevel": 20,
-    "minExp": 1,
-    "noDamageExp": 1,
-    "promotedLevelOffset": 20,
+    "_source": "FE12 (New Mystery of the Emblem) và FE11 (Shadow Dragon), https://fireemblemwiki.org/wiki/Experience. Không giết: FE12. Giết: FE12 không ghi nên theo FE11. PLAN 224.",
+    "promotedLevelOffset": 15,
+    "noDamageExp": 0,
     "roundExpBase": 31,
-    "roundExpDivisor": 3
+    "roundExpBaseBelow": 33,
+    "roundExpDivisor": 3,
+    "dragonRoundDivisor": 5,
+    "killExpBase": 30,
+    "killExpLowBase": 37,
+    "killExpLevelMultiplier": 3.33,
+    "killExpFloorTrigger": 15,
+    "killExpFloorBase": 54,
+    "killExpFloorDivisor": 3,
+    "killExpMin": 8,
+    "bossKillBonus": 20,
+    "minExp": 1
   },
   "weaponExp": {
     "staffWexByRank": {
@@ -247,5 +255,12 @@
   },
   "reinforcementSearchRadius": 2,
   "skillsEnabled": false,
-  "_skillsNote": "PLAN 224, chủ dự án 2026-12-13: bỏ kỹ năng cho mọi quân như FE12 (FE12 không có hệ kỹ năng). Dữ liệu kỹ năng giữ trong skills.json; đặt true để bật lại."
+  "_skillsNote": "PLAN 224, chủ dự án 2026-12-13: bỏ kỹ năng cho mọi quân như FE12 (FE12 không có hệ kỹ năng). Dữ liệu kỹ năng giữ trong skills.json; đặt true để bật lại.",
+  "_rngNote": "FE11 và FE12 dùng 1 số ngẫu nhiên cho trúng (https://fireemblemwiki.org/wiki/True_hit). PLAN 224.",
+  "staffHealRankBonus": {
+    "C": 1,
+    "B": 2,
+    "A": 3,
+    "_source": "FE12: hồi máu +1/+2/+3 ở rank gậy C/B/A, https://fireemblemwiki.org/wiki/Weapon_level. PLAN 224."
+  }
 }

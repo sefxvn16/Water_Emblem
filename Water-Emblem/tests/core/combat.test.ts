@@ -161,7 +161,7 @@ describe('Hệ thống Chiến đấu & Tính toán Sát thương (Battle Engine
     expect(enemyStats.hp).toBe(20);
   });
 
-  it('uses FE11 class Hit/Crit bonuses in both forecast and displayed stats', () => {
+  it('uses FE12 class Hit/Crit bonuses in both forecast and displayed stats', () => {
     const attacker: GridUnit = { id: 'archer', name: 'Archer', faction: 'player', position: { x: 0, y: 0 }, mov: 7, moveType: 'foot', weaponRanks: { bow: 'E' } };
     const defender: GridUnit = { id: 'target', name: 'Target', faction: 'enemy', position: { x: 2, y: 0 }, mov: 5, moveType: 'foot' };
     const stats: UnitCombatStats = { hp: 20, maxHp: 20, str: 5, mag: 0, skill: 8, spd: 7, lck: 2, def: 5, res: 0 };
@@ -181,7 +181,7 @@ describe('Hệ thống Chiến đấu & Tính toán Sát thương (Battle Engine
     const testSword = { ...ironSword, hit: 50 };
     const swordBaseline = calculateCombatForecast(attacker, stats, testSword, swordTarget, targetStats, undefined, 1, terrains, 'plains', 'plains');
     const swordForecast = calculateCombatForecast(sword, stats, testSword, swordTarget, targetStats, undefined, 1, terrains, 'plains', 'plains');
-    expect(swordForecast.attacker.hitRate - swordBaseline.attacker.hitRate).toBe(10);
+    expect(swordForecast.attacker.hitRate - swordBaseline.attacker.hitRate).toBe(0); // FE12: only Snipers get a class Hit bonus; the +10 was FE11's (PLAN 224)
 
     const axe: GridUnit = { ...attacker, classId: 'berserker', weaponRanks: { axe: 'E' } };
     const axeBaseline = calculateCombatForecast(attacker, stats, ironAxe, swordTarget, targetStats, undefined, 1, terrains, 'plains', 'plains');
