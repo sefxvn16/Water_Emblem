@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { SEED, recordOn, saveRecording } from './recorder';
-import { closeSettings, dismissRewardPopup, expectPlayerPhase, expectTurnNumber, openSettings } from '../../tests/browser/settingsMenu';
+import { dismissRewardPopup, expectPlayerPhase, expectTurnNumber } from '../../tests/browser/settingsMenu';
 test.beforeEach(async ({ page }) => { await recordOn(page); });
 test.afterEach(async ({ page }, info) => { await saveRecording(page, info, 'chapter1'); });
 import mapJson from '../../data/maps/chapter_01_talys.json' with { type: 'json' };
@@ -92,7 +92,7 @@ async function confirmAttack(page: Page, target: Position): Promise<void> {
 
   const opened = await forecast.waitFor({ state: 'visible', timeout: 2000 }).then(() => true).catch(() => false);
   if (!opened) {
-    const attackBtn = page.getByRole('button', { name: /(?:Attack|Tấn công)/i });
+    const attackBtn = page.getByRole('button', { name: /(?:Attack|Tấn công)/i }).first();
     if ((await attackBtn.count()) > 0 && (await attackBtn.isVisible())) {
       await attackBtn.click();
       await page.getByText(`${target.x},${target.y}`, { exact: true }).dispatchEvent('click');
@@ -103,7 +103,8 @@ async function confirmAttack(page: Page, target: Position): Promise<void> {
     }
     await forecast.waitFor({ state: 'visible', timeout: 6000 });
   }
-  await forecast.getByRole('button', { name: /(?:Attack|Tấn công)/i }).click();
+  // PLAN 222: the Attack button sits at the end of the weapon row, outside the forecast strip.
+  await page.getByTestId('forecast-attack').click();
 }
 
 test('Chapter 1 can be played from opening to seize and Chapter 2 preparation', async ({ page }) => {
@@ -113,9 +114,7 @@ test('Chapter 1 can be played from opening to seize and Chapter 2 preparation', 
   if (await resumeBtn.isVisible()) await resumeBtn.click();
   await expect(page.getByText(/save Talys Castle|cứu lấy thành Talys/i).first()).toBeVisible();
   await page.getByRole('button', { name: /(?:Start Battle|Vào trận đánh)/i }).click();
-  await openSettings(page);
-  await page.getByRole('button', { name: /2D Grid/ }).click();
-  await closeSettings(page);
+  // 2D is the only view since PLAN item 223; no Settings toggle any more.
   const tile = (position: Position) => page.getByText(`${position.x},${position.y}`, { exact: true }).dispatchEvent('click');
   const order = ['draug', 'jagen', 'gordin', 'cain', 'abel', 'caeda', 'marth'];
 

@@ -105,7 +105,7 @@ async function confirmAttack(page: Page, target: Position): Promise<void> {
     }
   }
   if (!opened) {
-    const attackBtn = page.getByRole('button', { name: /(?:Attack|Tấn công)/i });
+    const attackBtn = page.getByRole('button', { name: /(?:Attack|Tấn công)/i }).first();
     const attackVisible = (await attackBtn.count()) > 0 && (await attackBtn.isVisible());
     console.log(`[confirmAttack] attackVisible: ${attackVisible}`);
     if (attackVisible) {
@@ -123,7 +123,8 @@ async function confirmAttack(page: Page, target: Position): Promise<void> {
     await forecast.waitFor({ state: 'visible', timeout: 6000 });
   }
   console.log(`[confirmAttack] clicking confirm attack button in forecast`);
-  await forecast.getByRole('button', { name: /(?:Attack|Tấn công)/i }).click();
+  // PLAN 222: the Attack button sits at the end of the weapon row, outside the forecast strip.
+  await page.getByTestId('forecast-attack').click();
   console.log(`[confirmAttack] done`);
 }
 
@@ -140,9 +141,7 @@ test('Chapter 3 can be played from opening, recruit Navarre, defeat Hyman, and s
   await expect(page.getByRole('heading', { name: /Chapter 3: The Devil Mountain/i })).toBeVisible();
 
   await page.getByRole('button', { name: /(?:Start Battle|Vào trận đánh)/i }).click();
-  await openSettings(page);
-  await page.getByRole('button', { name: /2D Grid/ }).click();
-  await closeSettings(page);
+  // 2D is the only view since PLAN item 223; no Settings toggle any more.
   const tile = (position: Position) => page.getByText(`${position.x},${position.y}`, { exact: true }).dispatchEvent('click');
 
   const order = [
