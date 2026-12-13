@@ -15,6 +15,20 @@ export function isFastAnimation(): boolean {
   return /HeadlessChrome|Playwright/i.test(ua);
 }
 
+/**
+ * Skip button during the enemy phase (PLAN 224, FE12 QoL): while set, the
+ * remaining walks and waits of this phase play instantly.
+ */
+let skipPlayback = false;
+
+export function setSkipPlayback(skip: boolean): void {
+  skipPlayback = skip;
+}
+
+export function isSkippingPlayback(): boolean {
+  return skipPlayback;
+}
+
 /** Animation speed setting (PLAN item 117): normal 65ms/step, fast 25ms, off = instant. */
 export type AnimationSpeed = 'normal' | 'fast' | 'off';
 
@@ -45,7 +59,7 @@ export function runMovementAnimation(
     return () => {};
   }
 
-  if (isFastAnimation() || animationSpeed === 'off') {
+  if (isFastAnimation() || skipPlayback || animationSpeed === 'off') {
     const last = path[path.length - 1];
     if (last) onStep(last, path.length - 1);
     onComplete();

@@ -102,6 +102,15 @@ export function useGameState() {
   // (the player presses End Turn manually). PLAN item 162: the
   // Normal/Fast/Off animation-speed buttons were removed from Settings
   // (self-added, never requested); animation runs at the fixed default.
+  // PLAN 224 (FE12 QoL): the combined enemy Danger Area can be hidden; an
+  // inspected enemy still shows its own range. Persisted locally, default on.
+  const [showDangerArea, setShowDangerArea] = useState<boolean>(() => {
+    const saved = typeof localStorage !== 'undefined' ? localStorage.getItem('water-emblem-danger-area') : null;
+    return saved !== 'off';
+  });
+  useEffect(() => {
+    try { localStorage.setItem('water-emblem-danger-area', showDangerArea ? 'on' : 'off'); } catch { /* storage unavailable */ }
+  }, [showDangerArea]);
   const [autoEndTurn, setAutoEndTurnState] = useState<boolean>(() => {
     const saved = typeof localStorage !== 'undefined' ? localStorage.getItem('water-emblem-auto-end-turn') : null;
     return saved === 'on';
@@ -180,7 +189,7 @@ export function useGameState() {
     setShopOpen, arenaOpen, setArenaOpen, arenaTier, setArenaTier, arenaOpponent, setArenaOpponent,
     arenaOutcome, setArenaOutcome, prepConvoyUnitId, setPrepConvoyUnitId, prepTrade, setPrepTrade,
     staffTargeting, setStaffTargeting, warpTargeting, setWarpTargeting, difficulty, setDifficulty,
-    autoEndTurn, setAutoEndTurnState, combatLog, setCombatLog, popupQueue, setPopupQueue,
+    autoEndTurn, setAutoEndTurnState, showDangerArea, setShowDangerArea, combatLog, setCombatLog, popupQueue, setPopupQueue,
     popupQueueRef, popupIdRef, isProcessingAI, setIsProcessingAI, gold, setGold, villageStates,
     setVillageStates, chestStates, setChestStates, doorStates, setDoorStates, spawnedReinforcements,
     setSpawnedReinforcements, activeVillageDialogue, setActiveVillageDialogue, activeScreen,

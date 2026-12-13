@@ -25,6 +25,9 @@ interface BattleSettingsMenuProps {
       ends automatically once every unit has acted. */
   autoEndTurn: boolean;
   onAutoEndTurn: (enabled: boolean) => void;
+  /** PLAN 224: show the combined enemy Danger Area on the map. */
+  showDangerArea: boolean;
+  onShowDangerArea: (enabled: boolean) => void;
   onToggleMute: () => void;
   /** Primary battle action shown left of the gear in the top-right cluster (End Turn). */
   leading?: React.ReactNode;
@@ -287,6 +290,18 @@ export const BattleSettingsMenu: React.FC<BattleSettingsMenuProps> = (props) => 
                   On
                 </button>
                 <button onClick={() => props.onAutoEndTurn(false)} style={{ ...viewButtonStyle(!props.autoEndTurn), minHeight: 44, minWidth: 44, padding: '6px 14px' }}>
+                  Off
+                </button>
+              </div>
+            </div>
+            {/* Danger Area (PLAN 224, FE12 QoL). */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minHeight: 44, padding: '0 4px' }}>
+              <span style={{ fontSize: '13px', fontWeight: 'bold', color: '#e2e8f0', flex: 1 }}>⚠️ Danger Area</span>
+              <div style={{ display: 'flex', backgroundColor: DS_COLORS.navyDark, borderRadius: DS_RADII.medium, padding: '2px', border: `1px solid ${DS_COLORS.secondaryBorder}` }} role="group" aria-label="Danger Area">
+                <button onClick={() => props.onShowDangerArea(true)} style={{ ...viewButtonStyle(props.showDangerArea), minHeight: 44, minWidth: 44, padding: '6px 14px' }}>
+                  On
+                </button>
+                <button onClick={() => props.onShowDangerArea(false)} style={{ ...viewButtonStyle(!props.showDangerArea), minHeight: 44, minWidth: 44, padding: '6px 14px' }}>
                   Off
                 </button>
               </div>

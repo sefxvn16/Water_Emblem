@@ -12,13 +12,15 @@ import { getStaffTargets, getWarpDestinations } from '../core/combat/staff';
 import { ITEM_BY_ID } from './constants';
 import type { GameStateApi, ChapterLoadingApi } from './types';
 
+const NO_KEYS: ReadonlySet<string> = new Set<string>();
+
 // PLAN item 57: part of the battle screen state and handlers, moved out of App.tsx unchanged.
 export function useBoardDerived(g: GameStateApi & ChapterLoadingApi) {
   const {
     chestStates, combatForecast, convoy, currentChapter, currentChapterId, doorStates,
     extendedUnits, gold, hoveredTile, hoveredUnitSummary, inspectedTile, mapData, pendingMovePos,
     pinnedUnitId, selectedEnemyPos, staffTargeting, tradeTargeting, turnManager, turnState,
-    villageStates, warpTargeting,
+    villageStates, warpTargeting, showDangerArea,
   } = g;
 
   const selectedUnit = turnManager.getSelectedUnit();
@@ -64,7 +66,7 @@ export function useBoardDerived(g: GameStateApi & ChapterLoadingApi) {
     return new Set(Array.from(range.keys()));
   }, [inspectedEnemy, selectedExtUnit, threatContext]);
   const displayReachableKeys = (selectedExtUnit ? reachableKeys : enemyReachableKeys) ?? new Set<string>();
-  const displayDangerZoneKeys = inspectedThreatKeys ?? combinedDangerZoneKeys;
+  const displayDangerZoneKeys = inspectedThreatKeys ?? (showDangerArea ? combinedDangerZoneKeys : NO_KEYS);
   // Danh sách các mục tiêu có thể tấn công từ vị trí hiện tại
   // PLAN items 141 & 142: bao gồm cả trường hợp quân chưa di chuyển (đứng tại chỗ).
   const attackableTargets = useMemo(() => {

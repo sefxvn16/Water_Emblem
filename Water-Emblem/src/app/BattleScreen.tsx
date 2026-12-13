@@ -8,6 +8,7 @@ import { ActionMenuWindow } from '../ui/ActionMenuWindow';
 import { WeaponPickerWindow } from '../ui/WeaponPickerWindow';
 import { ForecastWeaponRow } from '../ui/ForecastWeaponRow';
 import { canTransform, TRANSFORM_MODE } from '../core/combat/transform';
+import { setSkipPlayback } from '../renderer/movementAnimation';
 import { getStaffTargets, getUsableStaves, isHealStaff, isWarpStaff } from '../core/combat/staff';
 import { ITEM_BY_ID, HUD_CLEAR } from './constants';
 import type { Game } from './types';
@@ -16,7 +17,7 @@ import type { Game } from './types';
 export function BattleScreen({ g }: { readonly g: Game }) {
   const {
     activeMovingUnit, activeScreen, activeVillageDialogue, arenaOpen,
-    attackTargeting, attackableTargets, autoEndTurn, boardView, canArena, canShop, canStorage,
+    attackTargeting, attackableTargets, autoEndTurn, showDangerArea, setShowDangerArea, setPopupQueue, boardView, canArena, canShop, canStorage,
     chapterObjective, chapterOutcome, combatForecast, currentChapter,
     currentChapterId, currentChestAtPendingPos, currentVillageAtPendingPos, danceTarget,
     doorAtPendingPos, extendedUnits, getUnitDisplay, gold, handleAttack, handleCancelMove,
@@ -73,6 +74,8 @@ export function BattleScreen({ g }: { readonly g: Game }) {
         onLoad={() => handleLoad()}
         autoEndTurn={autoEndTurn}
         onAutoEndTurn={setAutoEndTurnState}
+        showDangerArea={showDangerArea}
+        onShowDangerArea={setShowDangerArea}
         onToggleMute={handleToggleMute}
         leading={turnState.activePhase === 'player_phase' && combatForecast === null && (
           <button
@@ -89,6 +92,26 @@ export function BattleScreen({ g }: { readonly g: Game }) {
           </button>
         )}
       />
+
+      {isProcessingAI && (
+        // PLAN 224 (FE12 QoL): Skip plays the rest of the enemy phase instantly.
+        <button
+          data-testid="skip-enemy-phase"
+          aria-label="Skip"
+          title="Skip"
+          onClick={() => {
+            setSkipPlayback(true);
+            setPopupQueue([]);
+          }}
+          style={{
+            position: 'fixed', right: '16px', bottom: '16px', zIndex: 60, width: `${HUD_SIZE}px`, height: `${HUD_SIZE}px`,
+            borderRadius: '8px', backgroundColor: 'rgba(15,23,42,0.92)', border: '1px solid #60a5fa', color: '#fff',
+            fontSize: '20px', cursor: 'pointer', boxShadow: '0 2px 8px rgba(0,0,0,0.5)',
+          }}
+        >
+          ⏩
+        </button>
+      )}
 
       {combatForecast && selectedExtUnit && selectedTarget && !activeMovingUnit && (
         <CompactForecastWindow

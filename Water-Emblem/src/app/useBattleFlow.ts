@@ -6,7 +6,7 @@ import { Position } from '../core/grid/types';
 import { showTiles } from './battleCamera';
 import { type ItemDefinition } from '../core/combat/types';
 import { defaultRNG } from '../core/combat/rng';
-import { isFastAnimation, runMovementAnimation } from '../renderer/movementAnimation';
+import { isFastAnimation, isSkippingPlayback, runMovementAnimation, setSkipPlayback } from '../renderer/movementAnimation';
 import { runEnemyPhase } from '../core/turn/enemyPhase';
 import { eventLogLines } from '../ui/eventLog';
 import { saveGameState, loadGameState, type GameSnapshot, type SaveGameData } from '../storage/saveLoad';
@@ -54,11 +54,13 @@ export function useBattleFlow(g: GameStateApi & ChapterLoadingApi & BoardDerived
   // order and decisions are unchanged.
   const runAITurn = async () => {
     setIsProcessingAI(true);
-    const fastPlayback = isFastAnimation();
-    const sleep = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, fastPlayback ? 0 : ms));
+    setSkipPlayback(false);
+    // PLAN 224: the Skip button can switch playback to instant mid-phase.
+    const fast = () => isFastAnimation() || isSkippingPlayback();
+    const sleep = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, fast() ? 0 : ms));
     // PLAN item 222: the camera goes to each acting enemy, follows its walk
     // and keeps the attacker and its target on screen.
-    const showOnScreen = (positions: readonly Position[]) => showTiles(positions, { smooth: !fastPlayback });
+    const showOnScreen = (positions: readonly Position[]) => showTiles(positions, { smooth: !fast() });
     // PLAN item 54: the whole enemy phase is resolved by the core first; this
     // function only plays it back (walk, popup, sounds, log) step by step.
     const phase = runEnemyPhase(extendedUnits, {
@@ -92,7 +94,7 @@ export function useBattleFlow(g: GameStateApi & ChapterLoadingApi & BoardDerived
         await new Promise<void>((resolve) => {
           runMovementAnimation(path, enemy.unit.moveType, soundManager, (pos) => {
             setActiveMovingUnit({ unitId: enemy.unit.id, pos });
-            void showTiles([pos], { smooth: !fastPlayback, settleMs: 0 });
+            void showTiles([pos], { smooth: !fast(), settleMs: 0 });
           }, () => {
             setExtendedUnits(withPosition(board, enemy.unit.id, dest));
             setActiveMovingUnit(null);
@@ -122,7 +124,7 @@ export function useBattleFlow(g: GameStateApi & ChapterLoadingApi & BoardDerived
           setPopupQueue((queue) => [...queue, popup]);
           // PLAN item 140: hold the phase on this combat's popup until it
           // is dismissed (click or the 2.5s auto-dismiss), FE-style.
-          while (!fastPlayback && popupQueueRef.current.some((entry) => entry.id === popup.id)) {
+          while (!fast() && popupQueueRef.current.some((entry) => entry.id === popup.id)) {
             await sleep(100);
           }
           await sleep(150);
@@ -162,6 +164,7 @@ export function useBattleFlow(g: GameStateApi & ChapterLoadingApi & BoardDerived
     }
     turnManager.replaceUnits(phase.units.map(({ unit }) => unit));
     setExtendedUnits(phase.units);
+    setSkipPlayback(false);
     setIsProcessingAI(false);
     syncState();
   };
