@@ -44,6 +44,7 @@
     "Water-Emblem/tests/browser/fixtures/chapter3.replay.json",
     "Water-Emblem/tests/browser/inspectorJ2.spec.ts",
     "Water-Emblem/tests/browser/saveSlots.spec.ts",
+    "Water-Emblem/tests/browser/tileCoords.spec.ts",
     "Water-Emblem/tests/browser/uiRedesign.spec.ts",
     "Water-Emblem/tests/core/actionMenuOrderAndDirectAttack.test.ts",
     "Water-Emblem/tests/core/no3d.test.ts",

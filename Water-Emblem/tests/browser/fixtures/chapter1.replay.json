@@ -12,10 +12,6 @@
    "name": "⚔️ Start Battle"
   },
   {
-   "kind": "button",
-   "name": "🗺️ 2D Grid"
-  },
-  {
    "kind": "tile",
    "testId": "tile-22-3"
   },
