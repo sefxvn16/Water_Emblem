@@ -4,8 +4,11 @@
 // a big Attack button above the bottom-right HUD and the weapon row on the
 // bottom edge. The large portraits and the level badge of the desktop
 // forecast are left out so the map around both units stays visible.
+// Owner follow-up 2026-12-13: big bold numbers with small muted labels,
+// ▲/▼ for weapon-triangle advantage, KO and No counter tags.
 import React from 'react';
-import type { CombatForecast, CombatSideForecast } from '../core/combat/types';
+import type { CombatForecast, CombatSideForecast, ItemDefinition } from '../core/combat/types';
+import { getWeaponTriangleModifier } from '../core/combat/calculator';
 import type { ExtendedUnitState } from '../core/data/chapterData';
 import { DS_Z } from './designSystem';
 import { getItemIcon } from './itemIcon';
@@ -51,35 +54,85 @@ const HpBar: React.FC<{ now: number; after: number; max: number; color: string; 
   );
 };
 
+/**
+ * Weapon-triangle edge of one weapon against the other (PLAN item 220):
+ * 1 = advantage, -1 = disadvantage, 0 = neutral or no weapon. It follows the
+ * same triangle table the damage maths uses.
+ */
+export function triangleEdge(weapon?: ItemDefinition, opponent?: ItemDefinition): -1 | 0 | 1 {
+  if (!weapon || !opponent) return 0;
+  const hit = getWeaponTriangleModifier(weapon.type, opponent.type).hit;
+  return hit > 0 ? 1 : hit < 0 ? -1 : 0;
+}
+
+const Edge: React.FC<{ edge: -1 | 0 | 1 }> = ({ edge }) => {
+  if (edge === 0) return null;
+  const up = edge > 0;
+  return (
+    <span
+      data-testid={up ? 'forecast-edge-up' : 'forecast-edge-down'}
+      aria-label={up ? 'Weapon advantage' : 'Weapon disadvantage'}
+      title={up ? 'Weapon advantage' : 'Weapon disadvantage'}
+      style={{ color: up ? '#4ade80' : '#f87171', fontSize: '13px', fontWeight: 800, flexShrink: 0 }}
+    >
+      {up ? '▲' : '▼'}
+    </span>
+  );
+};
+
+const Tag: React.FC<{ text: string; testId: string; tone: 'red' | 'grey' }> = ({ text, testId, tone }) => (
+  <span
+    data-testid={testId}
+    style={{
+      padding: '1px 6px', borderRadius: '6px', fontSize: '10px', fontWeight: 800, letterSpacing: '0.04em',
+      background: tone === 'red' ? '#dc2626' : 'rgba(255,255,255,0.18)', color: '#ffffff', flexShrink: 0,
+    }}
+  >
+    {text}
+  </span>
+);
+
+const LABEL: React.CSSProperties = { fontSize: '10px', color: '#94a3b8', fontWeight: 600, marginRight: '3px' };
+const NUMBER: React.CSSProperties = { fontSize: '15px', fontWeight: 800 };
+
 const Side: React.FC<{
   unit: ExtendedUnitState;
   side: CombatSideForecast;
+  edge: -1 | 0 | 1;
   hpAfter: number;
   strikes: boolean;
+  noCounter: boolean;
   color: string;
   align: 'left' | 'right';
-}> = ({ unit, side, hpAfter, strikes, color, align }) => {
+}> = ({ unit, side, edge, hpAfter, strikes, noCounter, color, align }) => {
   const weapon = side.weapon ?? unit.weapon;
   const icon = weapon ? getItemIcon(weapon.id, weapon.type) : '';
   const hp = unit.stats.hp;
   const justify = align === 'left' ? 'flex-start' : 'flex-end';
+  const row = align === 'left' ? 'row' : 'row-reverse';
   return (
     <div data-testid={`forecast-side-${align === 'left' ? 'attacker' : 'defender'}`} style={{ flex: 1, minWidth: 0, textAlign: align, display: 'flex', flexDirection: 'column', gap: '3px' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', justifyContent: justify, flexDirection: align === 'left' ? 'row' : 'row-reverse' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '5px', justifyContent: justify, flexDirection: row }}>
         {icon && <img src={icon} alt="" style={{ width: '18px', height: '18px', imageRendering: 'pixelated', flexShrink: 0 }} />}
-        <span style={{ fontSize: '13px', fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+        <span style={{ fontSize: '13px', fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0 }}>
           {unit.unit.name}
           <span style={{ fontWeight: 400, color: '#cbd5e1', fontSize: '11px' }}>{` ${weapon?.name ?? 'Unarmed'}`}</span>
         </span>
+        <Edge edge={edge} />
       </div>
-      <div style={{ fontSize: '12px' }}>
-        {`HP: ${hp} → `}<strong style={{ color: hpAfter === 0 ? '#fecaca' : hpAfter < hp ? '#fde047' : '#ffffff' }}>{hpAfter}</strong>
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: '5px', justifyContent: justify, flexDirection: row }}>
+        <span>
+          <span style={{ fontSize: '11px', color: '#cbd5e1' }}>{`HP: ${hp} → `}</span>
+          <strong style={{ ...NUMBER, fontSize: '16px', color: hpAfter === 0 ? '#fca5a5' : hpAfter < hp ? '#fde047' : '#ffffff' }}>{hpAfter}</strong>
+        </span>
+        {hpAfter === 0 && <Tag text="KO" testId="forecast-ko" tone="red" />}
+        {noCounter && <Tag text="No counter" testId="forecast-no-counter" tone="grey" />}
       </div>
       <HpBar now={hp} after={hpAfter} max={unit.stats.maxHp} color={color} flip={align === 'right'} />
-      <div style={{ display: 'flex', gap: '10px', fontSize: '12px', justifyContent: justify }}>
-        <span>Dmg <strong>{strikes ? side.damage : '–'}</strong>{strikes && side.attackCount > 1 && <strong style={{ color: '#fde047' }}>{` ×${side.attackCount}`}</strong>}</span>
-        <span>Hit <strong>{strikes ? `${side.hitRate}%` : '–'}</strong></span>
-        <span>Crit <strong>{strikes ? `${side.critRate}%` : '–'}</strong></span>
+      <div style={{ display: 'flex', gap: '10px', justifyContent: justify, alignItems: 'baseline' }}>
+        <span><span style={LABEL}>Dmg</span><strong style={NUMBER}>{strikes ? side.damage : '–'}</strong>{strikes && side.attackCount > 1 && <strong style={{ ...NUMBER, color: '#fde047' }}>{` ×${side.attackCount}`}</strong>}</span>
+        <span><span style={LABEL}>Hit</span><strong style={NUMBER}>{strikes ? `${side.hitRate}%` : '–'}</strong></span>
+        <span><span style={LABEL}>Crit</span><strong style={NUMBER}>{strikes ? `${side.critRate}%` : '–'}</strong></span>
       </div>
     </div>
   );
@@ -87,6 +140,8 @@ const Side: React.FC<{
 
 export const CompactForecastWindow: React.FC<CompactForecastWindowProps> = ({ forecast, attacker, defender, onConfirm, onCancel }) => {
   const { attackerAfter, defenderAfter, counters } = forecastHpAfter(forecast, attacker.stats.hp, defender.stats.hp);
+  const attackerWeapon = forecast.attacker.weapon ?? attacker.weapon;
+  const defenderWeapon = forecast.defender.weapon ?? defender.weapon;
   return (
     <>
       <div
@@ -102,7 +157,7 @@ export const CompactForecastWindow: React.FC<CompactForecastWindowProps> = ({ fo
           top: 'calc(8px + env(safe-area-inset-top, 0px))',
           left: '50%',
           transform: 'translateX(-50%)',
-          width: 'min(460px, calc(100vw - 16px))',
+          width: 'min(480px, calc(100vw - 16px))',
           zIndex: DS_Z.forecast,
           padding: '6px 10px 8px',
         }}
@@ -124,9 +179,9 @@ export const CompactForecastWindow: React.FC<CompactForecastWindowProps> = ({ fo
           <span style={{ width: '44px', flexShrink: 0 }} />
         </div>
         <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-          <Side unit={attacker} side={forecast.attacker} hpAfter={attackerAfter} strikes color="#22c55e" align="left" />
+          <Side unit={attacker} side={forecast.attacker} edge={triangleEdge(attackerWeapon, defenderWeapon)} hpAfter={attackerAfter} strikes noCounter={false} color="#22c55e" align="left" />
           <span style={{ alignSelf: 'center', color: '#facc15', fontWeight: 700, fontSize: '12px' }}>vs</span>
-          <Side unit={defender} side={forecast.defender} hpAfter={defenderAfter} strikes={counters} color="#ef4444" align="right" />
+          <Side unit={defender} side={forecast.defender} edge={triangleEdge(defenderWeapon, attackerWeapon)} hpAfter={defenderAfter} strikes={counters} noCounter={!forecast.defender.canCounter} color="#ef4444" align="right" />
         </div>
       </div>
       <button

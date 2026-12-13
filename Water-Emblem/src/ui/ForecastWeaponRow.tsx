@@ -26,6 +26,9 @@ function weaponLabel(unit: GridUnit, weapon: UsableWeapon): string {
   return `${weapon.definition.name} ${rng} · ${weapon.uses}/${weapon.definition.maxUses}`;
 }
 
+/** A weapon with this many uses or fewer left shows a red uses count (PLAN item 220). */
+export const LOW_USES = 3;
+
 export const ForecastWeaponRow: React.FC<ForecastWeaponRowProps> = ({ unit, weapons, selectedItemId, onPick }) => {
   if (weapons.length === 0) return null;
   return (
@@ -78,6 +81,18 @@ export const ForecastWeaponRow: React.FC<ForecastWeaponRowProps> = ({ unit, weap
               justifyContent: 'center',
             }}
           >
+            {weapon.uses <= LOW_USES && (
+              <span
+                data-testid="weapon-low-uses"
+                aria-hidden="true"
+                style={{
+                  position: 'absolute', left: '3px', top: '2px', minWidth: '14px', height: '14px', borderRadius: '7px',
+                  background: '#dc2626', color: '#fff', fontSize: '10px', fontWeight: 800, lineHeight: '14px', textAlign: 'center',
+                }}
+              >
+                {weapon.uses}
+              </span>
+            )}
             <img
               src={getItemIcon(weapon.itemId, weapon.definition.type)}
               alt=""
