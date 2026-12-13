@@ -52,6 +52,12 @@
     "Water-Emblem/tests/core/supportTwoWay.test.ts",
     "Water-Emblem/tests/core/dismountCorner.test.ts",
     "Water-Emblem/data/terrains.json",
-    "Water-Emblem/tests/core/fe12Chunk1.test.ts"
+    "Water-Emblem/tests/core/fe12Chunk1.test.ts",
+    "Water-Emblem/src/core/combat/types.ts",
+    "Water-Emblem/src/core/combat/heldBonus.ts",
+    "Water-Emblem/src/app/useActionCore.ts",
+    "Water-Emblem/src/core/combat/arena.ts",
+    "Water-Emblem/src/core/simulation/enemyTurnSimulation.ts",
+    "Water-Emblem/tests/core/starShards.test.ts"
   ]
 }

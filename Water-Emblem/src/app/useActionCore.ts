@@ -17,6 +17,7 @@ import { getSkillModifiers } from '../core/combat/skills';
 import { adoptTurnUnits } from '../core/turn/playerActions';
 import { ITEM_BY_ID } from './constants';
 import type { GameStateApi, ChapterLoadingApi, BoardDerivedApi } from './types';
+import { statsWithHeld } from '../core/combat/heldBonus';
 
 // PLAN item 57: part of the battle screen state and handlers, moved out of App.tsx unchanged.
 export function useActionCore(g: GameStateApi & ChapterLoadingApi & BoardDerivedApi) {
@@ -72,10 +73,10 @@ export function useActionCore(g: GameStateApi & ChapterLoadingApi & BoardDerived
     const holds = (entry: ExtendedUnitState, itemId: string) => entry.inventory.some((i) => i.itemId === itemId);
     setCombatForecast(calculateCombatForecast(
       selectedExtUnit.unit,
-      selectedExtUnit.stats,
+      statsWithHeld(selectedExtUnit.stats, selectedExtUnit.inventory),
       attackWeapon ?? selectedExtUnit.weapon,
       target.unit,
-      target.stats,
+      statsWithHeld(target.stats, target.inventory),
       target.weapon,
       dist,
       defaultTerrainRegistry,

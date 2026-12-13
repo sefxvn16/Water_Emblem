@@ -9,6 +9,7 @@ import type { ItemDefinition, SingleAttackEvent } from './types';
 import type { SeededRNG } from './rng';
 import balanceConfig from '../../../data/balance.json' with { type: 'json' };
 import charactersJson from '../../../data/characters.json' with { type: 'json' };
+import { statsWithHeld } from './heldBonus';
 
 /**
  * Arena (PLAN items 93/151): wager gold, fight a randomly generated
@@ -145,7 +146,7 @@ export function runArenaFight(
     rounds = round + 1;
     const forecast = calculateCombatForecast(
       working.unit,
-      structuredClone(working.stats),
+      statsWithHeld(structuredClone(working.stats), working.inventory),
       working.weapon,
       opponent.unit,
       { ...opponent.stats, hp: opponentHp },

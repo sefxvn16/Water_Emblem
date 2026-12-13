@@ -17,6 +17,7 @@ import { evaluateChapterOutcome, type ChapterObjective, type ChapterOutcome } fr
 import { tickSpecialStates } from '../combat/transform';
 import { applyStaffUse } from '../combat/staff';
 import type { CombatResult, ItemDefinition } from '../combat/types';
+import { statsWithHeld } from '../combat/heldBonus';
 
 export interface EnemyPhaseContext {
   mapData: MapData;
@@ -133,7 +134,7 @@ export function executeSingleEnemyAction(
   let workingUnits: ExtendedUnitState[] = currentUnits.map((entry) => ({
     ...entry, unit: { ...entry.unit }, stats: { ...entry.stats },
   }));
-  const statsMap = new Map(workingUnits.map((u) => [u.unit.id, u.stats]));
+  const statsMap = new Map(workingUnits.map((u) => [u.unit.id, statsWithHeld(u.stats, u.inventory)]));
   const weaponsMap = new Map(workingUnits.map((u) => [u.unit.id, u.weapon]));
 
   let workingVillageStates = { ...context.villageStates };
