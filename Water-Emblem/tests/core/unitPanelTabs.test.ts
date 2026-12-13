@@ -2,6 +2,7 @@
 import React from 'react';
 import { describe, expect, it } from 'vitest';
 import { renderToString } from 'react-dom/server';
+import { readFileSync } from 'node:fs';
 import { inspectorScale, INSPECTOR_HEIGHT, INSPECTOR_WIDTH } from '../../src/ui/inspectorScale';
 import { listSupports } from '../../src/ui/supportList';
 import { SkillsTab, SupportsTab, InspectorTabStrip } from '../../src/ui/UnitInspectorTabs';
@@ -57,5 +58,21 @@ describe('PLAN item 221: fixed-size unit panel', () => {
     const html = renderToString(React.createElement(InspectorTabStrip, { active: 'stats', onPick: () => {}, tone }))
       + renderToString(React.createElement(SupportsTab, { rows: [], tone }));
     expect(html.toLowerCase()).not.toMatch(/hold|tap to|giữ|chạm/);
+  });
+  // Owner, 2026-12-13: stats columns equal, button corners the same.
+  it('splits Combat, Attributes and Vitals into three equal columns and rounds every button alike', () => {
+    const src = readFileSync('src/ui/UnitInspectorWindow.tsx', 'utf8');
+    const stats = src.slice(src.indexOf('inspector-panel-stats'), src.indexOf('inspector-panel-gear'));
+    expect(stats).toContain("gridTemplateColumns: 'repeat(3, minmax(0, 1fr))'");
+    expect(stats).not.toMatch(/flex: 1\.\d/);
+    for (const id of ['inspector-col-combat', 'inspector-col-attributes', 'inspector-box-vitals']) {
+      expect(stats).toContain(`data-testid="${id}" style={{ minWidth: 0 }}`);
+    }
+    const close = src.slice(src.indexOf('aria-label="Close unit details"'), src.indexOf('</button>'));
+    expect(close).toContain('borderRadius: DS_RADII.medium');
+    const strip = renderToString(React.createElement(InspectorTabStrip, { active: 'stats', onPick: () => {}, tone: FACTION_TONES.player }));
+    const radii = [...strip.matchAll(/border-radius:(\d+)px/g)].map((m) => m[1]);
+    expect(radii.length).toBe(3);
+    expect(new Set(radii)).toEqual(new Set(['6']));
   });
 });

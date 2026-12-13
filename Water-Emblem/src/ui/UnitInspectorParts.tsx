@@ -48,7 +48,9 @@ export const StatRow: React.FC<{
   tone?: FactionTone;
   /** Vertical padding in px (the fixed-size panel uses a tighter 4). */
   pad?: number;
-}> = ({ label, value, valueColor, divider = true, tone = FACTION_TONES.player, pad = 6 }) => (
+  /** Keep the row on one line: a long value is cut with an ellipsis. */
+  oneLine?: boolean;
+}> = ({ label, value, valueColor, divider = true, tone = FACTION_TONES.player, pad = 6, oneLine = false }) => (
   <div
     style={{
       ...statRowStyle,
@@ -56,8 +58,16 @@ export const StatRow: React.FC<{
       borderBottom: divider ? `1px solid ${tone.hairline}` : 'none',
     }}
   >
-    <span style={{ color: DS_COLORS.inspectorLabel }}>{label}</span>
-    <strong style={{ ...statValueStyle, color: valueColor ?? '#f8fafc' }}>{value}</strong>
+    <span style={{ color: DS_COLORS.inspectorLabel, ...(oneLine ? { whiteSpace: 'nowrap', flexShrink: 0 } : {}) }}>{label}</span>
+    <strong
+      style={{
+        ...statValueStyle,
+        ...(oneLine ? { flexShrink: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } : {}),
+        color: valueColor ?? '#f8fafc',
+      }}
+    >
+      {value}
+    </strong>
   </div>
 );
 

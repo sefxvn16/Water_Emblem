@@ -44,7 +44,7 @@ export const InspectorTabStrip: React.FC<{
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            borderRadius: 22,
+            borderRadius: DS_RADII.medium,
             fontSize: 14,
             fontWeight: selected ? 700 : 500,
             cursor: 'pointer',
@@ -75,7 +75,7 @@ export const SkillsTab: React.FC<{
         style={{
           backgroundColor: tone.box,
           border: `1px solid ${tone.hairline}`,
-          borderRadius: DS_RADII.large,
+          borderRadius: DS_RADII.panel,
           padding: '10px 14px',
         }}
       >

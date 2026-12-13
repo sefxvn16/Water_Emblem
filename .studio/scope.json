@@ -15,5 +15,5 @@
     "Water-Emblem/tests/core/unitPanelTabs.test.ts",
     "Water-Emblem/tests/browser/inspectorJ2.spec.ts"
   ],
-  "note": "Phone layout step 3 (owner 2026-12-13): unit details panel P2 at one fixed size (780x340, scaled down evenly), tabs Stats / Skills / Supports, no hint text. Owner picked grouping T2 (2026-12-13): Stats / Gear & Skills / Supports; J2 browser test opens the Gear & Skills tab first, edit approved by that pick."
+  "note": "Phone layout step 3 (owner 2026-12-13): unit details panel P2 at one fixed size (780x340, scaled down evenly), tabs Stats / Skills / Supports, no hint text. Owner picked grouping T2 (2026-12-13): Stats / Gear & Skills / Supports; J2 browser test opens the Gear & Skills tab first, edit approved by that pick. Owner 2026-12-13: Stats columns equal width (3-column grid), all buttons same corner radius (6px, DESIGN.md), per owner's ui-design-principles skill."
 }

@@ -27,7 +27,6 @@ export const UnitInspectorWindow: React.FC<UnitInspectorWindowProps> = ({
   unit: u,
   allUnits,
   terrainId,
-  tile,
   onClose,
 }) => {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -67,6 +66,7 @@ export const UnitInspectorWindow: React.FC<UnitInspectorWindowProps> = ({
   const combat = calculateDisplayedCombatStats(u.unit, u.stats, u.weapon, terrainId, defaultTerrainRegistry, units);
   const hoveredTerrain = defaultTerrainRegistry.get(terrainId);
   const sup = u.unit.faction === 'player' ? calculateSupportBonus(u.unit, units) : null;
+  const hasSupport = Boolean(sup && (sup.hit > 0 || sup.avoid > 0 || sup.crit > 0));
   const className = getClassDefinition(u.unit.classId)?.name ?? u.unit.classId ?? '—';
   const skillNames = skillIdsOf(u).map((id) => SKILLS[id]).filter((s) => s !== undefined);
   // Faction tone (treatment B): muted faction-tinted panel + accent + chip.
@@ -245,7 +245,7 @@ export const UnitInspectorWindow: React.FC<UnitInspectorWindowProps> = ({
             lineHeight: 1,
             backgroundColor: 'transparent',
             border: `1px solid ${tone.hairline}`,
-            borderRadius: DS_RADII.panel,
+            borderRadius: DS_RADII.medium,
             color: DS_COLORS.inspectorLabel,
             cursor: 'pointer',
             display: 'flex',
@@ -263,17 +263,29 @@ export const UnitInspectorWindow: React.FC<UnitInspectorWindowProps> = ({
       <div
         role="tabpanel"
         data-testid="inspector-panel-stats"
-        style={{ display: tab === 'stats' ? 'flex' : 'none', gap: 16, flex: 1, minHeight: 0, overflowY: 'auto', padding: '10px 16px 12px' }}
+        style={{
+          display: tab === 'stats' ? 'grid' : 'none',
+          // Three equal columns on one row grid (owner, 2026-12-13): every
+          // column starts on the same edge and each row sits at the same height.
+          gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+          columnGap: 24,
+          alignItems: 'start',
+          flex: 1,
+          minHeight: 0,
+          overflowY: 'auto',
+          padding: '10px 16px 12px',
+        }}
       >
-            <div data-testid="inspector-col-combat" style={{ flex: 1, minWidth: 0 }}>
+            <div data-testid="inspector-col-combat" style={{ minWidth: 0 }}>
               <SectionTitle>Combat</SectionTitle>
-              <StatRow pad={4} label="Atk:" value={combat.atk} tone={tone} />
-              <StatRow pad={4} label="Hit:" value={combat.hit} tone={tone} />
-              <StatRow pad={4} label="Avo:" value={combat.avoid} tone={tone} />
-              <StatRow pad={4} label="Crit:" value={combat.crit} tone={tone} />
-              <StatRow pad={4} label="AS:" value={combat.as} tone={tone} />
+              <StatRow pad={4} oneLine label="Atk:" value={combat.atk} tone={tone} />
+              <StatRow pad={4} oneLine label="Hit:" value={combat.hit} tone={tone} />
+              <StatRow pad={4} oneLine label="Avo:" value={combat.avoid} tone={tone} />
+              <StatRow pad={4} oneLine label="Crit:" value={combat.crit} tone={tone} />
+              <StatRow pad={4} oneLine label="AS:" value={combat.as} tone={tone} />
               <StatRow
                 pad={4}
+                oneLine
                 label="Eff:"
                 value={u.weapon?.effectiveAgainst?.length ? u.weapon.effectiveAgainst.join(', ') : '—'}
                 valueColor="#9ca3af"
@@ -281,40 +293,48 @@ export const UnitInspectorWindow: React.FC<UnitInspectorWindowProps> = ({
                 tone={tone}
               />
             </div>
-            <div data-testid="inspector-col-attributes" style={{ flex: 1, minWidth: 0 }}>
+            <div data-testid="inspector-col-attributes" style={{ minWidth: 0 }}>
               <SectionTitle>Attributes</SectionTitle>
-              <StatRow pad={4} label="Str:" value={u.stats.str} tone={tone} />
-              <StatRow pad={4} label="Skl:" value={u.stats.skill} tone={tone} />
-              <StatRow pad={4} label="Spd:" value={u.stats.spd} tone={tone} />
-              <StatRow pad={4} label="Lck:" value={u.stats.lck} tone={tone} />
-              <StatRow pad={4} label="Mag:" value={u.stats.mag} tone={tone} />
-              <StatRow pad={4} label="Def:" value={u.stats.def} tone={tone} />
-              <StatRow pad={4} label="Res:" value={u.stats.res} divider={false} tone={tone} />
+              <StatRow pad={4} oneLine label="Str:" value={u.stats.str} tone={tone} />
+              <StatRow pad={4} oneLine label="Skl:" value={u.stats.skill} tone={tone} />
+              <StatRow pad={4} oneLine label="Spd:" value={u.stats.spd} tone={tone} />
+              <StatRow pad={4} oneLine label="Lck:" value={u.stats.lck} tone={tone} />
+              <StatRow pad={4} oneLine label="Mag:" value={u.stats.mag} tone={tone} />
+              <StatRow pad={4} oneLine label="Def:" value={u.stats.def} tone={tone} />
+              <StatRow pad={4} oneLine label="Res:" value={u.stats.res} divider={false} tone={tone} />
             </div>
-            <div style={{ flex: 1.3, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <div data-testid="inspector-box-vitals">
-                <SectionTitle>Vitals</SectionTitle>
-                <StatRow pad={4} label="Max HP:" value={u.stats.maxHp} tone={tone} />
-                <StatRow pad={4} label="Move:" value={u.unit.mov} divider={false} tone={tone} />
-              </div>
-              {sup && (sup.hit > 0 || sup.avoid > 0 || sup.crit > 0) && (
-                <div
-                  style={{
-                    backgroundColor: 'rgba(59, 130, 246, 0.15)',
-                    border: '1px solid rgba(59, 130, 246, 0.35)',
-                    padding: '6px 8px',
-                    borderRadius: DS_RADII.medium,
-                    fontSize: '12.5px',
-                    color: '#bfdbfe',
-                  }}
-                >
-                  Support: Hit +{sup.hit} · Avo +{sup.avoid}{sup.crit > 0 ? ` · Crit +${sup.crit}` : ''}
-                </div>
+            <div data-testid="inspector-box-vitals" style={{ minWidth: 0 }}>
+              <SectionTitle>Vitals</SectionTitle>
+              <StatRow pad={4} oneLine label="Max HP:" value={u.stats.maxHp} tone={tone} />
+              <StatRow
+                pad={4}
+                oneLine
+                label="Move:"
+                value={u.unit.mov}
+                divider={Boolean(hasSupport || hoveredTerrain)}
+                tone={tone}
+              />
+              {hasSupport && sup && (
+                <StatRow
+                  pad={4}
+                  oneLine
+                  label="Support:"
+                  value={`Hit +${sup.hit} · Avo +${sup.avoid}${sup.crit > 0 ? ` · Crit +${sup.crit}` : ''}`}
+                  valueColor="#bfdbfe"
+                  divider={Boolean(hoveredTerrain)}
+                  tone={tone}
+                />
               )}
               {hoveredTerrain && (
-                <div style={{ fontSize: '12.5px', color: '#7c8db0', lineHeight: 1.4 }}>
-                  Tile ({tile.x}, {tile.y}) {hoveredTerrain.name}: Def +{hoveredTerrain.defenseBonus}, Avo +{hoveredTerrain.avoidBonus}%
-                </div>
+                <StatRow
+                  pad={4}
+                  oneLine
+                  label={`${hoveredTerrain.name}:`}
+                  value={`Def +${hoveredTerrain.defenseBonus} · Avo +${hoveredTerrain.avoidBonus}%`}
+                  valueColor="#cbd5e1"
+                  divider={false}
+                  tone={tone}
+                />
               )}
             </div>
       </div>
