@@ -11,7 +11,7 @@
 // the admin page; the per-file limits stay as they are so one player cannot use it all.
 
 import {
-  CLOUD_SLOTS, DAILY_WRITES, MIN_WRITE_GAP_MS, SAVES_API, readPut, reply, saveMeta, slotOf, type SaveMeta,
+  CLEAR_SLOTS, CLOUD_SLOTS, DAILY_WRITES, MIN_WRITE_GAP_MS, SAVES_API, readPut, reply, saveMeta, slotOf, type SaveMeta,
 } from './cloudSaves';
 
 /** The part of a D1 database binding this file uses. */
@@ -106,11 +106,16 @@ async function route(request: Request, db: SaveDb, playerId: string, now: number
     const { results } = await db.prepare('SELECT slot, ts, chapter_id, turn_number FROM cloud_saves WHERE player_id = ?')
       .bind(playerId).all<Row & { slot: string }>();
     const slots: Record<string, SaveMeta | null> = {};
+    const clears: Record<string, SaveMeta | null> = {};
     for (const slot of CLOUD_SLOTS) {
       const row = results.find((r) => r.slot === slot);
       slots[slot] = row ? metaOf(row) : null;
     }
-    return reply(200, { slots });
+    for (const slot of CLEAR_SLOTS) {
+      const row = results.find((r) => r.slot === slot);
+      clears[slot] = row ? metaOf(row) : null;
+    }
+    return reply(200, { slots, clears });
   }
 
   const versions = versionPath(path);
@@ -141,7 +146,7 @@ async function route(request: Request, db: SaveDb, playerId: string, now: number
 
 /** /api/saves/slotN/versions and /api/saves/slotN/versions/<time>. */
 function versionPath(path: string): { slot: string; ts: number | null } | null {
-  const match = /^\/api\/saves\/(slot[1-3])\/versions(?:\/(\d{1,15}))?$/.exec(path);
+  const match = /^\/api\/saves\/(slot[1-3]|clear_auto|clear_pick)\/versions(?:\/(\d{1,15}))?$/.exec(path);
   const slot = match?.[1];
   if (!slot || !slotOf(`${SAVES_API}/${slot}`)) return null;
   const ts = match?.[2];

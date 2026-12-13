@@ -9,6 +9,7 @@ import {
 import { soundManager } from '../audio/soundManager';
 import { chapters } from '../core/data/chapterData';
 import { SaveVersionsModal } from './SaveVersionsModal';
+import { isClearSaveSlot } from '../storage/saveSlots';
 
 interface SaveSlotsModalProps {
   mode: 'load' | 'save';
@@ -198,7 +199,10 @@ export const SaveSlotsModal: React.FC<SaveSlotsModalProps> = ({
                   })
                 : null;
 
-              const isCopyTarget = copySourceSlot !== null && copySourceSlot !== slot.slotId;
+              // PLAN item 218: stage-clear saves are written only from a won stage, so they take
+              // no save or copy here; they load like any other file.
+              const isClear = isClearSaveSlot(slot.slotId);
+              const isCopyTarget = copySourceSlot !== null && copySourceSlot !== slot.slotId && !isClear;
 
               return (
                 <div
@@ -206,6 +210,12 @@ export const SaveSlotsModal: React.FC<SaveSlotsModalProps> = ({
                   onClick={() => {
                     if (isCopyTarget) {
                       handlePasteCopy(slot.slotId);
+                    } else if (copySourceSlot !== null) {
+                      // A stage-clear save is not a copy target.
+                    } else if (isClear && (mode === 'save' || !hasData)) {
+                      showToast(slot.slotId === 'clear_auto'
+                        ? 'This save is written by the game each time you win a stage.'
+                        : 'Use "Keep this stage clear" on the stage-clear screen to fill this save.');
                     } else if (mode === 'save') {
                       onConfirmSave?.(slot.slotId);
                     } else if (hasData) {
@@ -279,7 +289,9 @@ export const SaveSlotsModal: React.FC<SaveSlotsModalProps> = ({
                         </div>
                       ) : (
                         <div style={{ marginTop: '4px', fontSize: '13px', color: '#64748b', fontStyle: 'italic' }}>
-                          [Empty Slot — Click to {mode === 'save' ? 'save game here' : 'start New Game'}]
+                          {isClear
+                            ? slot.slotId === 'clear_auto' ? '[Empty — written when you win a stage]' : '[Empty — fill it from a stage-clear screen]'
+                            : `[Empty Slot — Click to ${mode === 'save' ? 'save game here' : 'start New Game'}]`}
                         </div>
                       )}
                     </div>
@@ -342,10 +354,10 @@ export const SaveSlotsModal: React.FC<SaveSlotsModalProps> = ({
                             fontWeight: 'bold',
                           }}
                         >
-                          {mode === 'save' ? 'Overwrite ➔' : 'Load File ➔'}
+                          {mode === 'load' ? 'Load File ➔' : isClear ? 'Stage clear' : 'Overwrite ➔'}
                         </span>
                       </>
-                    ) : (
+                    ) : isClear ? null : (
                       <span
                         style={{
                           padding: '8px 16px',

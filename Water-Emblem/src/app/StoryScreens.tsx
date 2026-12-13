@@ -14,7 +14,7 @@ export function StoryScreens({ g }: { readonly g: Game }) {
   const {
     activeScreen, activeVillageDialogue, applyLoadedSnapshot, chapterObjective, chapterOutcome,
     currentChapter, currentChapterId, currentDialogues, difficulty, extendedUnits, handleLoad,
-    handlePrepReclass, handleRestartChapter, handleSave, handleToggleMute, isMuted, loadChapter,
+    handlePrepReclass, handleRestartChapter, handleSave, handleSaveStageClear, handleToggleMute, isMuted, loadChapter,
     lordName, reclassAvailable, reserveUnits, saveSlotsMode, setActiveScreen,
     setActiveVillageDialogue, setDifficulty, setPrepConvoyUnitId, setPrepTrade, setSaveSlotsMode,
     setShowPreparation, setShowStoryIntro, showNotice, showPreparation, showStoryIntro,
@@ -83,6 +83,19 @@ export function StoryScreens({ g }: { readonly g: Game }) {
           dialogues={currentDialogues.ending}
           title="🏆 STAGE CLEAR!"
           themeColor="green"
+          summaryBox={
+            // PLAN item 218: this win is already in the automatic stage-clear save; the player
+            // may also keep it in their own stage-clear save, which later wins do not replace.
+            <div style={{ display: 'flex', justifyContent: 'center', marginTop: '10px' }}>
+              <button
+                type="button"
+                onClick={() => { void handleSaveStageClear(); }}
+                style={{ padding: '8px 16px', backgroundColor: '#166534', border: '1px solid #22c55e', borderRadius: '6px', color: '#fff', fontWeight: 'bold', cursor: 'pointer' }}
+              >
+                💾 Keep this stage clear
+              </button>
+            </div>
+          }
           actionButtonText={
             currentChapterId === 'chapter_01'
               ? '⚔️ Advance to Chapter 2: The Pirates of Galder ➔'

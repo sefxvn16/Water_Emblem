@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { cloudSync } from '../account/cloudBoot';
 import { LOGIN_URL, type CloudStatus, type SaveMeta } from '../account/cloudSync';
+import { saveSlotLabel } from '../storage/saveSlots';
 import { chapters } from '../core/data/chapterData';
 
 const box: React.CSSProperties = {
@@ -44,9 +45,9 @@ export const CloudSavePanel: React.FC = () => {
       )}
       {status.message && <span role="status">{status.message}</span>}
       {status.conflicts.map((c) => (
-        <div key={c.slot} role="alertdialog" aria-label={`Choose a copy of File ${c.slot.slice(-1)}`}
+        <div key={c.slot} role="alertdialog" aria-label={`Choose a copy of ${saveSlotLabel(c.slot)}`}
           style={{ border: '1px solid #facc15', borderRadius: '8px', padding: '8px', background: 'rgba(15,23,42,0.9)', textAlign: 'left' }}>
-          <div style={{ fontWeight: 700, color: '#facc15' }}>File {c.slot.slice(-1)} changed on this device and in the cloud. Which copy do you keep?</div>
+          <div style={{ fontWeight: 700, color: '#facc15' }}>{saveSlotLabel(c.slot)} changed on this device and in the cloud. Which copy do you keep?</div>
           <div>This device: {describe(c.local)}</div>
           <div>Cloud: {describe(c.cloud)}</div>
           <div style={{ display: 'flex', gap: '6px', marginTop: '6px' }}>

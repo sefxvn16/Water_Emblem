@@ -3,13 +3,16 @@
 // version stays for a site that only has the KV namespace, and shares its checks with it.
 // One Workers KV value per player and file, holding the save, the copy it replaced and a
 // small write count. Cloudflare's free plan allows 1,000 KV writes a day for the whole site,
-// so each file takes at most one write every MIN_WRITE_GAP_MS and DAILY_WRITES a day (60 a player).
+// so each file takes at most one write every MIN_WRITE_GAP_MS and DAILY_WRITES a day (5 files, so 100 a player).
 // Refusals never lose anything: the game keeps its own copy on the device and tries later.
 
 import { SECURITY_HEADERS } from './gatePages';
 
 export const SAVES_API = '/api/saves';
 export const CLOUD_SLOTS = ['slot1', 'slot2', 'slot3'] as const;
+/** The two stage-clear saves (PLAN item 218); listed apart so the battle-file list keeps its shape. */
+export const CLEAR_SLOTS = ['clear_auto', 'clear_pick'] as const;
+const ALL_SLOTS: readonly string[] = [...CLOUD_SLOTS, ...CLEAR_SLOTS];
 export const MIN_WRITE_GAP_MS = 20_000;
 export const DAILY_WRITES = 20;
 // D1 keeps a row up to 2,000,000 bytes, so a save stays a little under that.
@@ -100,7 +103,7 @@ export async function readPut(request: Request): Promise<PutBody | Response> {
 
 export const slotOf = (path: string): string | null => {
   const slot = path.slice(SAVES_API.length + 1);
-  return (CLOUD_SLOTS as readonly string[]).includes(slot) ? slot : null;
+  return ALL_SLOTS.includes(slot) ? slot : null;
 };
 
 export async function handleSaves(request: Request, store: SaveStore, playerId: string, now: number): Promise<Response> {
@@ -108,11 +111,13 @@ export async function handleSaves(request: Request, store: SaveStore, playerId: 
   if (path === SAVES_API) {
     if (request.method !== 'GET') return reply(405, { error: 'method' });
     const slots: Record<string, SaveMeta | null> = {};
-    for (const slot of CLOUD_SLOTS) {
+    const clears: Record<string, SaveMeta | null> = {};
+    for (const slot of ALL_SLOTS) {
       const stored = await readStored(store, saveKey(playerId, slot));
-      slots[slot] = stored ? saveMeta(stored.save) : null;
+      const list = (CLEAR_SLOTS as readonly string[]).includes(slot) ? clears : slots;
+      list[slot] = stored ? saveMeta(stored.save) : null;
     }
-    return reply(200, { slots });
+    return reply(200, { slots, clears });
   }
 
   const slot = slotOf(path);

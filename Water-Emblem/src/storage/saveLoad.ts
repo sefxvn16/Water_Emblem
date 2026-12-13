@@ -12,6 +12,7 @@ import { chapters, type ExtendedUnitState, type InventoryEntry } from '../core/d
 import type { GamePhase } from '../core/turn/turnManager';
 import { getClassDefinition, getDismountedClassId, isGroundDismountedForm } from '../core/class/classRules';
 import { notifySaved } from './saveEvents';
+import { ALL_SAVE_SLOTS, saveSlotLabel } from './saveSlots';
 
 const mapsById: Record<string, { width: number; height: number }> = {
   chapter_01_talys: talysMapJson,
@@ -446,20 +447,10 @@ export interface SlotSummary {
 }
 
 export async function listAllSaveSlots(): Promise<SlotSummary[]> {
+  // Battle files first, then the two stage-clear saves (PLAN item 218).
   const summaries: SlotSummary[] = [];
-  const slotLabels: Record<string, string> = {
-    slot1: 'File 1',
-    slot2: 'File 2',
-    slot3: 'File 3',
-  };
-
-  for (const slot of DEFAULT_SAVE_SLOTS) {
-    const data = await loadGameState(slot);
-    summaries.push({
-      slotId: slot,
-      name: slotLabels[slot] ?? slot,
-      data,
-    });
+  for (const slot of ALL_SAVE_SLOTS) {
+    summaries.push({ slotId: slot, name: saveSlotLabel(slot), data: await loadGameState(slot) });
   }
   return summaries;
 }

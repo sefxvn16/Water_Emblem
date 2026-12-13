@@ -7,6 +7,7 @@ import { CLOUD_SLOTS, type CloudSlot } from '../account/cloudSync';
 import { chapters } from '../core/data/chapterData';
 import { deviceBackups, listBackups, mergeCopies, type Copy } from '../storage/saveBackups';
 import { saveGameState } from '../storage/saveLoad';
+import { saveSlotLabel } from '../storage/saveSlots';
 
 interface Props {
   slotId: string;
@@ -25,7 +26,7 @@ export const SaveVersionsModal: React.FC<Props> = ({ slotId, currentTimestamp, o
   const [copies, setCopies] = useState<Copy[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const name = `File ${slotId.slice(-1)}`;
+  const name = saveSlotLabel(slotId);
 
   useEffect(() => {
     let alive = true;

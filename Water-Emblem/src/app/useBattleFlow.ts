@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import itemsJson from '../../data/items.json' with { type: 'json' };
 import { defaultTerrainRegistry } from '../core/grid/terrain';
 import { calculateMovementRange } from '../core/grid/pathfinding';
@@ -8,7 +8,8 @@ import { defaultRNG } from '../core/combat/rng';
 import { isFastAnimation, runMovementAnimation } from '../renderer/movementAnimation';
 import { runEnemyPhase } from '../core/turn/enemyPhase';
 import { eventLogLines } from '../ui/eventLog';
-import { saveGameState, loadGameState, type SaveGameData } from '../storage/saveLoad';
+import { saveGameState, loadGameState, type GameSnapshot, type SaveGameData } from '../storage/saveLoad';
+import { CLEAR_AUTO_SLOT, CLEAR_PICK_SLOT } from '../storage/saveSlots';
 import { ExtendedUnitState } from '../core/data/chapterData';
 import { soundManager } from '../audio/soundManager';
 import { buildCombatPopup } from '../ui/combatPopupData';
@@ -159,8 +160,10 @@ export function useBattleFlow(g: GameStateApi & ChapterLoadingApi & BoardDerived
     setIsProcessingAI(false);
     syncState();
   };
+  const loadedWin = useRef(false);
   const applyLoadedSnapshot = (data: SaveGameData) => {
     setPopupQueue([]);
+    loadedWin.current = data.chapterOutcome === 'victory' && chapterOutcome !== 'victory';
     if (data.chapterId !== currentChapterId) {
       setCurrentChapterId(data.chapterId);
     }
@@ -189,34 +192,53 @@ export function useBattleFlow(g: GameStateApi & ChapterLoadingApi & BoardDerived
     setHoveredUnitSummary(null);
     syncState();
   };
+  const currentSnapshot = (): GameSnapshot => ({
+    chapterId: currentChapterId,
+    turnState: { turnNumber: turnState.turnNumber, activePhase: turnState.activePhase },
+    extendedUnits,
+    reserveUnits,
+    convoy,
+    rngSeed: defaultRNG.getSeed(),
+    chapterOutcome,
+    showStoryIntro,
+    combatLog,
+    gold,
+    villageStates,
+    chestStates,
+    doorStates,
+    spawnedReinforcements,
+    difficulty,
+  });
   const handleSave = async (slotId: string = 'slot1') => {
     if (pendingMovePos || combatForecast || isProcessingAI || turnState.activePhase !== 'player_phase') {
       showNotice('Please complete your current action before saving.');
       return;
     }
-    const ok = await saveGameState({
-      chapterId: currentChapterId,
-      turnState: { turnNumber: turnState.turnNumber, activePhase: turnState.activePhase },
-      extendedUnits,
-      reserveUnits,
-      convoy,
-      rngSeed: defaultRNG.getSeed(),
-      chapterOutcome,
-      showStoryIntro,
-      combatLog,
-      gold,
-      villageStates,
-      chestStates,
-      doorStates,
-      spawnedReinforcements,
-      difficulty,
-    }, slotId);
+    const ok = await saveGameState(currentSnapshot(), slotId);
     if (ok) {
       showNotice(`✓ Game progress saved to ${slotId.toUpperCase()} successfully!`);
     } else {
       showNotice('Failed to save progress.');
     }
   };
+  // PLAN item 218: the player keeps this stage clear in their own stage-clear save.
+  const handleSaveStageClear = async () => {
+    if (chapterOutcome !== 'victory') return;
+    const ok = await saveGameState(currentSnapshot(), CLEAR_PICK_SLOT);
+    showNotice(ok ? '✓ This stage clear is now your picked stage-clear save.' : 'Failed to save this stage clear.');
+  };
+  // PLAN item 218: every won stage is saved by itself, once, right after the win. Loading a
+  // stage-clear save shows the win again, which is not a new win, so it saves nothing.
+  useEffect(() => {
+    if (chapterOutcome !== 'victory') return;
+    if (loadedWin.current) {
+      loadedWin.current = false;
+      return;
+    }
+    void saveGameState(currentSnapshot(), CLEAR_AUTO_SLOT).then((ok) => {
+      if (ok) showNotice('✓ Stage clear saved automatically.');
+    });
+  }, [chapterOutcome]);
   const handleLoad = async (slotId: string = 'slot1') => {
     const data = await loadGameState(slotId);
     if (data) {
@@ -242,6 +264,6 @@ export function useBattleFlow(g: GameStateApi & ChapterLoadingApi & BoardDerived
   }, [turnState.activePhase, chapterOutcome]);
 
   return {
-    runAITurn, applyLoadedSnapshot, handleSave, handleLoad, handleRestartChapter, handleEndTurn,
+    runAITurn, applyLoadedSnapshot, handleSave, handleSaveStageClear, handleLoad, handleRestartChapter, handleEndTurn,
   };
 }

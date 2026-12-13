@@ -1,14 +1,17 @@
 // Cloud saves for a player signed in with Darkoi (PLAN item 215).
-// Saves stay on the device as before; the cloud holds a copy of each of the three files.
+// Saves stay on the device as before; the cloud holds a copy of each of the five save
+// records (three battle files and two stage-clear saves, PLAN item 218).
 // - When the game opens, each file is compared with its cloud copy and the newer one wins.
-// - When the player saves a file, that file is uploaded (the game has no autosave, so this
-//   is one upload per save; the server takes at most 20 a file a day, 60 a player).
+// - When a file is saved, that file is uploaded: a battle file when the player saves it, the
+//   automatic stage-clear save once per stage won, the picked one when the player picks it.
+//   The server takes at most 20 writes a file a day, so 100 a player.
 // - When both copies changed since the last sync, the player chooses, as Steam Cloud asks.
 // Every failure leaves the device copy as it is; the sync only reports what happened.
 
 import type { SaveGameData } from '../storage/saveLoad';
+import { ALL_SAVE_SLOTS, isClearSaveSlot, saveSlotLabel } from '../storage/saveSlots';
 
-export const CLOUD_SLOTS = ['slot1', 'slot2', 'slot3'] as const;
+export const CLOUD_SLOTS = ALL_SAVE_SLOTS;
 export type CloudSlot = typeof CLOUD_SLOTS[number];
 export const LOGIN_URL = '/auth/login?to=/';
 const BASE_KEY = 'we-cloud-base';
@@ -67,7 +70,7 @@ export function decide(local: number | null, cloud: number | null, base: number 
 export const metaOf = (save: SaveGameData): SaveMeta =>
   ({ timestamp: save.timestamp, chapterId: save.chapterId, turnNumber: save.turnState.turnNumber });
 
-const label = (slot: CloudSlot): string => `File ${slot.slice(-1)}`;
+const label = (slot: CloudSlot): string => saveSlotLabel(slot);
 
 export class CloudSync {
   private status: CloudStatus = { state: 'checking', handle: '', message: '', conflicts: [], busy: false };
@@ -146,11 +149,16 @@ export class CloudSync {
       this.set({ busy: false });
       return this.failed(list?.status ?? 0, typeof list?.body.error === 'string' ? list.body.error : '');
     }
-    const slots = list.body.slots as Record<string, SaveMeta | null>;
+    // A server from before PLAN item 218 lists only the battle files; the stage-clear saves
+    // come under `clears` and are left alone when it is missing.
+    const clears = typeof list.body.clears === 'object' && list.body.clears !== null
+      ? list.body.clears as Record<string, SaveMeta | null> : null;
+    const slots = { ...(list.body.slots as Record<string, SaveMeta | null>), ...(clears ?? {}) };
     const bases = this.bases();
     const conflicts: Conflict[] = [];
     const done: string[] = [];
     for (const slot of CLOUD_SLOTS) {
+      if (isClearSaveSlot(slot) && !clears) continue;
       const local = await this.host.readLocal(slot);
       const cloud = slots[slot] ?? null;
       const step = decide(local?.timestamp ?? null, cloud?.timestamp ?? null, bases[slot] ?? null);

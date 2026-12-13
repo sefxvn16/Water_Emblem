@@ -1,8 +1,9 @@
 {
-  "task_id": "216-217-cloud-saves",
+  "task_id": "218-five-saves",
   "plan_items": [
     216,
-    217
+    217,
+    218
   ],
   "declared_by": "claude",
   "declared_at": "2026-12-13",
@@ -19,7 +20,13 @@
     "Water-Emblem/src/appMain.tsx",
     "Water-Emblem/src/account/cloudSync.ts",
     "Water-Emblem/tests/core/saveBackups.test.ts",
-    "Water-Emblem/tests/core/cloudVersionsClient.test.ts"
+    "Water-Emblem/tests/core/cloudVersionsClient.test.ts",
+    "Water-Emblem/src/storage/saveSlots.ts",
+    "Water-Emblem/src/storage/saveLoad.ts",
+    "Water-Emblem/src/app/useBattleFlow.ts",
+    "Water-Emblem/src/app/StoryScreens.tsx",
+    "Water-Emblem/src/ui/CloudSavePanel.tsx",
+    "Water-Emblem/tests/core/fiveSaves.test.ts"
   ],
-  "note": "Cloud saves move from Workers KV to D1 (atomic check-and-write); KV path kept when D1 is not bound. Item 217: last 5 copies of each save file on the device and 4 older ones in D1, with a restore screen."
+  "note": "Cloud saves move from Workers KV to D1 (atomic check-and-write); KV path kept when D1 is not bound. Item 217: last 5 copies of each save file on the device and 4 older ones in D1, with a restore screen. Item 218 (stacked on 216/217): five save records, three battle files and two stage-clear saves (auto on a win, player's pick), synced like the others."
 }
