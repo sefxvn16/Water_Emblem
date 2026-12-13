@@ -1,7 +1,6 @@
-// PLAN item 216: cloud saves in Cloudflare D1, checked against a real SQLite database.
+// PLAN item 216: cloud saves in Cloudflare D1.
 import { describe, expect, it } from 'vitest';
 import { webcrypto } from 'node:crypto';
-import { DatabaseSync } from 'node:sqlite';
 import { SESSION_COOKIE } from '../../server/darkoiGate';
 import { cookieKey, seal } from '../../server/sealedCookie';
 import { DAILY_WRITES, MAX_SAVE_BYTES, MIN_WRITE_GAP_MS, type SaveStore } from '../../server/cloudSaves';
@@ -16,42 +15,83 @@ const T0 = Date.UTC(2026, 11, 13, 7, 0, 0);
 type Value = string | number | null;
 const pause = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 0));
 
-/** D1's binding shape over node:sqlite; batch() runs as one transaction, like D1. */
-function sqliteDb(failAll = false): SaveDb & { sql: DatabaseSync } {
-  const sql = new DatabaseSync(':memory:');
-  const statement = (text: string, values: Value[] = []): SaveStatement & { exec: () => { changes: number } } => ({
+interface Row { player_id: string; slot: string; ts: number; chapter_id: string; turn_number: number; save: string; stored_at: number; day: string; writes: number }
+interface Prev { ts: number; save: string; replaced_at: number }
+
+/**
+ * Stands in for the D1 binding (CI runs Node 20, which has no SQLite). It knows each statement
+ * cloudSavesD1.ts sends and applies the same guard: the row is still the one read, waited long
+ * enough and has writes left. batch() applies all statements or none, as D1 does. Any other
+ * SQL throws, so a changed query has to change here too. The same tests were also run against
+ * real SQLite (node:sqlite on Node 22) while building item 216; that copy is outside the repo.
+ */
+function fakeD1(failAll = false): SaveDb & { rows: Map<string, Row>; previous: Map<string, Prev> } {
+  const rows = new Map<string, Row>();
+  const previous = new Map<string, Prev>();
+  const id = (p: Value, s: Value): string => `${String(p)}|${String(s)}`;
+  const guard = (r: Map<string, Row>, g: Value[]): Row | null => {
+    const [p, s, ts, latest, day, max] = g;
+    const row = r.get(id(p ?? null, s ?? null));
+    return row && row.ts === ts && row.stored_at <= Number(latest) && (row.day !== day || row.writes < Number(max)) ? row : null;
+  };
+  const apply = (text: string, v: Value[], r: typeof rows, pr: typeof previous): number => {
+    const sql = text.replace(/\s+/g, ' ').trim();
+    if (sql.startsWith('CREATE TABLE IF NOT EXISTS')) return 0;
+    if (sql.startsWith('INSERT INTO cloud_saves (')) {
+      const [p, s, ts, ch, turn, save, at, day] = v;
+      if (r.has(id(p ?? null, s ?? null))) return 0;
+      r.set(id(p ?? null, s ?? null), { player_id: String(p), slot: String(s), ts: Number(ts), chapter_id: String(ch), turn_number: Number(turn), save: String(save), stored_at: Number(at), day: String(day), writes: 1 });
+      return 1;
+    }
+    if (sql.startsWith('INSERT INTO cloud_saves_previous')) {
+      const row = guard(r, v.slice(1));
+      if (!row) return 0;
+      pr.set(id(row.player_id, row.slot), { ts: row.ts, save: row.save, replaced_at: Number(v[0]) });
+      return 1;
+    }
+    if (sql.startsWith('UPDATE cloud_saves SET')) {
+      const [ts, ch, turn, save, at, day] = v;
+      const row = guard(r, v.slice(7));
+      if (!row) return 0;
+      r.set(id(row.player_id, row.slot), { ...row, ts: Number(ts), chapter_id: String(ch), turn_number: Number(turn), save: String(save), stored_at: Number(at), writes: row.day === day ? row.writes + 1 : 1, day: String(day) });
+      return 1;
+    }
+    throw new Error(`unexpected SQL: ${sql}`);
+  };
+  const read = (text: string, v: Value[]): Record<string, unknown>[] => {
+    const sql = text.replace(/\s+/g, ' ').trim();
+    if (sql === 'SELECT slot, ts, chapter_id, turn_number FROM cloud_saves WHERE player_id = ?') return [...rows.values()].filter((r) => r.player_id === v[0]).map((r) => ({ ...r }));
+    if (sql === 'SELECT save FROM cloud_saves WHERE player_id = ? AND slot = ?' || sql.startsWith('SELECT ts, chapter_id, turn_number, stored_at, day, writes FROM cloud_saves WHERE player_id = ? AND slot = ?')) {
+      const row = rows.get(id(v[0] ?? null, v[1] ?? null));
+      return row ? [{ ...row }] : [];
+    }
+    throw new Error(`unexpected SQL: ${sql}`);
+  };
+  const statement = (text: string, values: Value[] = []): SaveStatement & { text: string; values: Value[] } => ({
+    text,
+    values,
     bind: (...v: Value[]) => statement(text, v),
-    first: async <T,>() => {
-      await pause();
-      if (failAll) throw new Error('D1_ERROR: daily row read limit');
-      return (sql.prepare(text).get(...values) ?? null) as T | null;
-    },
-    all: async <T,>() => {
-      await pause();
-      if (failAll) throw new Error('D1_ERROR: daily row read limit');
-      return { results: sql.prepare(text).all(...values) as T[] };
-    },
-    run: async () => {
-      await pause();
-      return { meta: { changes: Number(sql.prepare(text).run(...values).changes) } };
-    },
-    exec: () => ({ changes: Number(sql.prepare(text).run(...values).changes) }),
+    first: async <T,>() => { await pause(); if (failAll) throw new Error('D1_ERROR: daily row read limit'); return (read(text, values)[0] ?? null) as T | null; },
+    all: async <T,>() => { await pause(); if (failAll) throw new Error('D1_ERROR: daily row read limit'); return { results: read(text, values) as T[] }; },
+    run: async () => { await pause(); return { meta: { changes: apply(text, values, rows, previous) } }; },
   });
   return {
-    sql,
+    rows,
+    previous,
     prepare: (text) => statement(text),
     batch: async (statements) => {
       await pause();
       if (failAll) throw new Error('D1_ERROR: daily row write limit');
-      sql.exec('BEGIN');
-      try {
-        const out = statements.map((s) => ({ meta: (s as ReturnType<typeof statement>).exec() }));
-        sql.exec('COMMIT');
-        return out;
-      } catch (e) {
-        sql.exec('ROLLBACK');
-        throw e;
-      }
+      // All or nothing: work on copies, then keep them.
+      const r = new Map(rows);
+      const pr = new Map(previous);
+      const out = statements.map((s) => {
+        const st = s as ReturnType<typeof statement>;
+        return { meta: { changes: apply(st.text, st.values, r, pr) } };
+      });
+      rows.clear(); r.forEach((v, k) => rows.set(k, v));
+      previous.clear(); pr.forEach((v, k) => previous.set(k, v));
+      return out;
     },
   };
 }
@@ -92,15 +132,15 @@ const putSave = (env: AccountEnv, slot: string, body: object, player = 'p_a', no
 describe('cloud saves in D1', () => {
   it('uses the D1 database when it is bound and leaves the KV namespace alone', async () => {
     const kv = kvSpy();
-    const env = { SESSION_SECRET: SECRET, WE_SAVES_DB: sqliteDb(), WE_ADMIN_KV: kv };
+    const env = { SESSION_SECRET: SECRET, WE_SAVES_DB: fakeD1(), WE_ADMIN_KV: kv };
     expect((await putSave(env, 'slot1', { save: save(100), base: null })).status).toBe(200);
     expect(kv.puts).toBe(0);
-    const row = env.WE_SAVES_DB.sql.prepare('SELECT player_id, slot, ts, chapter_id, turn_number, writes FROM cloud_saves').all();
-    expect(row).toEqual([{ player_id: 'p_a', slot: 'slot1', ts: 100, chapter_id: 'chapter_02', turn_number: 5, writes: 1 }]);
+    const rows = [...env.WE_SAVES_DB.rows.values()].map(({ player_id, slot, ts, chapter_id, turn_number, writes }) => ({ player_id, slot, ts, chapter_id, turn_number, writes }));
+    expect(rows).toEqual([{ player_id: 'p_a', slot: 'slot1', ts: 100, chapter_id: 'chapter_02', turn_number: 5, writes: 1 }]);
   });
 
   it('keeps each player apart, lists the files and gives back the same save', async () => {
-    const env = { SESSION_SECRET: SECRET, WE_SAVES_DB: sqliteDb() };
+    const env = { SESSION_SECRET: SECRET, WE_SAVES_DB: fakeD1() };
     await putSave(env, 'slot3', { save: save(300, 'mine'), base: null });
     const mine = await call(env, '/api/saves', { player: 'p_a' });
     expect(mine.body.slots).toEqual({ slot1: null, slot2: null, slot3: { timestamp: 300, chapterId: 'chapter_02', turnNumber: 5 } });
@@ -112,7 +152,7 @@ describe('cloud saves in D1', () => {
   });
 
   it('lets only one of two devices replace the same synced copy at once, and keeps the copy it replaced', async () => {
-    const env = { SESSION_SECRET: SECRET, WE_SAVES_DB: sqliteDb() };
+    const env = { SESSION_SECRET: SECRET, WE_SAVES_DB: fakeD1() };
     await putSave(env, 'slot1', { save: save(100), base: null });
     const later = T0 + MIN_WRITE_GAP_MS;
     const [pc, phone] = await Promise.all([
@@ -124,8 +164,7 @@ describe('cloud saves in D1', () => {
     const winner = pc.status === 200 ? 200 : 250;
     const list = await call(env, '/api/saves', { player: 'p_a' });
     expect((list.body.slots as Record<string, { timestamp: number }>).slot1?.timestamp).toBe(winner);
-    const previous = env.WE_SAVES_DB.sql.prepare('SELECT ts FROM cloud_saves_previous WHERE player_id = ? AND slot = ?').get('p_a', 'slot1');
-    expect(previous).toEqual({ ts: 100 });
+    expect(env.WE_SAVES_DB.previous.get('p_a|slot1')?.ts).toBe(100);
 
     // The device that lost finds the other copy when it tries again, and the player chooses.
     const loser = winner === 200 ? save(250, 'phone') : save(200, 'pc');
@@ -134,11 +173,11 @@ describe('cloud saves in D1', () => {
     expect((retry.body.cloud as { timestamp: number }).timestamp).toBe(winner);
     const forced = await putSave(env, 'slot1', { save: loser, base: 100, force: true }, 'p_a', later + MIN_WRITE_GAP_MS);
     expect(forced.status).toBe(200);
-    expect(env.WE_SAVES_DB.sql.prepare('SELECT ts FROM cloud_saves_previous').get()).toEqual({ ts: winner });
+    expect(env.WE_SAVES_DB.previous.get('p_a|slot1')?.ts).toBe(winner);
   });
 
   it('keeps the per-file limits so the free daily allowance lasts', async () => {
-    const env = { SESSION_SECRET: SECRET, WE_SAVES_DB: sqliteDb() };
+    const env = { SESSION_SECRET: SECRET, WE_SAVES_DB: fakeD1() };
     await putSave(env, 'slot1', { save: save(1), base: null });
     const soon = await putSave(env, 'slot1', { save: save(2), base: 1 }, 'p_a', T0 + 1000);
     expect(soon.status).toBe(429);
@@ -153,11 +192,11 @@ describe('cloud saves in D1', () => {
     expect(over.body.error).toBe('daily-limit');
     const nextDay = await putSave(env, 'slot1', { save: save(base + 1), base }, 'p_a', T0 + 86_400_000);
     expect(nextDay.status).toBe(200);
-    expect(env.WE_SAVES_DB.sql.prepare('SELECT writes FROM cloud_saves').get()).toEqual({ writes: 1 });
+    expect(env.WE_SAVES_DB.rows.get('p_a|slot1')?.writes).toBe(1);
   });
 
   it('refuses a save too big for one D1 row, counted in bytes', async () => {
-    const env = { SESSION_SECRET: SECRET, WE_SAVES_DB: sqliteDb() };
+    const env = { SESSION_SECRET: SECRET, WE_SAVES_DB: fakeD1() };
     const big = JSON.stringify({ save: save(1, 'ă'.repeat(Math.ceil(MAX_SAVE_BYTES / 2))), base: null });
     expect(big.length).toBeLessThan(MAX_SAVE_BYTES);
     const res = await call(env, '/api/saves/slot1', { method: 'PUT', raw: big, player: 'p_a' });
@@ -165,7 +204,7 @@ describe('cloud saves in D1', () => {
   });
 
   it('says the store is unavailable when D1 refuses, so the device keeps its copy', async () => {
-    const env = { SESSION_SECRET: SECRET, WE_SAVES_DB: sqliteDb(true) };
+    const env = { SESSION_SECRET: SECRET, WE_SAVES_DB: fakeD1(true) };
     expect((await putSave(env, 'slot1', { save: save(1), base: null })).status).toBe(503);
     expect((await call(env, '/api/saves', { player: 'p_a' })).status).toBe(503);
   });
