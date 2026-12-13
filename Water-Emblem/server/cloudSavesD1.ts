@@ -39,17 +39,26 @@ export const SCHEMA = [
     stored_at INTEGER NOT NULL,
     day TEXT NOT NULL,
     writes INTEGER NOT NULL,
+    generation INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (player_id, slot)
   )`,
-  `CREATE TABLE IF NOT EXISTS cloud_saves_previous (
+  // PLAN item 217: the copies a file replaced, so a player can go back after a bad save.
+  // Each write fills position generation % OLDER_VERSIONS, so a file never holds more rows.
+  `CREATE TABLE IF NOT EXISTS cloud_save_versions (
     player_id TEXT NOT NULL,
     slot TEXT NOT NULL,
+    position INTEGER NOT NULL,
     ts INTEGER NOT NULL,
+    chapter_id TEXT NOT NULL,
+    turn_number INTEGER NOT NULL,
     save TEXT NOT NULL,
     replaced_at INTEGER NOT NULL,
-    PRIMARY KEY (player_id, slot)
+    PRIMARY KEY (player_id, slot, position)
   )`,
 ];
+
+/** Older copies kept per file in the cloud; with the current one a player has 5 (PLAN item 217). */
+export const OLDER_VERSIONS = 4;
 
 const ready = new WeakMap<SaveDb, Promise<void>>();
 
@@ -104,6 +113,12 @@ async function route(request: Request, db: SaveDb, playerId: string, now: number
     return reply(200, { slots });
   }
 
+  const versions = versionPath(path);
+  if (versions) {
+    if (request.method !== 'GET') return reply(405, { error: 'method' });
+    return versions.ts === null ? listVersions(db, playerId, versions.slot) : getVersion(db, playerId, versions.slot, versions.ts);
+  }
+
   const slot = slotOf(path);
   if (!slot) return reply(404, { error: 'not-found' });
 
@@ -122,6 +137,33 @@ async function route(request: Request, db: SaveDb, playerId: string, now: number
   const put = await readPut(request);
   if (put instanceof Response) return put;
   return write(db, playerId, slot, put.save, put.meta, put.base, put.force, now);
+}
+
+/** /api/saves/slotN/versions and /api/saves/slotN/versions/<time>. */
+function versionPath(path: string): { slot: string; ts: number | null } | null {
+  const match = /^\/api\/saves\/(slot[1-3])\/versions(?:\/(\d{1,15}))?$/.exec(path);
+  const slot = match?.[1];
+  if (!slot || !slotOf(`${SAVES_API}/${slot}`)) return null;
+  const ts = match?.[2];
+  return { slot, ts: ts === undefined ? null : Number(ts) };
+}
+
+async function listVersions(db: SaveDb, playerId: string, slot: string): Promise<Response> {
+  const { results } = await db.prepare(`SELECT ts, chapter_id, turn_number FROM cloud_save_versions
+    WHERE player_id = ? AND slot = ? ORDER BY ts DESC`).bind(playerId, slot).all<Row>();
+  return reply(200, { versions: results.map(metaOf) });
+}
+
+async function getVersion(db: SaveDb, playerId: string, slot: string, ts: number): Promise<Response> {
+  const row = await db.prepare('SELECT save FROM cloud_save_versions WHERE player_id = ? AND slot = ? AND ts = ?')
+    .bind(playerId, slot, ts).first<{ save: string }>();
+  if (!row) return reply(404, { error: 'not-found' });
+  try {
+    const save: unknown = JSON.parse(row.save);
+    return saveMeta(save) ? reply(200, { save }) : reply(404, { error: 'not-found' });
+  } catch {
+    return reply(404, { error: 'not-found' });
+  }
 }
 
 async function current(db: SaveDb, playerId: string, slot: string): Promise<Row | null> {
@@ -156,13 +198,15 @@ async function write(
   } else {
     const guard = [playerId, slot, row.ts, now - MIN_WRITE_GAP_MS, day, DAILY_WRITES];
     const [, updated] = await db.batch([
-      // Keeps the copy being replaced, under the same guard, so both happen or neither does.
-      db.prepare(`INSERT INTO cloud_saves_previous (player_id, slot, ts, save, replaced_at)
-        SELECT player_id, slot, ts, save, ? FROM cloud_saves WHERE ${GUARD}
-        ON CONFLICT (player_id, slot) DO UPDATE SET ts = excluded.ts, save = excluded.save, replaced_at = excluded.replaced_at`)
+      // Keeps the copy being replaced as one of the older versions, under the same guard,
+      // so both happen or neither does; the oldest of the four is the one overwritten.
+      db.prepare(`INSERT INTO cloud_save_versions (player_id, slot, position, ts, chapter_id, turn_number, save, replaced_at)
+        SELECT player_id, slot, generation % ${OLDER_VERSIONS}, ts, chapter_id, turn_number, save, ? FROM cloud_saves WHERE ${GUARD}
+        ON CONFLICT (player_id, slot, position) DO UPDATE SET ts = excluded.ts, chapter_id = excluded.chapter_id,
+        turn_number = excluded.turn_number, save = excluded.save, replaced_at = excluded.replaced_at`)
         .bind(now, ...guard),
       db.prepare(`UPDATE cloud_saves SET ts = ?, chapter_id = ?, turn_number = ?, save = ?, stored_at = ?,
-        writes = CASE WHEN day = ? THEN writes + 1 ELSE 1 END, day = ? WHERE ${GUARD}`)
+        writes = CASE WHEN day = ? THEN writes + 1 ELSE 1 END, day = ?, generation = generation + 1 WHERE ${GUARD}`)
         .bind(meta.timestamp, meta.chapterId, meta.turnNumber, text, now, day, day, ...guard),
     ]);
     changed = updated?.meta.changes ?? 0;

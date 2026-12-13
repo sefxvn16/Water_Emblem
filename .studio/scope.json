@@ -1,7 +1,8 @@
 {
-  "task_id": "216-cloud-saves-d1",
+  "task_id": "216-217-cloud-saves",
   "plan_items": [
-    216
+    216,
+    217
   ],
   "declared_by": "claude",
   "declared_at": "2026-12-13",
@@ -11,7 +12,14 @@
     "Water-Emblem/server/cloudSaves.ts",
     "Water-Emblem/server/cloudSavesD1.ts",
     "Water-Emblem/server/playerAccount.ts",
-    "Water-Emblem/tests/core/cloudSavesD1.test.ts"
+    "Water-Emblem/tests/core/cloudSavesD1.test.ts",
+    "Water-Emblem/src/storage/saveBackups.ts",
+    "Water-Emblem/src/ui/SaveVersionsModal.tsx",
+    "Water-Emblem/src/ui/SaveSlotsModal.tsx",
+    "Water-Emblem/src/appMain.tsx",
+    "Water-Emblem/src/account/cloudSync.ts",
+    "Water-Emblem/tests/core/saveBackups.test.ts",
+    "Water-Emblem/tests/core/cloudVersionsClient.test.ts"
   ],
-  "note": "Cloud saves move from Workers KV to D1 (atomic check-and-write); KV path kept when D1 is not bound."
+  "note": "Cloud saves move from Workers KV to D1 (atomic check-and-write); KV path kept when D1 is not bound. Item 217: last 5 copies of each save file on the device and 4 older ones in D1, with a restore screen."
 }
