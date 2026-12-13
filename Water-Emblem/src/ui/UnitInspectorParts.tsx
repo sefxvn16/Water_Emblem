@@ -46,11 +46,13 @@ export const StatRow: React.FC<{
   valueColor?: string;
   divider?: boolean;
   tone?: FactionTone;
-}> = ({ label, value, valueColor, divider = true, tone = FACTION_TONES.player }) => (
+  /** Vertical padding in px (the fixed-size panel uses a tighter 4). */
+  pad?: number;
+}> = ({ label, value, valueColor, divider = true, tone = FACTION_TONES.player, pad = 6 }) => (
   <div
     style={{
       ...statRowStyle,
-      padding: '6px 0',
+      padding: `${pad}px 0`,
       borderBottom: divider ? `1px solid ${tone.hairline}` : 'none',
     }}
   >
@@ -88,7 +90,9 @@ export const WeaponCell: React.FC<{
   uses: number | string;
   icon: string;
   tone?: FactionTone;
-}> = ({ name, uses, icon, tone = FACTION_TONES.player }) => (
+  /** Tighter padding for the fixed-size panel (PLAN item 221). */
+  compact?: boolean;
+}> = ({ name, uses, icon, tone = FACTION_TONES.player, compact = false }) => (
   <div
     style={{
       display: 'flex',
@@ -97,7 +101,7 @@ export const WeaponCell: React.FC<{
       backgroundColor: tone.panel,
       border: `1px solid ${tone.hairline}`,
       borderRadius: DS_RADII.panel,
-      padding: '8px 12px',
+      padding: compact ? '4px 10px' : '8px 12px',
       minWidth: 0,
     }}
   >
