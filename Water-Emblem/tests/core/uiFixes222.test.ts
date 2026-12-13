@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { renderToString } from 'react-dom/server';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { CompactForecastWindow, ForecastAttackButton } from '../../src/ui/CompactForecastWindow';
+import { CompactForecastWindow } from '../../src/ui/CompactForecastWindow';
 import { ForecastWeaponRow } from '../../src/ui/ForecastWeaponRow';
 import { SkillsTab, SupportsTab } from '../../src/ui/UnitInspectorTabs';
 import { GearRow } from '../../src/ui/UnitInspectorParts';
@@ -33,26 +33,25 @@ describe('PLAN item 222: owner UI fixes', () => {
     expect(src).not.toMatch(/`Talk: |`Visit \(|'Seize Gate'|`Dance: |`Imitate: /);
   });
 
-  it('puts the forecast close button on the right, like every other panel', () => {
+  it('puts Attack and Cancel inside the forecast, with no close button (owner 2026-12-14)', () => {
     const a = unit('a', 'Ally');
     const d = unit('d', 'Foe');
     const f: CombatForecast = { attacker: side(a), defender: side(d), distance: 1 };
-    const html = renderToString(React.createElement(CompactForecastWindow, { forecast: f, attacker: a, defender: d, onConfirm: () => {}, onCancel: () => {}, attackInRow: true }));
-    expect(html.indexOf('COMBAT FORECAST')).toBeLessThan(html.indexOf('aria-label="Cancel"'));
-    // With attackInRow the Attack button lives beside the weapons instead.
-    expect(html).not.toContain('aria-label="⚔️ Attack!"');
+    const html = renderToString(React.createElement(CompactForecastWindow, { forecast: f, attacker: a, defender: d, onConfirm: () => {}, onCancel: () => {} }));
+    expect(html.indexOf('data-testid="forecast-actions"')).toBeGreaterThan(html.indexOf('COMBAT FORECAST'));
+    expect(html).toContain('aria-label="⚔️ Attack!"');
+    expect(html).toContain('aria-label="Cancel"');
+    expect(html).not.toContain('✕');
   });
 
-  it('places Attack at the end of the weapon row, one bottom group', () => {
+  it('keeps the weapon row free of the Attack button', () => {
     const html = renderToString(React.createElement(ForecastWeaponRow, {
       unit: unit('a', 'Ally').unit as unknown as GridUnit,
       weapons: [],
       selectedItemId: null,
       onPick: () => {},
-      trailing: React.createElement(ForecastAttackButton, { onConfirm: () => {} }),
     }));
-    expect(html).toContain('data-testid="forecast-bottom-group"');
-    expect(html).toContain('aria-label="⚔️ Attack!"');
+    expect(html).not.toContain('aria-label="⚔️ Attack!"');
   });
 
   it('shows two equal skill slots, the empty one dashed', () => {

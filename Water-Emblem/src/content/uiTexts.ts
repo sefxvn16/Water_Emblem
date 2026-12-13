@@ -23,6 +23,10 @@ export const UI_TEXTS: Record<string, string> = {
   settings_chapter_01: '🗺️ Chapter 1: Marth Embarks (30x13)',
   settings_chapter_02: '🗺️ Chapter 2: The Pirates of Galder (30x15)',
   settings_chapter_03: '🗺️ Chapter 3: The Devil Mountain (30x20)',
+  forecast_attack: 'Attack',
+  forecast_cancel: 'Cancel',
+  phase_player: 'Player Phase',
+  phase_enemy: 'Enemy Phase',
 };
 
 /** Where each text shows, for the admin page. */
@@ -46,4 +50,8 @@ export const UI_TEXT_PLACES: Record<string, string> = {
   settings_chapter_01: 'Cài đặt: tên lựa chọn Chương 1',
   settings_chapter_02: 'Cài đặt: tên lựa chọn Chương 2',
   settings_chapter_03: 'Cài đặt: tên lựa chọn Chương 3',
+  forecast_attack: 'Bảng dự báo: nút Tấn công',
+  forecast_cancel: 'Bảng dự báo: nút Huỷ',
+  phase_player: 'Dải chuyển lượt: lượt quân ta',
+  phase_enemy: 'Dải chuyển lượt: lượt địch',
 };

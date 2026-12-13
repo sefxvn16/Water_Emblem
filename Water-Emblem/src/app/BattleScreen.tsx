@@ -3,7 +3,8 @@ import { Grid2D } from '../renderer/Grid2D';
 import { canOpenChest, canOpenDoor } from '../core/chapter/events';
 import { getClassDefinition, hasMasterSeal, PROMOTION_LEVEL } from '../core/class/classRules';
 import { BattleSettingsMenu, HUD_SIZE } from '../ui/BattleSettingsMenu';
-import { CompactForecastWindow, ForecastAttackButton } from '../ui/CompactForecastWindow';
+import { CompactForecastWindow } from '../ui/CompactForecastWindow';
+import { PhaseBanner } from '../ui/PhaseBanner';
 import { ActionMenuWindow } from '../ui/ActionMenuWindow';
 import { WeaponPickerWindow } from '../ui/WeaponPickerWindow';
 import { ForecastWeaponRow } from '../ui/ForecastWeaponRow';
@@ -93,6 +94,8 @@ export function BattleScreen({ g }: { readonly g: Game }) {
         )}
       />
 
+      <PhaseBanner phase={turnState.activePhase} turnNumber={turnState.turnNumber} />
+
       {isProcessingAI && (
         // PLAN 224 (FE12 QoL): Skip plays the rest of the enemy phase instantly.
         <button
@@ -119,7 +122,6 @@ export function BattleScreen({ g }: { readonly g: Game }) {
           attacker={selectedExtUnit}
           defender={selectedTarget}
           onConfirm={handleConfirmAttack}
-          attackInRow
           onCancel={() => {
             // PLAN item 219: weapons are switched in the row under the
             // forecast, so Cancel goes straight back to the command popup.
@@ -135,7 +137,6 @@ export function BattleScreen({ g }: { readonly g: Game }) {
           weapons={usableWeaponsForTarget(selectedTarget)}
           selectedItemId={selectedExtUnit.weapon?.id ?? null}
           onPick={handlePickWeapon}
-          trailing={<ForecastAttackButton onConfirm={handleConfirmAttack} />}
         />
       )}
 
