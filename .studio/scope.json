@@ -41,6 +41,8 @@
     "Water-Emblem/tests/core/combat.test.ts",
     "Water-Emblem/tools/e2e_record/recordChapter1.spec.ts",
     "Water-Emblem/tools/e2e_record/recordChapter2.spec.ts",
-    "Water-Emblem/tools/e2e_record/recordChapter3.spec.ts"
+    "Water-Emblem/tools/e2e_record/recordChapter3.spec.ts",
+    "Water-Emblem/tools/e2e_record/recorder.ts",
+    "Water-Emblem/tools/e2e_record/playwright.record.config.ts"
   ]
 }

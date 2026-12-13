@@ -145,7 +145,8 @@ test('Chapter 1 can be played from opening to seize and Chapter 2 preparation', 
           // class skills can wipe the rest of the army, which stalled the
           // recorder forever with Marth hiding).
           const livingAllies = units.filter(({ unit }) => unit.faction === 'player' && !unit.isDead && unit.id !== 'marth');
-          const marthAlone = livingAllies.length === 0
+          // After turn 15 Marth stops hiding, so a stalled map still ends.
+          const marthAlone = turn > 15 || livingAllies.length === 0
             || (livingAllies.length === 1 && livingAllies[0].stats.hp <= 8);
           if (id === 'marth' && !marthAlone) {
             if (fieldEnemies.length > 0) return null;
@@ -187,7 +188,7 @@ test('Chapter 1 can be played from opening to seize and Chapter 2 preparation', 
       const bestAttack = attacks[0];
 
       const livingAlliesNow = units.filter(({ unit }) => unit.faction === 'player' && !unit.isDead && unit.id !== 'marth');
-      const marthAloneNow = livingAlliesNow.length === 0
+      const marthAloneNow = turn > 15 || livingAlliesNow.length === 0
         || (livingAlliesNow.length === 1 && livingAlliesNow[0].stats.hp <= 8);
 
       let destination: Position;

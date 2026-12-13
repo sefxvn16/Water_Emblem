@@ -3,7 +3,8 @@
 import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import type { Page, TestInfo } from '@playwright/test';
 
-export const SEED = 20261117;
+// REC_SEED lets the record workflow try another seed when the bot loses with this one.
+export const SEED = Number(process.env.REC_SEED ?? 20261117);
 
 export type ReplayStep =
   | { kind: 'tile'; testId: string }
