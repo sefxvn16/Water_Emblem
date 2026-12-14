@@ -22,7 +22,7 @@ export function useUnitCommands(g: GameStateApi & ChapterLoadingApi & BoardDeriv
     danceTarget, doorAtPendingPos, endUnitTurn, executeWithMove, extendedUnits, gold, imitateTarget,
     mapData, openAttackForecast, openedDoorKeys, pendingMovePos, popupIdRef, queueOverflows,
     selectAttackTarget, selectedExtUnit, selectedTarget, setActiveVillageDialogue,
-    setChapterOutcome, setCombatForecast, setCombatLog, setExtendedUnits,
+    setAttackTargeting, setChapterOutcome, setCombatForecast, setCombatLog, setExtendedUnits,
     setGold, setPopupQueue, setSelectedTarget, setStaffTargeting, setVillageStates,
     setWeaponPickerOpen, syncState, talkTarget, turnManager, turnState, villageStates,
   } = g;
@@ -279,11 +279,13 @@ export function useUnitCommands(g: GameStateApi & ChapterLoadingApi & BoardDeriv
   // trước — đúng 1 mục tiêu thì chọn luôn, từ 2 mục tiêu thì khóa chọn
   // mục tiêu trong tầm đánh. Vũ khí chọn sau khi đã có mục tiêu
   // (selectAttackTarget), rồi mới hiện dự báo.
-  // PLAN item 234 (owner 2026-12-14): Attack opens the forecast on the first
-  // target at once; tapping another enemy in range switches the forecast.
   const handleAttack = () => {
-    const target = attackableTargets[0];
-    if (target) selectAttackTarget(target);
+    if (attackableTargets.length === 1) {
+      const target = attackableTargets[0];
+      if (target) selectAttackTarget(target);
+    } else if (attackableTargets.length > 0) {
+      setAttackTargeting(true);
+    }
   };
   const handlePickWeapon = (itemId: string) => {
     if (!selectedExtUnit) return;
