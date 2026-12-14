@@ -1,15 +1,14 @@
 {
-  "task_id": "53-fe3-audit",
+  "task_id": "53-pirate5-iron-axe",
   "plan_items": [
     53
   ],
-  "declared_by": "claude",
-  "declared_at": "2026-12-12",
+  "declared_by": "Muse",
+  "declared_at": "2026-12-14",
   "allow": [
     "PLAN.md",
     "Game_Design/campaign.md",
     "Water-Emblem/data/chapters/chapter_01_talys.json",
-    "Water-Emblem/data/chapters/chapter_02_galder.json",
     "Water-Emblem/tests/core/fe3ChapterAudit.test.ts"
   ]
 }

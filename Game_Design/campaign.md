@@ -132,7 +132,7 @@ Nguồn FE3 đọc ngày 2026-12-12: [Serenes Forest bảng địch Book 1](http
 | Hạng mục | FE3 | JSON | Kết quả |
 |---|---|---|---|
 | Gazzak | Pirate cấp 5, Iron Axe | `gazzak` pirate cấp 5, Iron Axe; mở màn di chuyển lên Gate | Khớp |
-| Pirate cấp 1 | 10, đều Iron Axe | 9 Iron Axe, `enemy_pirate_5` Hand Axe | Lệch 1. Đã sửa `enemy_pirate_11` về Iron Axe; `enemy_pirate_5` giữ Hand Axe vì `tests/core/batchA.test.ts` (test có sẵn, không được sửa) tính tỉ lệ trúng theo Hand Axe. Đổi cần chủ dự án duyệt sửa test. |
+| Pirate cấp 1 | 10, đều Iron Axe | 10 Iron Axe | Khớp. Đã sửa `enemy_pirate_11` và `enemy_pirate_5` từ Hand Axe về Iron Axe (chủ dự án duyệt sửa `enemy_pirate_5` ngày 2026-12-14 sau khi kiểm FE3 và FE11 đều là Iron Axe). |
 | Pirate cấp 3 | 1, Iron Axe | `enemy_pirate_4` | Khớp |
 | Hunter, Thief | 1 Hunter cấp 1 Iron Bow, 1 Thief cấp 1 Iron Sword | khớp | Khớp |
 | Làng | Đông 5.000G, tây Vulnerary | khớp | Khớp |

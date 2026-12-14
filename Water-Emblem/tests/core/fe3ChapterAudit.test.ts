@@ -46,8 +46,7 @@ function expectRows(chapterFile: string, rows: Row[]) {
 
 const chapter1: Row[] = [
   { key: 'pirate lv5 iron_axe', fe3: 1, json: 1 }, // Gazzak
-  { key: 'pirate lv1 iron_axe', fe3: 10, json: 9 },
-  { key: 'pirate lv1 hand_axe', fe3: 0, json: 1, note: 'enemy_pirate_5: tests/core/batchA.test.ts dựa trên Hand Axe' },
+  { key: 'pirate lv1 iron_axe', fe3: 10, json: 10 },
   { key: 'pirate lv3 iron_axe', fe3: 1, json: 1 },
   { key: 'hunter lv1 iron_bow', fe3: 1, json: 1 },
   { key: 'thief lv1 iron_sword', fe3: 1, json: 1 },
