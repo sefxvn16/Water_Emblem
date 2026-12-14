@@ -182,6 +182,8 @@ export function executeSingleEnemyAction(
       openedDoors: context.openedDoors,
       unitInventoriesMap: new Map(workingUnits.map((u) => [u.unit.id, u.inventory])),
       itemsCatalog: context.itemById,
+      bossUnitIds: new Set(workingUnits.filter((u) => u.isBoss === true).map((u) => u.unit.id)),
+      lordUnitId: context.chapter.lordUnitId,
     });
   }
 

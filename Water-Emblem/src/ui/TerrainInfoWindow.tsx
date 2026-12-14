@@ -1,9 +1,12 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import type { Position } from '../core/grid/types';
 import { defaultTerrainRegistry } from '../core/grid/terrain';
 import { DS_COLORS, DS_RADII, DS_Z, sharedPanelStyle } from './designSystem';
 import { getTileRect } from './tileAnchor';
-import { useAnchoredOverlay, type OverlayCorner } from './overlayAnchor';
+import { useAnchoredOverlay } from './overlayAnchor';
+import { nextPhoneCardSide, phoneCardRect, type PhoneCardSide } from './phoneCardSide';
+
+const BOX_WIDTH = 160;
 
 interface TerrainInfoWindowProps {
   terrainId: string;
@@ -13,19 +16,22 @@ interface TerrainInfoWindowProps {
 /** FE3-style terrain info popup: compact box showing terrain name and avoid bonus (Image 2). */
 export const TerrainInfoWindow: React.FC<TerrainInfoWindowProps> = ({ terrainId, tile }) => {
   const terrain = defaultTerrainRegistry.get(terrainId);
-  // Same side rule as the hover banner; flips when the map scrolls or resizes.
+  // PLAN item 236 (owner 2026-12-14): always bottom-left; moves to the other
+  // side only when the box covers the tile or lies within one tile of it, and
+  // stays there while that side is clear (same rule as the phone unit card).
   const rect = getTileRect(tile);
-  const tileCenterX = rect ? (rect.left + rect.right) / 2 : null;
-  const prefer: OverlayCorner =
-    tileCenterX === null || typeof window === 'undefined' || tileCenterX >= window.innerWidth / 2
-      ? 'bottom-left'
-      : 'bottom-right';
-  const { ref, style: anchorStyle } = useAnchoredOverlay({
-    tile,
-    width: 160,
-    prefer,
-    avoidHudCluster: true,
-  });
+  const sideRef = useRef<PhoneCardSide>('left');
+  const { ref } = useAnchoredOverlay({ tile, width: BOX_WIDTH, prefer: 'bottom-left', avoidHudCluster: true });
+  let anchorStyle: React.CSSProperties = { position: 'fixed', left: 16, bottom: 16 };
+  if (typeof window !== 'undefined') {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const boxW = Math.min(ref.current?.offsetWidth ?? BOX_WIDTH, vw - 32);
+    const boxH = ref.current?.offsetHeight ?? 70;
+    sideRef.current = nextPhoneCardSide(sideRef.current, [rect], boxW, boxH, vw, vh);
+    const pos = phoneCardRect(sideRef.current, boxW, boxH, vw, vh);
+    anchorStyle = { position: 'fixed', left: pos.left, top: pos.top };
+  }
 
   if (!terrain) return null;
 

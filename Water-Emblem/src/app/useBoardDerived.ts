@@ -4,7 +4,7 @@ import { calculateMovementRange } from '../core/grid/pathfinding';
 import { getManhattanDistance } from '../core/combat/calculator';
 import { canAttackAtDistance, getAttackWeapons } from '../core/combat/equip';
 import { getAttackRange } from '../core/class/classRules';
-import { computeAttackRangeKeys } from '../core/grid/threatRange';
+import { computeAttackRangeKeys, computeMoveAttackFringeKeys } from '../core/grid/threatRange';
 import { type UnitDisplay } from '../renderer/Grid2D';
 import { buildBoardView } from '../core/grid/boardView';
 import { computeDangerZone, computeInspectedEnemyThreatKeys } from '../core/simulation/enemyTurnSimulation';
@@ -77,6 +77,19 @@ export function useBoardDerived(g: GameStateApi & ChapterLoadingApi) {
     const ranges = getAttackWeapons(selectedExtUnit, ITEM_BY_ID).map((w) => getAttackRange(selectedExtUnit.unit, w.definition, terrainId));
     return computeAttackRangeKeys(pos, ranges, mapData);
   }, [pickingTarget, selectedExtUnit, pendingMovePos, mapData]);
+  // PLAN item 236 (owner 2026-12-14): a selected ally that has not moved yet
+  // shows its blue move area with a red edge of the tiles it could strike.
+  const moveFringeKeys = useMemo(() => {
+    if (pickingTarget || !selectedExtUnit || pendingMovePos || selectedExtUnit.unit.faction !== 'player' || !turnState.reachableTiles) return NO_KEYS;
+    const weapons = getAttackWeapons(selectedExtUnit, ITEM_BY_ID);
+    if (weapons.length === 0) return NO_KEYS;
+    const moveTiles = Array.from(turnState.reachableTiles.values(), ({ position }) => position);
+    return computeMoveAttackFringeKeys(
+      moveTiles,
+      (tile) => weapons.map((w) => getAttackRange(selectedExtUnit.unit, w.definition, mapData.grid[tile.y]?.[tile.x])),
+      mapData,
+    );
+  }, [pickingTarget, selectedExtUnit, pendingMovePos, turnState.reachableTiles, mapData]);
   const displayReachableKeys = pickingTarget ? NO_KEYS : (selectedExtUnit ? reachableKeys : null) ?? NO_KEYS;
   const enemyReachKeys = useMemo(
     () => (inspectedThreatKeys ? new Set([...inspectedThreatKeys, ...(enemyReachableKeys ?? [])]) : null),
@@ -135,7 +148,7 @@ export function useBoardDerived(g: GameStateApi & ChapterLoadingApi) {
     attackTargetKeys: warpTargeting ? warpDestinationKeys : staffTargeting ? staffTargetKeys : tradeTargeting ? tradeTargetKeys : attackTargetKeys,
     selected: selectedUnit?.position ?? null,
     inspected: inspectedEnemy?.unit.position ?? null,
-    attackRangeKeys,
+    attackRangeKeys: moveFringeKeys.size > 0 ? moveFringeKeys : attackRangeKeys,
     targeted: combatForecast && selectedTarget ? selectedTarget.unit.position : null,
   });
   // PLAN item 234: with a mouse, the arrow follows the hovered reachable tile

@@ -2,9 +2,11 @@ import { expect, test } from '@playwright/test';
 import { closeSettings, dismissRewardPopup } from './settingsMenu';
 
 // PLAN item 183: the content admin page renames things without code, and the game shows the new name.
-test('the title screen links to the content admin page', async ({ page }) => {
+// PLAN item 236 (owner 2026-12-14): the title screen has no link to it; the page opens at /?admin.
+test('the content admin page opens by its address, not from the title screen', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: /QUẢN TRỊ NỘI DUNG/ }).click();
+  await expect(page.getByRole('link', { name: /QUẢN TRỊ NỘI DUNG/ })).toHaveCount(0);
+  await page.goto('/?admin');
   await expect(page.getByRole('heading', { name: 'Quản trị nội dung' })).toBeVisible();
 });
 

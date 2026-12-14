@@ -82,3 +82,24 @@ export function computeAttackRangeKeys(
   }
   return keys;
 }
+
+/**
+ * Red edge around a selected unit's blue move area (PLAN item 236, Fire
+ * Emblem style): tiles it could strike from any tile it can move to, minus the
+ * move area itself. `rangesAt` gives the weapon ranges on a tile (terrain can
+ * change them).
+ */
+export function computeMoveAttackFringeKeys(
+  moveTiles: readonly Position[],
+  rangesAt: (tile: Position) => readonly { min: number; max: number }[],
+  map: { readonly width: number; readonly height: number },
+): Set<string> {
+  const moveKeys = new Set(moveTiles.map(tileKey));
+  const fringe = new Set<string>();
+  for (const tile of moveTiles) {
+    for (const key of computeAttackRangeKeys(tile, rangesAt(tile), map)) {
+      if (!moveKeys.has(key)) fringe.add(key);
+    }
+  }
+  return fringe;
+}

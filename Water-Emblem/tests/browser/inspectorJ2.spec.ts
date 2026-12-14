@@ -44,7 +44,8 @@ async function inspectorStyles(page: Page) {
     const cs = getComputedStyle(el);
     return { backgroundColor: cs.backgroundColor, borderColor: cs.borderColor, color: cs.color };
   });
-  const accent = await page.getByTestId('inspector-accent').evaluate((el) => getComputedStyle(el).backgroundColor);
+  // PLAN item 236 (owner 2026-12-14): the coloured bar on top is gone, for every faction.
+  const accent = await page.getByTestId('inspector-accent').count();
   const chip = await page.getByTestId('inspector-chip').textContent();
   return { panel, accent, chip };
 }
@@ -103,14 +104,14 @@ test('unit-inspector/B faction tones — player and enemy', async ({ page }) => 
   await openInspector(page, 24, 5);
   expect(await inspectorStyles(page)).toEqual({
     panel: { backgroundColor: 'rgb(16, 26, 46)', borderColor: 'rgb(201, 162, 39)', color: 'rgb(248, 250, 252)' },
-    accent: 'rgb(59, 130, 246)',
+    accent: 0,
     chip: 'Player',
   });
   await page.getByRole('button', { name: 'Close unit details' }).click();
   await openInspector(page, 6, 4);
   expect(await inspectorStyles(page)).toEqual({
     panel: { backgroundColor: 'rgb(43, 23, 25)', borderColor: 'rgb(201, 162, 39)', color: 'rgb(248, 250, 252)' },
-    accent: 'rgb(239, 68, 68)',
+    accent: 0,
     chip: 'Enemy',
   });
   await page.getByTestId('inspector').screenshot({ path: `${AFTER}/02-inspector-enemy.png` });

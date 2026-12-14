@@ -147,7 +147,8 @@ describe('content pack (PLAN item 183)', () => {
     expect(after.weapon?.name).toBe('Rapier');
   });
 
-  it('the title screen links to the content admin page', async () => {
+  // PLAN item 236 (owner 2026-12-14): the link was taken off the title screen.
+  it('the title screen has no link to the content admin page', async () => {
     const { renderToString } = await import('react-dom/server');
     const React = await import('react');
     const { TitleScreen } = await import('../../src/ui/TitleScreen');
@@ -156,7 +157,7 @@ describe('content pack (PLAN item 183)', () => {
       onStartNewGame: noop, onOpenSaveSlots: noop, onOpenWorldMap: noop, onContinueGame: noop,
       isMuted: true, onToggleMute: noop, difficulty: 'normal', onDifficultyChange: noop,
     } as never));
-    expect(html).toContain('href="/?admin"');
-    expect(html).toContain('QUẢN TRỊ NỘI DUNG');
+    expect(html).not.toContain('href="/?admin"');
+    expect(html).not.toContain('QUẢN TRỊ NỘI DUNG');
   });
 });

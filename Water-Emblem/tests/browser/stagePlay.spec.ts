@@ -22,8 +22,10 @@ test('Play without a saved stage explains what to do', async ({ page }) => {
   await expect(page.getByRole('alert')).toContainText('Không tìm thấy màn để chơi thử');
 });
 
-test('the title screen links to the stage editor', async ({ page }) => {
+// PLAN item 236 (owner 2026-12-14): the title screen has no link to it; the editor opens at /?editor.
+test('the stage editor opens by its address, not from the title screen', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: /TRÌNH SỬA MÀN/ }).click();
+  await expect(page.getByRole('link', { name: /TRÌNH SỬA MÀN/ })).toHaveCount(0);
+  await page.goto('/?editor');
   await expect(page.getByRole('heading', { name: 'Trình sửa màn chơi' })).toBeVisible();
 });
