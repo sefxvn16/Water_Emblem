@@ -34,7 +34,7 @@ export function BattleScreen({ g }: { readonly g: Game }) {
     handleSave, handleSeize, handleStaff, handleTalk, handleTileClick, handleTileHover,
     handleToggleMounted, handleToggleMute, handleTrade, handleTransform, handleUseVulnerary,
     handleVisitVillage, handleVolume, imitateTarget, isMuted, isProcessingAI, loadChapter,
-    moveCommitted, pendingMovePos, plannedPath, selectedExtUnit, selectedTarget,
+    moveCommitted, pendingMovePos, plannedPath, hoverPath, selectedExtUnit, selectedTarget,
     setActiveScreen, setArenaOpen, setAutoEndTurnState, setCombatForecast, setInspectedTile,
     setSaveSlotsMode, setSelectedTarget, setShopOpen, setStorageOpen,
     setWeaponPickerOpen, shopChangedRef, shopOpen, showPreparation, showStoryIntro, staffTargeting,
@@ -54,7 +54,7 @@ export function BattleScreen({ g }: { readonly g: Game }) {
           <div style={{ display: 'flex', width: 'max-content', minWidth: '100%', minHeight: '100%', boxSizing: 'border-box', padding: `${HUD_CLEAR}px ${HUD_CLEAR}px ${HUD_CLEAR}px 8px` }}>
             <Grid2D
               board={boardView}
-              movementPath={moveCommitted ? null : plannedPath}
+              movementPath={moveCommitted ? null : plannedPath ?? hoverPath}
               pendingDestination={pendingMovePos}
               activeMovingUnit={activeMovingUnit}
               getUnitDisplay={getUnitDisplay}

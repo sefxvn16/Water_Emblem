@@ -147,6 +147,32 @@ const UnitToken: React.FC<{ unit: UnitDisplay; selected: boolean; traveling: boo
   );
 };
 
+const MOVE_BLUE = 'rgba(40, 96, 232, 0.38)';
+const RANGE_RED = 'rgba(230, 36, 36, 0.5)';
+
+/** White corner brackets on the forecast's target tile (PLAN item 234). */
+const TargetBrackets: React.FC = () => (
+  <div data-testid="target-brackets" style={{ position: 'absolute', inset: 2, zIndex: 27, pointerEvents: 'none' }}>
+    {([['top', 'left'], ['top', 'right'], ['bottom', 'left'], ['bottom', 'right']] as const).map(([v, h]) => {
+      return (
+        <div
+          key={`${v}-${h}`}
+          style={{
+            position: 'absolute',
+            [v]: 0,
+            [h]: 0,
+            width: 16,
+            height: 16,
+            [`border${v === 'top' ? 'Top' : 'Bottom'}`]: '4px solid #fff',
+            [`border${h === 'left' ? 'Left' : 'Right'}`]: '4px solid #fff',
+            filter: 'drop-shadow(0 0 1px #0f172a)',
+          }}
+        />
+      );
+    })}
+  </div>
+);
+
 export const Grid2D: React.FC<Grid2DProps> = ({
   board,
   movementPath,
@@ -214,7 +240,7 @@ export const Grid2D: React.FC<Grid2DProps> = ({
           const terrain = TERRAIN_COLORS[terrainId] ?? FALLBACK_TERRAIN;
           const unit = unitId === null ? undefined : getUnitDisplay(unitId);
           const isPendingDest = pendingDestination && pendingDestination.x === x && pendingDestination.y === y;
-          const { reachable, danger, attackTarget, selected, inspected } = overlay;
+          const { reachable, danger, attackTarget, attackRange, targeted, selected, inspected } = overlay;
 
           return (
             <div
@@ -284,20 +310,15 @@ export const Grid2D: React.FC<Grid2DProps> = ({
                 transition: 'all 0.15s ease',
               }}
             >
-              {danger && !reachable && (
-                <div style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(239, 83, 80, 0.25)', pointerEvents: 'none' }} />
+              {/* PLAN item 234: FE-style fills — blue where the unit can go, one
+                  red for enemy danger and for the attacker's weapon range. */}
+              {(attackRange || (danger && !reachable)) && (
+                <div style={{ position: 'absolute', inset: 0, backgroundColor: RANGE_RED, pointerEvents: 'none' }} />
               )}
-              {reachable && (
-                <div
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    backgroundColor: 'rgba(33, 150, 243, 0.45)',
-                    border: '1px dashed #90CAF9',
-                    pointerEvents: 'none',
-                  }}
-                />
+              {reachable && !attackRange && (
+                <div style={{ position: 'absolute', inset: 0, backgroundColor: MOVE_BLUE, boxShadow: 'inset 0 0 0 1px rgba(170, 200, 255, 0.35)', pointerEvents: 'none' }} />
               )}
+              {targeted && <TargetBrackets />}
               {attackTarget && (
                 <div style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(255, 23, 68, 0.35)', pointerEvents: 'none' }} />
               )}

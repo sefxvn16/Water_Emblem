@@ -1013,6 +1013,14 @@ Mỗi cơ chế phải được chốt luật trong `Game_Design/battle.md` ho�
   - Kết quả: PASS: HUD dùng lớp `DS_Z.hud` 700 dưới mọi popup; trình duyệt 844×390: tâm nút End Turn bị màn chi tiết che (`elementFromPoint`); gate Result: PASS · DONE-OK 233 31225f933b0a 2026-12-14
   - Kiểm bởi: người dùng
 
+- [ ] 234. Bản đồ 2D: màu vùng đi, mũi tên đường đi, vùng nguy hiểm đỏ của địch, vùng đánh tới khi chọn mục tiêu.
+  - Nguồn: chủ 2026-12-14 (kèm 2 ảnh mẫu FE): "màu ô lưới di chuyển của quân ta nên kiểu như ảnh 1 (nhưng tăng độ trong suốt lên 1 chút), ô chọn đi đến đâu thì mũi tên đi theo đến đó. mũi tên bị icon nhân vật đè lên, và mỗi lần gấp khúc sẽ có uốn cong nhẹ, đầu có mũi tên. còn của quân địch thì là cả vùng nguy hiểm màu đỏ (cùng tông với vùng tấn công tới của quân ta). Khi chọn địch khả dĩ tấn công (sau khi bấm nút Attack) thì hiển thị như ảnh 2. Khi đến quân nào thì ngay lập tức hiện bảng dự báo với vũ khí đang cầm (vẫn hiển thị nút chọn vũ khí phía dưới, nhưng không khoá chọn địch)." Chủ: "làm xong thì commit, merge, push".
+  - Chốt (AI tự chốt theo ảnh mẫu khi chủ cho làm luôn, chủ xem lại): vùng đi xanh dương kiểu ảnh 1, nhạt hơn; mũi tên trắng dày viền tối, góc gấp bo cong, đầu tam giác, nằm dưới quân, bỏ vòng tròn ô xuất phát của mục 81/83 (ảnh 1 không có); chuột rê trên ô đi được thì mũi tên vẽ tới ô đó, điện thoại giữ chạm là đi (mục 98). Chọn địch: cả vùng đi và đánh tới của địch đó tô đỏ. Bấm Attack: tô đỏ mọi ô trong tầm vũ khí từ ô đứng, chọn ngay mục tiêu đầu và hiện dự báo với vũ khí đang cầm, khung ngoặc ở ô mục tiêu; chạm địch khác trong tầm thì đổi dự báo; hàng chọn vũ khí giữ nguyên.
+  - Tiêu chí xong: test: Water-Emblem/tests/core/boardOverlay234.test.ts > attack range keys cover every tile within weapon range; test: Water-Emblem/tests/core/boardOverlay234.test.ts > arrow path bends with a curve and ends in a head; test: Water-Emblem/tests/core/boardOverlay234.test.ts > board view marks attack range and the forecast target
+  - Đổi test: `tests/core/uiRender.test.ts > renders a thin white solid line with an origin node` chốt mũi tên mảnh + vòng tròn của mục 81/83, sai theo yêu cầu mới; chủ duyệt sửa ngày 2026-12-14 (ô hỏi đáp: "Cho sửa test"), thành `renders a thick white arrow with rounded bends and a head`, giữ 14 assertion.
+  - Kết quả: ĐANG LÀM: code và test xong; ảnh kiểm ở `work/234-board-overlay/` (a: mũi tên bo góc dưới quân; b: Attack mở dự báo ngay, đúng 8 ô tầm cung đỏ, khung ngoặc ở mục tiêu; c: địch được chọn tô đỏ cả vùng). Chờ gate.
+  - Kiểm bởi: người dùng
+
 ## Lịch sử: mục 1–45 (do các phiên trước ghi)
 
 Bản đầy đủ trước khi lập lại kế hoạch lưu ở `work/plan-rebuild/PLAN.before-2026-11-17.md` (thư mục `work/` không được git theo dõi); phần đã commit nằm trong git của `PLAN.md`. Bảng dưới đây ghi tóm tắt, không phải bằng chứng hiện tại. Trạng thái thật của code và dữ liệu ghi ở phần "Hiện trạng đã kiểm".

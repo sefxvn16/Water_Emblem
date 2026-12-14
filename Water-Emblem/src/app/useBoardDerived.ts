@@ -2,7 +2,9 @@ import { useMemo } from 'react';
 import { defaultTerrainRegistry } from '../core/grid/terrain';
 import { calculateMovementRange } from '../core/grid/pathfinding';
 import { getManhattanDistance } from '../core/combat/calculator';
-import { canAttackAtDistance } from '../core/combat/equip';
+import { canAttackAtDistance, getAttackWeapons } from '../core/combat/equip';
+import { getAttackRange } from '../core/class/classRules';
+import { computeAttackRangeKeys } from '../core/grid/threatRange';
 import { type UnitDisplay } from '../renderer/Grid2D';
 import { buildBoardView } from '../core/grid/boardView';
 import { computeDangerZone, computeInspectedEnemyThreatKeys } from '../core/simulation/enemyTurnSimulation';
@@ -20,7 +22,7 @@ export function useBoardDerived(g: GameStateApi & ChapterLoadingApi) {
     chestStates, combatForecast, convoy, currentChapter, currentChapterId, doorStates,
     extendedUnits, gold, hoveredTile, hoveredUnitSummary, inspectedTile, mapData, pendingMovePos,
     pinnedUnitId, selectedEnemyPos, staffTargeting, tradeTargeting, turnManager, turnState,
-    villageStates, warpTargeting, showDangerArea,
+    villageStates, warpTargeting, showDangerArea, attackTargeting, selectedTarget,
   } = g;
 
   const selectedUnit = turnManager.getSelectedUnit();
@@ -65,8 +67,22 @@ export function useBoardDerived(g: GameStateApi & ChapterLoadingApi) {
     const range = calculateMovementRange(inspectedEnemy.unit, threatContext);
     return new Set(Array.from(range.keys()));
   }, [inspectedEnemy, selectedExtUnit, threatContext]);
-  const displayReachableKeys = (selectedExtUnit ? reachableKeys : enemyReachableKeys) ?? new Set<string>();
-  const displayDangerZoneKeys = inspectedThreatKeys ?? (showDangerArea ? combinedDangerZoneKeys : NO_KEYS);
+  // PLAN item 234 (owner 2026-12-14): a picked enemy shows its whole reach
+  // (move + attack) in one red; the acting unit's weapon range is the same red.
+  const pickingTarget = Boolean(selectedExtUnit && (attackTargeting || (combatForecast && selectedTarget)));
+  const attackRangeKeys = useMemo(() => {
+    if (!pickingTarget || !selectedExtUnit) return NO_KEYS;
+    const pos = pendingMovePos ?? selectedExtUnit.unit.position;
+    const terrainId = mapData.grid[pos.y]?.[pos.x];
+    const ranges = getAttackWeapons(selectedExtUnit, ITEM_BY_ID).map((w) => getAttackRange(selectedExtUnit.unit, w.definition, terrainId));
+    return computeAttackRangeKeys(pos, ranges, mapData);
+  }, [pickingTarget, selectedExtUnit, pendingMovePos, mapData]);
+  const displayReachableKeys = pickingTarget ? NO_KEYS : (selectedExtUnit ? reachableKeys : null) ?? NO_KEYS;
+  const enemyReachKeys = useMemo(
+    () => (inspectedThreatKeys ? new Set([...inspectedThreatKeys, ...(enemyReachableKeys ?? [])]) : null),
+    [inspectedThreatKeys, enemyReachableKeys],
+  );
+  const displayDangerZoneKeys = pickingTarget ? NO_KEYS : enemyReachKeys ?? (showDangerArea ? combinedDangerZoneKeys : NO_KEYS);
   // Danh sách các mục tiêu có thể tấn công từ vị trí hiện tại
   // PLAN items 141 & 142: bao gồm cả trường hợp quân chưa di chuyển (đứng tại chỗ).
   const attackableTargets = useMemo(() => {
@@ -119,7 +135,14 @@ export function useBoardDerived(g: GameStateApi & ChapterLoadingApi) {
     attackTargetKeys: warpTargeting ? warpDestinationKeys : staffTargeting ? staffTargetKeys : tradeTargeting ? tradeTargetKeys : attackTargetKeys,
     selected: selectedUnit?.position ?? null,
     inspected: inspectedEnemy?.unit.position ?? null,
+    attackRangeKeys,
+    targeted: combatForecast && selectedTarget ? selectedTarget.unit.position : null,
   });
+  // PLAN item 234: with a mouse, the arrow follows the hovered reachable tile
+  // before the move is chosen (touch keeps tap-to-move, PLAN item 98).
+  const hoverPath = selectedExtUnit && !pendingMovePos && hoveredTile
+    ? turnState.reachableTiles?.get(`${hoveredTile.x},${hoveredTile.y}`)?.path ?? null
+    : null;
   const getUnitDisplay = (unitId: string): UnitDisplay | undefined => {
     const entry = extendedUnits.find(({ unit }) => unit.id === unitId);
     return entry && {
@@ -221,7 +244,7 @@ export function useBoardDerived(g: GameStateApi & ChapterLoadingApi) {
     : undefined;
 
   return {
-    selectedUnit, selectedExtUnit, reachableKeys, openedDoorKeys, threatContext,
+    selectedUnit, selectedExtUnit, reachableKeys, openedDoorKeys, threatContext, hoverPath,
     combinedDangerZoneKeys, inspectedTargetTile, inspectedEnemy, inspectedThreatKeys,
     enemyReachableKeys, displayReachableKeys, displayDangerZoneKeys, attackableTargets,
     attackTargetKeys, tradePartners, staffTargets, staffTargetKeys, warpDestinationKeys,

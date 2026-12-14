@@ -1,41 +1,23 @@
 {
-  "task_id": "230-phone-card-and-map-bg",
+  "task_id": "234-move-arrow-attack-range",
   "plan_items": [
-    230,
-    231,
-    232,
-    233
+    234
   ],
   "declared_by": "claude",
   "declared_at": "2026-12-14",
   "allow": [
     ".studio/scope.json",
     "PLAN.md",
-    "Game_Design/asset_sources.md",
-    "Water-Emblem/src/ui/UnitHoverWindow.tsx",
-    "Water-Emblem/src/ui/phoneCardSide.ts",
-    "Water-Emblem/src/app/BattleWindows.tsx",
-    "Water-Emblem/tests/core/phoneCardSide.test.ts",
-    "Water-Emblem/src/core/data/loadData.ts",
-    "Water-Emblem/src/core/grid/boardView.ts",
-    "Water-Emblem/src/core/grid/types.ts",
     "Water-Emblem/src/renderer/Grid2D.tsx",
-    "Water-Emblem/data/maps/chapter_01_talys.json",
-    "Water-Emblem/data/maps/chapter_02_galder.json",
-    "Water-Emblem/data/maps/chapter_03_devil_mountain.json",
-    "Water-Emblem/data/maps/chapter_04_champions_of_aurelis.json",
-    "Water-Emblem/public/maps/chapter_01_talys.png",
-    "Water-Emblem/public/maps/chapter_02_galder.png",
-    "Water-Emblem/public/maps/chapter_03_devil_mountain.png",
-    "Water-Emblem/public/maps/chapter_04_champions_of_aurelis.png",
-    "Water-Emblem/public/maps/book1_raw/chapter_05.png",
-    "Water-Emblem/public/maps/book1_raw/chapter_06.png",
-    "Water-Emblem/public/maps/book1_raw/chapter_07.png",
-    "Water-Emblem/tests/core/mapBackground.test.ts",
-    "Water-Emblem/src/ui/designSystem.ts",
-    "Water-Emblem/src/ui/BattleSettingsMenu.tsx",
-    "Water-Emblem/src/ui/UnitInspectorWindow.tsx",
-    "Water-Emblem/src/ui/weaponRankRows.ts",
-    "Water-Emblem/tests/core/inspectorRanksHud.test.ts"
+    "Water-Emblem/src/renderer/MovementArrow.tsx",
+    "Water-Emblem/src/renderer/arrowPath.ts",
+    "Water-Emblem/src/core/grid/boardView.ts",
+    "Water-Emblem/src/core/grid/threatRange.ts",
+    "Water-Emblem/src/app/useBoardDerived.ts",
+    "Water-Emblem/src/app/useUnitCommands.ts",
+    "Water-Emblem/src/app/useTileInput.ts",
+    "Water-Emblem/src/app/BattleScreen.tsx",
+    "Water-Emblem/tests/core/boardOverlay234.test.ts",
+    "Water-Emblem/tests/core/uiRender.test.ts"
   ]
 }

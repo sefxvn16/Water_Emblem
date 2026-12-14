@@ -570,7 +570,9 @@ describe('UI rendering tests', () => {
   });
 
   describe('MovementArrow & movementAnimation', () => {
-    it('renders a thin white solid line with an origin node', () => {
+    // PLAN item 234 (owner 2026-12-14, replaces the thin line and origin
+    // node of items 81/83; test change approved by the owner the same day).
+    it('renders a thick white arrow with rounded bends and a head', () => {
       const html = renderToString(
         React.createElement(MovementArrow, {
           path: [{ x: 1, y: 1 }, { x: 2, y: 1 }, { x: 2, y: 2 }],
@@ -580,26 +582,22 @@ describe('UI rendering tests', () => {
       );
 
       expect(html).toContain('data-testid="movement-arrow-svg"');
-      expect(html).toContain('polyline');
+      expect(html).not.toContain('polyline');
       expect(html).not.toContain('feDropShadow');
       expect(html).not.toContain('#38bdf8');
       expect(html).not.toContain('stroke-dasharray');
-      // Thin white solid line (3px) on a dark underlay (5px) — PLAN item 81.
+      // Thick white shaft (11px) on a dark rose outline (18px).
       expect(html).toContain('stroke="#ffffff"');
-      expect(html).toContain('stroke-width="3"');
-      expect(html).toContain('stroke="#0f172a"');
-      expect(html).toContain('stroke-width="5"');
-      // No more thick shaft, block arrowhead or destination ring.
-      expect(html).not.toContain('stroke-width="18"');
-      expect(html).not.toContain('M 20,0 L -14,-22 L -7,0 L -14,22 Z');
-      // Origin node: outer diameter = 1/3 of the 64px tile. Ring stroke
-      // centre r = 64/6 − 2.5 = 8.17 (dark underlay 5px, white ring 3px).
-      expect(html).toContain('r="8.17"');
-      // The node renders in its own layer above the avatar overlay (z 25)
-      // so it stays visible — PLAN item 83 (owner reported it missing
-      // because the avatar covered it).
-      expect(html).toContain('data-testid="movement-origin-node"');
-      expect(html).toContain('z-index:26');
+      expect(html).toContain('stroke-width="11"');
+      expect(html).toContain('stroke="#9d174d"');
+      expect(html).toContain('stroke-width="18"');
+      // The turn at (2,1) is a soft curve, and the path ends in a head.
+      expect(html).toContain(' Q 168,102 168,118');
+      expect(html).toContain('<polygon points="168,180 152,156 184,156"');
+      // Below the avatars (z 25); no origin node any more.
+      expect(html).toContain('z-index:1');
+      expect(html).not.toContain('data-testid="movement-origin-node"');
+      expect(html).not.toContain('z-index:26');
     });
 
     it('returns null when path has fewer than 2 waypoints', () => {

@@ -59,3 +59,26 @@ export function computeCombinedThreatKeys(
   }
   return danger;
 }
+
+/**
+ * Tiles a unit standing on `origin` can strike with any of its weapons
+ * (PLAN item 234): every map tile whose distance falls in one of the ranges.
+ */
+export function computeAttackRangeKeys(
+  origin: Position,
+  ranges: readonly { min: number; max: number }[],
+  map: { readonly width: number; readonly height: number },
+): Set<string> {
+  const keys = new Set<string>();
+  for (const range of ranges) {
+    for (let dx = -range.max; dx <= range.max; dx++) {
+      for (let dy = -range.max; dy <= range.max; dy++) {
+        const dist = Math.abs(dx) + Math.abs(dy);
+        const tile = { x: origin.x + dx, y: origin.y + dy };
+        if (dist < range.min || dist > range.max) continue;
+        if (tile.x >= 0 && tile.x < map.width && tile.y >= 0 && tile.y < map.height) keys.add(tileKey(tile));
+      }
+    }
+  }
+  return keys;
+}
