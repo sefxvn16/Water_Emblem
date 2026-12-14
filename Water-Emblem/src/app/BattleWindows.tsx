@@ -12,12 +12,14 @@ import { UnitInspectorWindow } from '../ui/UnitInspectorWindow';
 import { UnitHoverWindow } from '../ui/UnitHoverWindow';
 import { TerrainInfoWindow } from '../ui/TerrainInfoWindow';
 import { CombatResultPopup } from '../ui/CombatResultPopup';
+import { BattleAnimationScreen } from '../ui/BattleAnimationScreen';
 import { ITEM_BY_ID } from './constants';
 import type { Game } from './types';
 
 // PLAN item 57: part of the battle screen markup, moved out of App.tsx unchanged.
 export function BattleWindows({ g }: { readonly g: Game }) {
   const {
+    currentChapterId,
     activeSummaryTile, activeSummaryUnit, activeVillageDialogue, applyPrepTrade, arenaOpen, arenaOpponent, arenaOutcome,
     arenaTier, combatForecast, convoy, convoyRows, extendedUnits, gold, handleArenaAgain,
     handleArenaFight, handleArenaLeave, handleArenaTier, handleBuy, handleDeposit,
@@ -186,7 +188,11 @@ export function BattleWindows({ g }: { readonly g: Game }) {
         );
       })()}
 
-      <CombatResultPopup entry={popupQueue[0] ?? null} onDismiss={() => setPopupQueue((queue) => queue.slice(1))} />
+      {currentChapterId === 'chapter_01' ? (
+        <BattleAnimationScreen entry={popupQueue[0] ?? null} onSkip={() => setPopupQueue((queue) => queue.slice(1))} />
+      ) : (
+        <CombatResultPopup entry={popupQueue[0] ?? null} onDismiss={() => setPopupQueue((queue) => queue.slice(1))} />
+      )}
       {activeSummaryUnit && activeSummaryTile && !combatForecast && !inspectedUnit && (
         <UnitHoverWindow
           unit={activeSummaryUnit}

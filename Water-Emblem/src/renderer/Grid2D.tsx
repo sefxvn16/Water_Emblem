@@ -13,6 +13,7 @@ export interface UnitDisplay {
   readonly faction: UnitFaction;
   readonly hasActed: boolean;
   readonly avatarUrl?: string;
+  readonly battleSpriteUrl?: string;
   /** Display-only origin marker (PLAN item 79): reinforcement tone when true. */
   readonly isReinforcement?: boolean;
 }
@@ -84,14 +85,14 @@ const UnitToken: React.FC<{ unit: UnitDisplay; selected: boolean; traveling: boo
           justifyContent: 'center',
         }}
       >
-        {unit.avatarUrl ? (
+        {unit.battleSpriteUrl || unit.avatarUrl ? (
           <img
-            src={unit.avatarUrl}
+            src={unit.battleSpriteUrl ?? unit.avatarUrl}
             alt={unit.name}
             style={{
               width: '100%',
               height: '100%',
-              objectFit: 'cover',
+              objectFit: unit.battleSpriteUrl ? 'contain' : 'cover',
               display: 'block',
             }}
           />

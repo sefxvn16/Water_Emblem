@@ -2,6 +2,7 @@ import type { CombatResult, SingleAttackEvent } from '../core/combat/types';
 import { getClassDefinition } from '../core/class/classRules';
 import type { ExtendedUnitState } from '../core/data/chapterData';
 import type { UnitFaction } from '../core/grid/types';
+import { chapter01Sprite } from '../data/chapter01Sprites';
 
 export interface CombatPopupSide {
   readonly name: string;
@@ -14,11 +15,13 @@ export interface CombatPopupSide {
   readonly hpAfter: number;
   readonly strikes: readonly string[];
   readonly defeated: boolean;
+  readonly spriteUrl?: string;
 }
 
 export interface CombatPopupData {
   readonly id: number;
   readonly sides: readonly [CombatPopupSide, CombatPopupSide];
+  readonly attackerFaction: UnitFaction;
 }
 
 function strikeText(event: SingleAttackEvent): string {
@@ -39,6 +42,7 @@ function side(entry: ExtendedUnitState, hpBefore: number, hpAfter: number, resul
     hpAfter,
     strikes: result.events.filter((event) => event.attackerId === entry.unit.id).map(strikeText),
     defeated: result.unitDefeatedId === entry.unit.id,
+    spriteUrl: chapter01Sprite(entry.unit.id),
   };
 }
 
@@ -56,5 +60,9 @@ export function buildCombatPopup(
 ): CombatPopupData {
   const a = side(attacker, hpBefore.attacker, result.forecast.attacker.stats.hp, result);
   const d = side(defender, hpBefore.defender, result.forecast.defender.stats.hp, result);
-  return { id, sides: a.faction === 'enemy' ? [a, d] : [d, a] };
+  return {
+    id,
+    sides: a.faction === 'enemy' ? [a, d] : [d, a],
+    attackerFaction: attacker.unit.faction,
+  };
 }

@@ -28,7 +28,7 @@ Theo `decisions.md` ngày 2026-11-17: bản đồ chiếm toàn khung và cuộn
 | Dự báo giao tranh | Cửa sổ đè mép trái bản đồ, chỉ số xếp dọc | `UI_and_Menus/Ss_fe03_combat_forecast.png`, `Ss_fe03_combat_forecast_01.png` |
 | Hội thoại | Khung chữ kèm chân dung đè mép trên/dưới bản đồ | `InGame_Screenshots/Ss_fe03_fan_translation_ch6.png`, `Ss_fe03_fan_translation_ch2-18.png` |
 | Trao đổi đồ | Hai cửa sổ đè lên bản đồ | `InGame_Screenshots/Ss_fe03_trade.png` |
-| Kết quả giao tranh | Hai panel đỏ (địch, trái) / xanh (ta, phải) ở giữa mép dưới: tên, class, LV, vũ khí, thanh HP trước → sau, từng đòn trúng/trượt/chí mạng; không hoạt cảnh; tự đóng sau khoảng 2,5 giây hoặc khi click/nhấn phím, không chặn thao tác | `InGame_Screenshots/Ss_fe03_marth_battle.png` |
+| Hoạt cảnh giao tranh | Sau khi xác nhận Attack, Chương 1 mở màn hình chiến đấu 2D riêng với sprite FE3 của hai class, kết quả từng đòn và HP trước → sau; phát ở tốc độ Normal, tự kết thúc sau khoảng 3,2 giây hoặc bằng nút Skip/Escape. Màn hình chỉ trình bày kết quả đã tính trong core; không tự tính lại combat hay RNG. | `InGame_Screenshots/Ss_fe03_marth_battle.png` |
 | Chuẩn bị trận | Thanh trên (số quân đã chọn, nút bắt đầu), lưới tên quân 3 cột, panel thông tin quân đang trỏ ở dưới | `InGame_Screenshots/Ss_fe03_unit_select.png` |
 
 Quyết định chủ dự án ngày 2026-11-17 và 2026-11-18 (`PLAN.md` mục 71, 73, 74):
@@ -73,7 +73,7 @@ Mục này chỉ triển khai khi bắt đầu giai đoạn 3D (hiện 3D đóng
 | B03: đòn báo trước | Dấu hiệu khác đường mục tiêu, thể hiện vùng hoặc thời điểm đòn sắp xảy ra. Không ghi “chắc chắn” nếu AI còn được đổi ý. |
 | Q05: dự báo giao tranh | Trước khi xác nhận, hiện sát thương, khả năng trúng/chí mạng, phản đòn, đánh hai lần, hiệu ứng vũ khí khắc và đánh kẹp khi có. Giá trị dùng đúng hàm gameplay. |
 | Q06: chuẩn bị trận | Cho xem bản đồ, mục tiêu, quân được chọn, vị trí xuất phát, class, vũ khí và trượng; cảnh báo trang bị không hợp lệ. |
-| Q07: tốc độ | Tua hoặc bỏ animation trong giao tranh; giữ thông báo kết quả đủ để hiểu diễn biến. |
+| Q07: tốc độ | Hoạt cảnh giao tranh ở tốc độ Normal mặc định; có nút Skip; giữ thông báo kết quả đủ để hiểu diễn biến. |
 
 Giao diện còn cần menu hành động, trạng thái đơn vị, thông tin ô, HP, điều kiện thắng/thua, cảnh báo viện binh B04 và kết quả thu phục B09. Minimap đã được chủ dự án chọn như trên; level-up screen và nhiều hiệu ứng phụ trong đề án cũ chỉ đưa vào phạm vi khi chủ dự án chốt. Với màu vùng nguy hiểm, không chỉ dùng màu để phân biệt nếu còn cách ký hiệu hoặc đường viền dễ đọc.
 

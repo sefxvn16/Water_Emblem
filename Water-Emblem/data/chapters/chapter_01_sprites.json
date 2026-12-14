@@ -1,0 +1,23 @@
+{
+  "marth": "/sprites/chapter-01/marth.png",
+  "caeda": "/sprites/chapter-01/caeda.png",
+  "jagen": "/sprites/chapter-01/paladin.png",
+  "cain": "/sprites/chapter-01/cavalier.png",
+  "abel": "/sprites/chapter-01/cavalier.png",
+  "draug": "/sprites/chapter-01/knight.png",
+  "gordin": "/sprites/chapter-01/archer.png",
+  "gazzak": "/sprites/chapter-01/pirate.png",
+  "enemy_pirate_1": "/sprites/chapter-01/pirate.png",
+  "enemy_pirate_2": "/sprites/chapter-01/pirate.png",
+  "enemy_pirate_3": "/sprites/chapter-01/pirate.png",
+  "enemy_pirate_4": "/sprites/chapter-01/pirate.png",
+  "enemy_pirate_5": "/sprites/chapter-01/pirate.png",
+  "enemy_pirate_6": "/sprites/chapter-01/pirate.png",
+  "enemy_pirate_7": "/sprites/chapter-01/pirate.png",
+  "enemy_pirate_8": "/sprites/chapter-01/pirate.png",
+  "enemy_hunter": "/sprites/chapter-01/hunter.png",
+  "enemy_pirate_9": "/sprites/chapter-01/pirate.png",
+  "enemy_pirate_10": "/sprites/chapter-01/pirate.png",
+  "enemy_pirate_11": "/sprites/chapter-01/pirate.png",
+  "enemy_thief": "/sprites/chapter-01/thief.png"
+}
