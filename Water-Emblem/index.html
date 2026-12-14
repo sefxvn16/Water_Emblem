@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>Water Emblem - Mystery of Nothing</title>
     <style>
       body {
@@ -12,6 +12,16 @@
         color: #ffffff;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         user-select: none;
+      }
+      /* The game (not the admin page or the stage editor): the page never
+         scrolls or zooms; each screen scrolls inside its own fixed box. */
+      html.we-game,
+      html.we-game body {
+        height: 100%;
+        overflow: hidden;
+        overscroll-behavior: none;
+        touch-action: manipulation;
+        -webkit-text-size-adjust: 100%;
       }
     </style>
   </head>

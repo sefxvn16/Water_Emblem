@@ -63,6 +63,8 @@ const viewButtonStyle = (active: boolean): React.CSSProperties => ({
 export const HUD_EDGE = 28;
 export const HUD_SIZE = 48;
 const HUD_GAP = 8;
+/** One corner radius for every HUD button (owner 2026-12-13: equal radii). */
+export const HUD_RADIUS = 10;
 
 export const BattleSettingsMenu: React.FC<BattleSettingsMenuProps> = (props) => {
   const [open, setOpen] = useState(false);
@@ -95,13 +97,14 @@ export const BattleSettingsMenu: React.FC<BattleSettingsMenuProps> = (props) => 
 
   return (
     <div ref={rootRef}>
-      {/* Top-right HUD cluster: primary action, then the Settings gear. */}
+      {/* Owner 2026-12-14: bottom-right HUD cluster. The gear is always rightmost;
+          every other button that appears sits to its left. */}
       <div
         data-hud-cluster=""
         style={{
           position: 'fixed',
           right: `${HUD_EDGE}px`,
-          top: `${HUD_EDGE}px`,
+          bottom: `${HUD_EDGE}px`,
           zIndex: DS_Z.settings,
           display: 'flex',
           alignItems: 'center',
@@ -121,7 +124,7 @@ export const BattleSettingsMenu: React.FC<BattleSettingsMenuProps> = (props) => 
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            borderRadius: '50%',
+            borderRadius: `${HUD_RADIUS}px`,
             border: `1px solid ${open ? '#94a3b8' : '#64748b'}`,
             backgroundColor: open ? 'rgba(30,41,59,0.95)' : 'rgba(15,23,42,0.85)',
             color: '#fff',
@@ -141,9 +144,11 @@ export const BattleSettingsMenu: React.FC<BattleSettingsMenuProps> = (props) => 
             ...sharedPanelStyle,
             position: 'fixed',
             right: `${HUD_EDGE}px`,
-            top: `${HUD_EDGE + HUD_SIZE + HUD_GAP}px`,
+            bottom: `${HUD_EDGE + HUD_SIZE + HUD_GAP}px`,
             zIndex: DS_Z.settings,
             width: '340px',
+            maxWidth: 'calc(100vw - 16px)',
+            boxSizing: 'border-box',
             maxHeight: `calc(100vh - ${HUD_EDGE + HUD_SIZE + HUD_GAP + 16}px)`,
             overflowY: 'auto',
             padding: '14px',

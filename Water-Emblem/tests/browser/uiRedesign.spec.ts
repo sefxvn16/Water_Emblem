@@ -560,8 +560,8 @@ test('settings-menu/A2 menu opens downward and auto-closes', async ({ page }) =>
   await expect(menu).toBeVisible();
   const menuBox = await menu.boundingBox();
   const gearBox = await page.getByRole('button', { name: 'Settings', exact: true }).boundingBox();
-  // PLAN item 99: the cluster sits top-right, so the menu opens below it.
-  expect(menuBox!.y).toBeGreaterThanOrEqual(gearBox!.y + gearBox!.height);
+  // Owner 2026-12-14: the cluster sits bottom-right, so the menu opens above it.
+  expect(menuBox!.y + menuBox!.height).toBeLessThanOrEqual(gearBox!.y);
   // Chapter change closes the menu.
   await page.getByTestId('settings-menu').locator('select').selectOption('chapter_02');
   await expect(menu).toHaveCount(0);

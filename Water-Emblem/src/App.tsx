@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useGameState } from './app/useGameState';
 import { useChapterLoading } from './app/useChapterLoading';
 import { useBoardDerived } from './app/useBoardDerived';
@@ -27,6 +27,15 @@ export const App: React.FC = () => {
   const itemsApi = useItemCommands({ ...stateApi, ...chapterApi, ...derivedApi, ...coreApi, ...tileApi, ...actionsApi });
   const flowApi = useBattleFlow({ ...stateApi, ...chapterApi, ...derivedApi, ...coreApi, ...tileApi, ...actionsApi, ...itemsApi });
   const g: Game = { ...stateApi, ...chapterApi, ...derivedApi, ...coreApi, ...tileApi, ...actionsApi, ...itemsApi, ...flowApi };
+
+  // Owner 2026-12-14 (phone taps landed on the wrong tile): every game screen
+  // scrolls inside its own fixed container, so the page itself never scrolls
+  // or zooms. A scrolled or zoomed page shifts where iOS Safari hit-tests
+  // fixed elements away from where they are drawn. See index.html.
+  useEffect(() => {
+    document.documentElement.classList.add('we-game');
+    return () => document.documentElement.classList.remove('we-game');
+  }, []);
 
   return (
     <div>

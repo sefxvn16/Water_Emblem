@@ -85,6 +85,12 @@
     "Water-Emblem/src/ui/ArenaWindow.tsx",
     "Water-Emblem/src/ui/RewardPopup.tsx",
     "Water-Emblem/src/app/StoryScreens.tsx",
-    "Water-Emblem/tests/browser/phoneFit.spec.ts"
+    "Water-Emblem/tests/browser/phoneFit.spec.ts",
+    "Water-Emblem/index.html",
+    "Water-Emblem/src/App.tsx",
+    "Water-Emblem/src/renderer/Grid2D.tsx",
+    "Water-Emblem/src/ui/UnitHoverWindow.tsx",
+    "Water-Emblem/src/ui/overlayAnchor.ts",
+    "Water-Emblem/tests/browser/uiRedesign.spec.ts"
   ]
 }

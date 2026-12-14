@@ -16,6 +16,8 @@ export function terrainBonusText(t: Pick<TerrainDefinition, 'defenseBonus' | 'av
   return parts.join(' · ');
 }
 
+const CARD_WIDTH = 220;
+
 interface UnitHoverWindowProps {
   unit: ExtendedUnitState;
   tile: Position;
@@ -26,7 +28,7 @@ interface UnitHoverWindowProps {
   onMouseLeave?: () => void;
 }
 
-/** Basic unit info popup: horizontal banner matching FE3 layout (Image 4). */
+/** Basic unit info card: narrow and vertical on every screen (owner 2026-12-14). */
 export const UnitHoverWindow: React.FC<UnitHoverWindowProps> = ({
   unit: u,
   tile,
@@ -48,7 +50,7 @@ export const UnitHoverWindow: React.FC<UnitHoverWindowProps> = ({
       : 'bottom-right');
   const { ref, style: anchorStyle } = useAnchoredOverlay({
     tile,
-    width: 440,
+    width: CARD_WIDTH,
     prefer,
     avoidHudCluster: true,
     avoidActionBar: hasActionBar,
@@ -59,6 +61,7 @@ export const UnitHoverWindow: React.FC<UnitHoverWindowProps> = ({
   const equippedInv = u.weapon ? u.inventory.find((inv) => inv.itemId === u.weapon!.id) : undefined;
   const weaponUses = equippedInv ? equippedInv.uses : (u.weapon?.maxUses ?? 0);
 
+  const avatarSize = 56;
   return (
     <div
       ref={ref}
@@ -68,78 +71,71 @@ export const UnitHoverWindow: React.FC<UnitHoverWindowProps> = ({
       style={{
         ...sharedPanelStyle,
         ...anchorStyle,
-        width: 'min(440px, calc(100vw - 32px))',
+        width: `${CARD_WIDTH}px`,
+        maxWidth: 'calc(100vw - 32px)',
+        boxSizing: 'border-box',
         zIndex: DS_Z.hover,
         pointerEvents: 'auto',
-        padding: '12px 14px',
+        padding: '12px',
         borderRadius: DS_RADII.panel,
         fontSize: '13px',
-        lineHeight: 1.45,
+        lineHeight: 1.4,
         display: 'flex',
-        alignItems: 'center',
-        gap: '12px',
+        flexDirection: 'column',
+        gap: '8px',
       }}
     >
-      {/* Column 1: Identity & HP */}
-      <div style={{ minWidth: '105px', flexShrink: 0, lineHeight: 1.45 }}>
-        <div style={{ fontWeight: 'bold', fontSize: '15px', color: DS_COLORS.text }}>
-          {u.unit.name}
-        </div>
-        <div style={{ color: '#93c5fd', fontSize: '12px' }}>
-          {className}
-        </div>
-        <div style={{ color: DS_COLORS.muted, fontSize: '12px' }}>
-          LV {u.level} · EX {u.exp < 100 ? u.exp : '--'}
-        </div>
-        <div style={{ color: DS_COLORS.hpRemainingText, fontWeight: 'bold', fontSize: '13px', marginTop: '1px' }}>
-          HP {u.stats.hp} / {u.stats.maxHp}
-        </div>
-      </div>
-
-      {/* Column 2: Center Portrait Avatar */}
-      <div
-        style={{
-          width: '62px',
-          height: '62px',
-          flexShrink: 0,
-          backgroundColor: DS_COLORS.navyDark,
-          borderRadius: '4px',
-          border: `1.5px solid ${DS_COLORS.gold}`,
-          overflow: 'hidden',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
-        {u.avatarUrl ? (
-          <img
-            src={u.avatarUrl}
-            alt={u.unit.name}
-            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-          />
-        ) : (
-          <span style={{ fontSize: '24px' }}>👤</span>
-        )}
-      </div>
-
-      {/* Column 3: equipped weapon, then what the unit's tile gives it */}
-      <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', height: '62px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '6px' }}>
-          <span style={{ fontWeight: 'bold', fontSize: '14px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-            {u.weapon?.name ?? 'Unarmed'}
-          </span>
-          <span style={{ color: DS_COLORS.muted, fontSize: '13px' }}>/{weaponUses}</span>
-          {weaponIcon && (
-            <img
-              src={weaponIcon}
-              alt=""
-              style={{ width: '18px', height: '18px', imageRendering: 'pixelated', verticalAlign: 'middle', flexShrink: 0 }}
-            />
+      {/* Owner 2026-12-14: narrow vertical card. Identity first, then weapon and terrain. */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <div
+          style={{
+            width: `${avatarSize}px`,
+            height: `${avatarSize}px`,
+            flexShrink: 0,
+            backgroundColor: DS_COLORS.navyDark,
+            borderRadius: '4px',
+            border: `1.5px solid ${DS_COLORS.gold}`,
+            overflow: 'hidden',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          {u.avatarUrl ? (
+            <img src={u.avatarUrl} alt={u.unit.name} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+          ) : (
+            <span style={{ fontSize: '24px' }}>👤</span>
           )}
         </div>
+        <div style={{ minWidth: 0, flex: 1 }}>
+          <div style={{ fontWeight: 'bold', fontSize: '15px', color: DS_COLORS.text, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            {u.unit.name}
+          </div>
+          <div style={{ color: '#93c5fd', fontSize: '12px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            {className}
+          </div>
+          <div style={{ color: DS_COLORS.muted, fontSize: '12px' }}>
+            LV {u.level} · EX {u.exp < 100 ? u.exp : '--'}
+          </div>
+        </div>
+      </div>
 
+      <div style={{ color: DS_COLORS.hpRemainingText, fontWeight: 'bold', fontSize: '14px' }}>
+        HP {u.stats.hp} / {u.stats.maxHp}
+      </div>
+
+      <div style={{ borderTop: '1px solid rgba(255,255,255,0.12)', paddingTop: '8px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+          {weaponIcon && (
+            <img src={weaponIcon} alt="" style={{ width: '18px', height: '18px', imageRendering: 'pixelated', flexShrink: 0 }} />
+          )}
+          <span style={{ fontWeight: 'bold', fontSize: '14px', flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            {u.weapon?.name ?? 'Unarmed'}
+          </span>
+          <span style={{ color: DS_COLORS.muted, fontSize: '13px' }}>{weaponUses}</span>
+        </div>
         {terrain && (
-          <div data-testid="hover-banner-terrain" style={{ textAlign: 'right', fontSize: '12.5px', color: '#cbd5e1', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <div data-testid="hover-banner-terrain" style={{ fontSize: '12.5px', color: '#cbd5e1' }}>
             <span style={{ color: DS_COLORS.muted }}>{terrain.name}:</span> {terrainBonusText(terrain)}
           </div>
         )}

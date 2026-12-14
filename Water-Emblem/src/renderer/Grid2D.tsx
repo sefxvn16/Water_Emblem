@@ -159,6 +159,9 @@ export const Grid2D: React.FC<Grid2DProps> = ({
 }) => {
   const pressTimer = useRef<number | null>(null);
   const longPressed = useRef(false);
+  // iOS sends a fake mouseenter before each tap's click; when that hover
+  // changes the screen, Safari can drop the click. Hover is for mice only.
+  const lastTouch = useRef(0);
   const cancelPress = () => {
     if (pressTimer.current !== null) window.clearTimeout(pressTimer.current);
     pressTimer.current = null;
@@ -215,6 +218,7 @@ export const Grid2D: React.FC<Grid2DProps> = ({
                 onTileInspect?.(x, y);
               }}
               onTouchStart={() => {
+                lastTouch.current = Date.now();
                 longPressed.current = false;
                 cancelPress();
                 pressTimer.current = window.setTimeout(() => {
@@ -229,7 +233,10 @@ export const Grid2D: React.FC<Grid2DProps> = ({
                 if (longPressed.current && event.cancelable) event.preventDefault();
               }}
               onTouchCancel={cancelPress}
-              onMouseEnter={() => onTileHover(x, y)}
+              onMouseEnter={() => {
+                if (Date.now() - lastTouch.current < 1000) return;
+                onTileHover(x, y);
+              }}
               style={{
                 position: 'relative',
                 width: '64px',
@@ -241,6 +248,7 @@ export const Grid2D: React.FC<Grid2DProps> = ({
                 justifyContent: 'center',
                 alignItems: 'center',
                 cursor: 'pointer',
+                touchAction: 'manipulation',
                 border: selected
                   ? '2px solid #FFEB3B'
                   : inspected

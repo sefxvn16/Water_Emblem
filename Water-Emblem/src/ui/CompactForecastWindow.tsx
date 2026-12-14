@@ -8,6 +8,7 @@
 // ▲/▼ for weapon-triangle advantage, KO and No counter tags.
 import React from 'react';
 import type { CombatForecast, CombatSideForecast, ItemDefinition } from '../core/combat/types';
+import type { WeaponRank } from '../core/grid/types';
 import { getWeaponTriangleModifier } from '../core/combat/calculator';
 import type { ExtendedUnitState } from '../core/data/chapterData';
 import { DS_Z } from './designSystem';
@@ -65,17 +66,38 @@ export function triangleEdge(weapon?: ItemDefinition, opponent?: ItemDefinition)
   return hit > 0 ? 1 : hit < 0 ? -1 : 0;
 }
 
-const Edge: React.FC<{ edge: -1 | 0 | 1 }> = ({ edge }) => {
+/**
+ * What the triangle adds or takes for this weapon pair (owner 2026-12-14): the
+ * same call the combat maths makes, with both units' weapon ranks, so the
+ * numbers shown are the numbers used. E.g. "Hit +10 · Dmg +1".
+ */
+export function triangleBonusText(
+  weapon: ItemDefinition | undefined,
+  opponent: ItemDefinition | undefined,
+  ranks?: Partial<Record<string, WeaponRank>>,
+  opponentRanks?: Partial<Record<string, WeaponRank>>,
+): string {
+  if (!weapon || !opponent) return '';
+  const mod = getWeaponTriangleModifier(weapon.type, opponent.type, ranks?.[weapon.type] ?? 'E', opponentRanks?.[opponent.type] ?? 'E');
+  const sign = (n: number) => (n > 0 ? `+${n}` : `${n}`);
+  const parts: string[] = [];
+  if (mod.hit !== 0) parts.push(`Hit ${sign(mod.hit)}`);
+  if (mod.damage !== 0) parts.push(`Dmg ${sign(mod.damage)}`);
+  return parts.join(' · ');
+}
+
+const Edge: React.FC<{ edge: -1 | 0 | 1; bonus: string }> = ({ edge, bonus }) => {
   if (edge === 0) return null;
   const up = edge > 0;
   return (
     <span
       data-testid={up ? 'forecast-edge-up' : 'forecast-edge-down'}
-      aria-label={up ? 'Weapon advantage' : 'Weapon disadvantage'}
-      title={up ? 'Weapon advantage' : 'Weapon disadvantage'}
-      style={{ color: up ? '#4ade80' : '#f87171', fontSize: '13px', fontWeight: 800, flexShrink: 0 }}
+      aria-label={`${up ? 'Weapon advantage' : 'Weapon disadvantage'} ${bonus}`}
+      title={`${up ? 'Weapon advantage' : 'Weapon disadvantage'} ${bonus}`}
+      style={{ color: up ? '#4ade80' : '#f87171', fontSize: '12px', fontWeight: 800, flexShrink: 0, whiteSpace: 'nowrap' }}
     >
       {up ? '▲' : '▼'}
+      {bonus && <span data-testid="forecast-edge-bonus" style={{ marginLeft: '3px' }}>{bonus}</span>}
     </span>
   );
 };
@@ -99,12 +121,13 @@ const Side: React.FC<{
   unit: ExtendedUnitState;
   side: CombatSideForecast;
   edge: -1 | 0 | 1;
+  edgeBonus: string;
   hpAfter: number;
   strikes: boolean;
   noCounter: boolean;
   color: string;
   align: 'left' | 'right';
-}> = ({ unit, side, edge, hpAfter, strikes, noCounter, color, align }) => {
+}> = ({ unit, side, edge, edgeBonus, hpAfter, strikes, noCounter, color, align }) => {
   const weapon = side.weapon ?? unit.weapon;
   const icon = weapon ? getItemIcon(weapon.id, weapon.type) : '';
   const hp = unit.stats.hp;
@@ -118,7 +141,7 @@ const Side: React.FC<{
           {unit.unit.name}
           <span style={{ fontWeight: 400, color: '#cbd5e1', fontSize: '11px' }}>{` ${weapon?.name ?? 'Unarmed'}`}</span>
         </span>
-        <Edge edge={edge} />
+        <Edge edge={edge} bonus={edgeBonus} />
       </div>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: '5px', justifyContent: justify, flexDirection: row }}>
         <span>
@@ -190,9 +213,9 @@ export const CompactForecastWindow: React.FC<CompactForecastWindowProps> = ({ fo
     >
       <div style={{ textAlign: 'center', fontSize: '11px', fontWeight: 700, letterSpacing: '0.12em', color: '#fde047', marginBottom: '4px' }}>COMBAT FORECAST</div>
       <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-        <Side unit={attacker} side={forecast.attacker} edge={triangleEdge(attackerWeapon, defenderWeapon)} hpAfter={attackerAfter} strikes noCounter={false} color="#22c55e" align="left" />
+        <Side unit={attacker} side={forecast.attacker} edge={triangleEdge(attackerWeapon, defenderWeapon)} edgeBonus={triangleBonusText(attackerWeapon, defenderWeapon, attacker.unit.weaponRanks, defender.unit.weaponRanks)} hpAfter={attackerAfter} strikes noCounter={false} color="#22c55e" align="left" />
         <span style={{ alignSelf: 'center', color: '#facc15', fontWeight: 700, fontSize: '12px' }}>vs</span>
-        <Side unit={defender} side={forecast.defender} edge={triangleEdge(defenderWeapon, attackerWeapon)} hpAfter={defenderAfter} strikes={counters} noCounter={!forecast.defender.canCounter} color="#ef4444" align="right" />
+        <Side unit={defender} side={forecast.defender} edge={triangleEdge(defenderWeapon, attackerWeapon)} edgeBonus={triangleBonusText(defenderWeapon, attackerWeapon, defender.unit.weaponRanks, attacker.unit.weaponRanks)} hpAfter={defenderAfter} strikes={counters} noCounter={!forecast.defender.canCounter} color="#ef4444" align="right" />
       </div>
       <div data-testid="forecast-actions" style={{ display: 'flex', gap: '12px', marginTop: '10px' }}>
         <ForecastAttackButton onConfirm={onConfirm} />

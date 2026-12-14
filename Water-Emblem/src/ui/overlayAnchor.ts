@@ -141,13 +141,16 @@ export function useAnchoredOverlay(options: OverlayAnchorOptions): {
     if (rect) avoidRects.push(rect);
   }
   if (options.avoidHudCluster) {
-    // PLAN item 99: the End Turn + Settings cluster sits top-right now.
-    avoidRects.push({
-      left: vw - HUD_EDGE - 220,
-      right: vw - HUD_EDGE,
-      top: HUD_EDGE,
-      bottom: HUD_EDGE + 48,
-    });
+    // Owner 2026-12-14: the HUD cluster (Settings and the buttons left of it)
+    // sits bottom-right; read its real size so a longer row is avoided too.
+    const clusters = typeof document === 'undefined' ? [] : Array.from(document.querySelectorAll('[data-hud-cluster]'));
+    for (const el of clusters) {
+      const r = el.getBoundingClientRect();
+      if (r.width > 0) avoidRects.push({ left: r.left - 8, right: r.right + 8, top: r.top - 8, bottom: r.bottom + 8 });
+    }
+    if (clusters.length === 0) {
+      avoidRects.push({ left: vw - HUD_EDGE - 220, right: vw - HUD_EDGE, top: vh - HUD_EDGE - 48, bottom: vh - HUD_EDGE });
+    }
   }
   if (options.avoidActionBar) {
     // PLAN item 164: avoid the bottom-right action bar cluster so hover banners

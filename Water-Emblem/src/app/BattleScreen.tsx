@@ -1,8 +1,9 @@
+import type React from 'react';
 import { getAttackWeapons, getUsableWeapons } from '../core/combat/equip';
 import { Grid2D } from '../renderer/Grid2D';
 import { canOpenChest, canOpenDoor } from '../core/chapter/events';
 import { getClassDefinition, hasMasterSeal, PROMOTION_LEVEL } from '../core/class/classRules';
-import { BattleSettingsMenu, HUD_SIZE } from '../ui/BattleSettingsMenu';
+import { BattleSettingsMenu, HUD_RADIUS, HUD_SIZE } from '../ui/BattleSettingsMenu';
 import { CompactForecastWindow } from '../ui/CompactForecastWindow';
 import { PhaseBanner } from '../ui/PhaseBanner';
 import { ActionMenuWindow } from '../ui/ActionMenuWindow';
@@ -13,6 +14,12 @@ import { setSkipPlayback } from '../renderer/movementAnimation';
 import { getStaffTargets, getUsableStaves, isHealStaff, isWarpStaff } from '../core/combat/staff';
 import { ITEM_BY_ID, HUD_CLEAR } from './constants';
 import type { Game } from './types';
+
+const hudIconButton: React.CSSProperties = {
+  width: `${HUD_SIZE}px`, height: `${HUD_SIZE}px`, padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center',
+  borderRadius: `${HUD_RADIUS}px`, backgroundColor: 'rgba(15,23,42,0.92)', border: '1px solid #60a5fa', color: '#fff',
+  fontSize: '22px', lineHeight: 1, cursor: 'pointer', boxShadow: '0 2px 8px rgba(0,0,0,0.5)', touchAction: 'manipulation',
+};
 
 // PLAN item 57: part of the battle screen markup, moved out of App.tsx unchanged.
 export function BattleScreen({ g }: { readonly g: Game }) {
@@ -34,6 +41,11 @@ export function BattleScreen({ g }: { readonly g: Game }) {
     storageChangedRef, storageOpen, talkTarget, tradePartners, tradeState, tradeTargeting,
     turnState, usableWeaponsForTarget, volume, warpTargeting, weaponPickerOpen,
   } = g;
+
+  const mountLabel = selectedExtUnit && !pendingMovePos && !combatForecast && !activeMovingUnit
+    && (selectedExtUnit.unit.mountedClassId || getClassDefinition(selectedExtUnit.unit.classId)?.mountKind)
+    ? (selectedExtUnit.unit.mountedClassId ? 'Mount' : 'Dismount')
+    : null;
 
   return (
     <>
@@ -78,43 +90,54 @@ export function BattleScreen({ g }: { readonly g: Game }) {
         showDangerArea={showDangerArea}
         onShowDangerArea={setShowDangerArea}
         onToggleMute={handleToggleMute}
-        leading={turnState.activePhase === 'player_phase' && combatForecast === null && (
-          <button
-            onClick={handleEndTurn}
-            disabled={isProcessingAI || pendingMovePos !== null || combatForecast !== null || activeMovingUnit !== null}
-            style={{
-              height: `${HUD_SIZE}px`, padding: '0 20px', backgroundColor: '#1d4ed8', border: '1px solid #60a5fa',
-              borderRadius: '8px', color: '#fff', fontSize: '15px', fontWeight: 'bold', cursor: 'pointer',
-              boxShadow: '0 2px 8px rgba(0,0,0,0.5)',
-              opacity: (isProcessingAI || pendingMovePos !== null || combatForecast !== null || activeMovingUnit !== null) ? 0.5 : 1,
-            }}
-          >
-            End Turn
-          </button>
+        leading={(
+          <>
+            {isProcessingAI && (
+              // PLAN 224 (FE12 QoL): Skip plays the rest of the enemy phase instantly.
+              <button
+                data-testid="skip-enemy-phase"
+                aria-label="Skip"
+                title="Skip"
+                onClick={() => {
+                  setSkipPlayback(true);
+                  setPopupQueue([]);
+                }}
+                style={hudIconButton}
+              >
+                ⏩
+              </button>
+            )}
+            {mountLabel !== null && (
+              // Owner 2026-12-14: Mount/Dismount is an icon left of the Settings gear.
+              <button
+                data-testid="action-mount"
+                aria-label={mountLabel}
+                title={mountLabel}
+                onClick={handleToggleMounted}
+                style={{ ...hudIconButton, backgroundColor: mountLabel === 'Dismount' ? '#eab308' : 'rgba(15,23,42,0.92)', borderColor: mountLabel === 'Dismount' ? '#fde047' : '#60a5fa' }}
+              >
+                🐴
+              </button>
+            )}
+            {turnState.activePhase === 'player_phase' && combatForecast === null && (
+              <button
+                onClick={handleEndTurn}
+                disabled={isProcessingAI || pendingMovePos !== null || combatForecast !== null || activeMovingUnit !== null}
+                style={{
+                  height: `${HUD_SIZE}px`, padding: '0 20px', backgroundColor: '#1d4ed8', border: '1px solid #60a5fa',
+                  borderRadius: `${HUD_RADIUS}px`, color: '#fff', fontSize: '15px', fontWeight: 'bold', cursor: 'pointer',
+                  boxShadow: '0 2px 8px rgba(0,0,0,0.5)',
+                  opacity: (isProcessingAI || pendingMovePos !== null || combatForecast !== null || activeMovingUnit !== null) ? 0.5 : 1,
+                }}
+              >
+                End Turn
+              </button>
+            )}
+          </>
         )}
       />
 
       <PhaseBanner phase={turnState.activePhase} turnNumber={turnState.turnNumber} />
-
-      {isProcessingAI && (
-        // PLAN 224 (FE12 QoL): Skip plays the rest of the enemy phase instantly.
-        <button
-          data-testid="skip-enemy-phase"
-          aria-label="Skip"
-          title="Skip"
-          onClick={() => {
-            setSkipPlayback(true);
-            setPopupQueue([]);
-          }}
-          style={{
-            position: 'fixed', right: '16px', bottom: '16px', zIndex: 60, width: `${HUD_SIZE}px`, height: `${HUD_SIZE}px`,
-            borderRadius: '8px', backgroundColor: 'rgba(15,23,42,0.92)', border: '1px solid #60a5fa', color: '#fff',
-            fontSize: '20px', cursor: 'pointer', boxShadow: '0 2px 8px rgba(0,0,0,0.5)',
-          }}
-        >
-          ⏩
-        </button>
-      )}
 
       {combatForecast && selectedExtUnit && selectedTarget && !activeMovingUnit && (
         <CompactForecastWindow
@@ -142,12 +165,7 @@ export function BattleScreen({ g }: { readonly g: Game }) {
 
       <ActionMenuWindow
         anchorTile={pendingMovePos ?? selectedExtUnit?.unit.position ?? null}
-        mountLabel={
-          selectedExtUnit && !pendingMovePos && !combatForecast && !activeMovingUnit
-            && (selectedExtUnit.unit.mountedClassId || getClassDefinition(selectedExtUnit.unit.classId)?.mountKind)
-            ? (selectedExtUnit.unit.mountedClassId ? 'Mount' : 'Dismount')
-            : null
-        }
+        mountLabel={null}
         actions={pendingMovePos && moveCommitted && !combatForecast && !attackTargeting && !tradeTargeting && !activeMovingUnit && !weaponPickerOpen && !tradeState && !storageOpen && !shopOpen && !arenaOpen && !staffTargeting && !warpTargeting ? {
           unitName: selectedExtUnit?.unit.name,
           canSeize: chapterObjective.type === 'seize' && selectedExtUnit?.unit.id === currentChapter.lordUnitId
