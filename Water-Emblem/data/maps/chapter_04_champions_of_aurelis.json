@@ -3,6 +3,7 @@
   "name": "Chapter 4: Champions of Aurelis",
   "width": 30,
   "height": 20,
+  "backgroundImage": "/maps/chapter_04_champions_of_aurelis.png",
   "grid": [
     ["plains", "fort", "plains", "plains", "peak", "peak", "peak", "peak", "peak", "peak", "peak", "peak", "peak", "plains", "fort", "plains", "peak", "peak", "plains", "river", "river", "river", "peak", "peak", "peak", "peak", "peak", "peak", "peak", "peak"],
     ["plains", "plains", "peak", "forest", "peak", "peak", "peak", "peak", "plains", "forest", "forest", "plains", "peak", "plains", "plains", "peak", "peak", "house", "river", "river", "plains", "wall", "plains", "peak", "peak", "peak", "forest", "forest", "peak", "peak"],

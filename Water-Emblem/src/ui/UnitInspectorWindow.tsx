@@ -15,6 +15,7 @@ import { GearRow, SectionTitle, StatRow } from './UnitInspectorParts';
 import { INSPECTOR_HEIGHT, INSPECTOR_WIDTH, inspectorScale } from './inspectorScale';
 import { InspectorTabStrip, SkillsTab, SupportsTab, type InspectorTab } from './UnitInspectorTabs';
 import { statsWithHeld } from '../core/combat/heldBonus';
+import { weaponRankRows } from './weaponRankRows';
 
 interface UnitInspectorWindowProps {
   unit: ExtendedUnitState;
@@ -336,10 +337,12 @@ export const UnitInspectorWindow: React.FC<UnitInspectorWindowProps> = ({
                   label={`${hoveredTerrain.name}:`}
                   value={`Def +${hoveredTerrain.defenseBonus} · Avo +${hoveredTerrain.avoidBonus}%`}
                   valueColor="#cbd5e1"
-                  divider={false}
                   tone={tone}
                 />
               )}
+              {weaponRankRows(u).map((row, i, rows) => (
+                <StatRow key={row.label} pad={4} oneLine label={row.label} value={row.value} divider={i < rows.length - 1} tone={tone} />
+              ))}
             </div>
       </div>
       <div

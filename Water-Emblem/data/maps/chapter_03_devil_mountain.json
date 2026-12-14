@@ -3,6 +3,7 @@
   "name": "Chapter 3: The Devil Mountain",
   "width": 30,
   "height": 20,
+  "backgroundImage": "/maps/chapter_03_devil_mountain.png",
   "grid": [
     ["plains", "road", "road", "mountain", "peak", "peak", "peak", "peak", "peak", "peak", "peak", "peak", "peak", "peak", "peak", "peak", "peak", "peak", "peak", "mountain", "mountain", "peak", "peak", "peak", "peak", "peak", "peak", "peak", "peak", "peak"],
     ["plains", "plains", "road", "road", "mountain", "peak", "peak", "peak", "peak", "peak", "peak", "peak", "peak", "peak", "peak", "peak", "peak", "mountain", "peak", "plains", "plains", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "peak", "peak", "peak"],

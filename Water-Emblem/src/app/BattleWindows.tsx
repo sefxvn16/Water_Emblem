@@ -192,6 +192,7 @@ export function BattleWindows({ g }: { readonly g: Game }) {
           tile={activeSummaryTile}
           hasActionBar={Boolean(pendingMovePos && moveCommitted)}
           terrainId={mapData.grid[activeSummaryTile.y]?.[activeSummaryTile.x]}
+          cursorTile={hoveredTile}
           onMouseEnter={() => {
             isHoveringSummaryRef.current = true;
             if (summaryGraceTimerRef.current) {

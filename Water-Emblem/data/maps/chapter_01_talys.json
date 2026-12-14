@@ -3,6 +3,7 @@
   "name": "Chapter 1: Marth Embarks",
   "width": 30,
   "height": 13,
+  "backgroundImage": "/maps/chapter_01_talys.png",
   "grid": [
     ["sea", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "forest", "sea", "sea", "sea", "sea", "sea"],
     ["sea", "sea", "sea", "sea", "road", "road", "road", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "house", "house", "house", "plains", "forest", "shop", "forest", "sea", "sea", "sea", "sea"],

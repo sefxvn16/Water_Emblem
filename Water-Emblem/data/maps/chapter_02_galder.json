@@ -3,6 +3,7 @@
   "name": "Chapter 2: The Pirates of Galder",
   "width": 30,
   "height": 15,
+  "backgroundImage": "/maps/chapter_02_galder.png",
   "grid": [
     ["plains", "plains", "plains", "plains", "plains", "sea", "sea", "sea", "plains", "plains", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "plains", "plains", "plains", "plains", "plains", "plains", "plains", "sea"],
     ["plains", "wall", "wall", "wall", "plains", "plains", "river", "plains", "wall", "plains", "plains", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "sea", "plains", "plains", "plains", "plains", "plains", "plains", "plains", "forest", "sea"],

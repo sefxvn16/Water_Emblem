@@ -55,6 +55,8 @@ export const DS_RADII = {
 
 /** Z-order for the four areas; full table in DESIGN.md. */
 export const DS_Z = {
+  /** Bottom-right HUD buttons (Skip, Mount, End Turn, gear): under every popup (owner 2026-12-14). */
+  hud: 700,
   hover: 800,
   forecast: 900,
   inspector: 960,

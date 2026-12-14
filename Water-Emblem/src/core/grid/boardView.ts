@@ -23,6 +23,7 @@ export interface BoardView {
   readonly width: number;
   readonly height: number;
   readonly tiles: readonly (readonly BoardTile[])[];
+  readonly backgroundImage?: string;
 }
 
 export interface BoardViewInput {
@@ -66,5 +67,5 @@ export function buildBoardView(input: BoardViewInput): BoardView {
         },
       };
     }));
-  return { width: map.width, height: map.height, tiles };
+  return { width: map.width, height: map.height, tiles, ...(map.backgroundImage ? { backgroundImage: map.backgroundImage } : {}) };
 }

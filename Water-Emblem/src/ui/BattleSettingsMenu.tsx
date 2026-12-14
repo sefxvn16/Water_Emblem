@@ -105,7 +105,7 @@ export const BattleSettingsMenu: React.FC<BattleSettingsMenuProps> = (props) => 
           position: 'fixed',
           right: `${HUD_EDGE}px`,
           bottom: `${HUD_EDGE}px`,
-          zIndex: DS_Z.settings,
+          zIndex: DS_Z.hud,
           display: 'flex',
           alignItems: 'center',
           gap: `${HUD_GAP}px`,

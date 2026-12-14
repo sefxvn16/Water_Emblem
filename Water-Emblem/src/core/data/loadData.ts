@@ -51,6 +51,7 @@ export function parseMapData(raw: unknown, label = 'map'): MapData {
     height,
     grid,
     ...(elevations ? { elevations } : {}),
+    ...(data.backgroundImage === undefined ? {} : { backgroundImage: text(data.backgroundImage, `${label}.backgroundImage`) }),
   };
 }
 

@@ -29,6 +29,8 @@ export interface MapData {
   readonly height: number;
   readonly grid: readonly (readonly string[])[];
   readonly elevations?: readonly (readonly number[])[];
+  /** Picture of the whole map (one pixel block per tile), drawn behind the 2D grid. */
+  readonly backgroundImage?: string;
 }
 
 export interface GridUnit {

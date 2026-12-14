@@ -183,6 +183,24 @@ export const Grid2D: React.FC<Grid2DProps> = ({
         flexShrink: 0,
       }}
     >
+      {/* 0. Map picture behind the tiles (one pixel block per tile) */}
+      {board.backgroundImage && (
+        <div
+          data-testid="map-background"
+          style={{
+            position: 'absolute',
+            left: '4px',
+            top: '4px',
+            width: `${board.width * 66 - 2}px`,
+            height: `${board.height * 66 - 2}px`,
+            backgroundImage: `url(${board.backgroundImage})`,
+            backgroundSize: '100% 100%',
+            imageRendering: 'pixelated',
+            pointerEvents: 'none',
+          }}
+        />
+      )}
+
       {/* 1. Tactical movement path arrow */}
       <MovementArrow
         path={movementPath ?? null}
@@ -241,8 +259,12 @@ export const Grid2D: React.FC<Grid2DProps> = ({
                 position: 'relative',
                 width: '64px',
                 height: '64px',
-                backgroundColor: terrain.bg,
-                ...(terrain.image ? { backgroundImage: `url(${terrain.image})`, backgroundSize: 'cover', backgroundPosition: 'center' } : terrainTexture(terrainId)),
+                ...(board.backgroundImage
+                  ? {}
+                  : {
+                      backgroundColor: terrain.bg,
+                      ...(terrain.image ? { backgroundImage: `url(${terrain.image})`, backgroundSize: 'cover', backgroundPosition: 'center' } : terrainTexture(terrainId)),
+                    }),
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'center',

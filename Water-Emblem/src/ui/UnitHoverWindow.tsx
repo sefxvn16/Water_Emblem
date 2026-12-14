@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { getClassDefinition } from '../core/class/classRules';
 import type { ExtendedUnitState } from '../core/data/chapterData';
 import type { Position } from '../core/grid/types';
@@ -8,6 +8,7 @@ import type { TerrainDefinition } from '../core/grid/types';
 import { getTileRect } from './tileAnchor';
 import { useAnchoredOverlay, type OverlayCorner } from './overlayAnchor';
 import { getItemIcon } from './itemIcon';
+import { nextPhoneCardSide, phoneCardRect, type PhoneCardSide } from './phoneCardSide';
 
 /** "Def +1 · Avo +20%", plus healing when the tile heals. */
 export function terrainBonusText(t: Pick<TerrainDefinition, 'defenseBonus' | 'avoidBonus' | 'healPercent'>): string {
@@ -24,6 +25,8 @@ interface UnitHoverWindowProps {
   hasActionBar?: boolean;
   /** Terrain under the unit: its bonus is shown on the card (owner 2026-12-13). */
   terrainId?: string;
+  /** Cursor tile: on touch screens the card also moves off it (PLAN item 230). */
+  cursorTile?: Position | null;
   onMouseEnter?: () => void;
   onMouseLeave?: () => void;
 }
@@ -34,6 +37,7 @@ export const UnitHoverWindow: React.FC<UnitHoverWindowProps> = ({
   tile,
   hasActionBar,
   terrainId,
+  cursorTile = null,
   onMouseEnter,
   onMouseLeave,
 }) => {
@@ -56,6 +60,20 @@ export const UnitHoverWindow: React.FC<UnitHoverWindowProps> = ({
     avoidActionBar: hasActionBar,
   });
   const terrain = terrainId ? defaultTerrainRegistry.get(terrainId) : undefined;
+  // Touch devices (PLAN item 230): fixed bottom-left; flips only when the card
+  // covers or is within one tile of the unit or the cursor, then stays on that side.
+  const isTouch = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
+  const sideRef = useRef<PhoneCardSide>('left');
+  let cardStyle = anchorStyle;
+  if (isTouch) {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const boxW = Math.min(CARD_WIDTH, vw - 32);
+    const boxH = ref.current?.offsetHeight ?? 150;
+    sideRef.current = nextPhoneCardSide(sideRef.current, [rect, getTileRect(cursorTile)], boxW, boxH, vw, vh);
+    const pos = phoneCardRect(sideRef.current, boxW, boxH, vw, vh);
+    cardStyle = { position: 'fixed', left: pos.left, top: pos.top };
+  }
   const weaponIcon = u.weapon ? getItemIcon(u.weapon.id, u.weapon.type) : '';
   const className = getClassDefinition(u.unit.classId)?.name ?? u.unit.classId ?? '—';
   const equippedInv = u.weapon ? u.inventory.find((inv) => inv.itemId === u.weapon!.id) : undefined;
@@ -70,7 +88,7 @@ export const UnitHoverWindow: React.FC<UnitHoverWindowProps> = ({
       onMouseLeave={onMouseLeave}
       style={{
         ...sharedPanelStyle,
-        ...anchorStyle,
+        ...cardStyle,
         width: `${CARD_WIDTH}px`,
         maxWidth: 'calc(100vw - 32px)',
         boxSizing: 'border-box',
