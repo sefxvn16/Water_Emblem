@@ -1,5 +1,5 @@
 {
-  "task_id": "53-pirate5-iron-axe",
+  "task_id": "53-replay-recorder-fix",
   "plan_items": [
     53
   ],
@@ -7,8 +7,10 @@
   "declared_at": "2026-12-14",
   "allow": [
     "PLAN.md",
-    "Game_Design/campaign.md",
-    "Water-Emblem/data/chapters/chapter_01_talys.json",
-    "Water-Emblem/tests/core/fe3ChapterAudit.test.ts"
+    "Water-Emblem/tools/e2e_record/recordChapter1.spec.ts",
+    "Water-Emblem/tools/e2e_record/recorder.ts",
+    "Water-Emblem/tests/browser/chapterReplay.spec.ts",
+    "Water-Emblem/tests/browser/settingsMenu.ts",
+    "Water-Emblem/tests/browser/fixtures/chapter1.replay.json"
   ]
 }

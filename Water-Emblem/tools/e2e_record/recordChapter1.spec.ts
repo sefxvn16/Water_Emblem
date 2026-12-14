@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { SEED, recordOn, saveRecording } from './recorder';
-import { dismissRewardPopup, expectPlayerPhase, expectTurnNumber } from '../../tests/browser/settingsMenu';
+import { dismissBattleAnimation, dismissRewardPopup, expectPlayerPhase, expectTurnNumber } from '../../tests/browser/settingsMenu';
 test.beforeEach(async ({ page }) => { await recordOn(page); });
 test.afterEach(async ({ page }, info) => { await saveRecording(page, info, 'chapter1'); });
 import mapJson from '../../data/maps/chapter_01_talys.json' with { type: 'json' };
@@ -80,6 +80,7 @@ async function waitActionMenu(page: Page): Promise<void> {
 }
 
 async function confirmAttack(page: Page, target: Position): Promise<void> {
+  await dismissBattleAnimation(page);
   const forecast = page.getByTestId('forecast-window');
   const picker = page.getByTestId('weapon-picker');
 
@@ -138,6 +139,7 @@ test('Chapter 1 can be played from opening to seize and Chapter 2 preparation', 
       console.log(`[T${turn}] state ` + snap.filter(({ unit }) => !unit.isDead).map(({ unit, stats }) => `${unit.id}@${unit.position.x},${unit.position.y}:${stats.hp}`).join(' '));
     }
     for (const id of order) {
+      await dismissBattleAnimation(page);
       await dismissRewardPopup(page);
       const { units } = await readBattle(page);
       const actor = units.find(({ unit }) => unit.id === id);
@@ -310,6 +312,7 @@ test('Chapter 1 can be played from opening to seize and Chapter 2 preparation', 
         await tile(bestAttack.target.unit.position);
         await confirmAttack(page, bestAttack.target.unit.position);
       } else {
+        await dismissBattleAnimation(page);
         await page.getByRole('button', { name: /(?:Wait|Chờ)/i }).click();
       }
     }
@@ -318,6 +321,7 @@ test('Chapter 1 can be played from opening to seize and Chapter 2 preparation', 
     }
     const phase = await page.evaluate(() => (window as any).__WATER_EMBLEM_STATE__?.turnState?.activePhase);
     if (phase === 'player_phase') {
+      await dismissBattleAnimation(page);
       await dismissRewardPopup(page);
       await page.getByRole('button', { name: /(?:End Turn|Kết thúc lượt)/i }).click();
     }
