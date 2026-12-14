@@ -1045,9 +1045,9 @@ Mỗi cơ chế phải được chốt luật trong `Game_Design/battle.md` ho�
   - Tiêu chí xong: (1) xuất đủ 39 PNG từ thư mục Asset gốc, giữ nguyên kích thước và không sửa nguồn; (2) nền phẳng liên thông với mép ảnh thành trong suốt; (3) sprite cắt riêng thành PNG trong thư mục riêng cho từng sheet nhân vật/class; (4) manual: Demo-asset/cropped-preview.png
   - Kết quả: CHỜ NGƯỜI DÙNG: Xem Demo-asset/cropped-preview.png và xác nhận sprite được cắt phù hợp.
 
-- [ ] 238. Dùng sprite FE3 theo ID quân trên bản đồ Chương 1 và hoạt cảnh chiến đấu 2D sau khi xác nhận Attack.
+- [x] 238. Dùng sprite FE3 theo ID quân trên bản đồ Chương 1 và hoạt cảnh chiến đấu 2D sau khi xác nhận Attack.
   - Tiêu chí xong: test: Water-Emblem/tests/core/chapter01Sprites.test.ts > maps every Chapter 1 unit ID to an existing sprite image; test: Water-Emblem/tests/core/chapter01Sprites.test.ts > renders both combat sprites, the resolved HP/strike result and Skip.
-  - Kết quả: ĐANG LÀM: Đã nối sprite quân theo ID cho Chương 1 và thêm màn chiến đấu riêng; đang hoàn tất kiểm chứng gate.
+  - Kết quả: PASS: gate test 595/595, build PASS, Playwright 60/60 · DONE-OK 238 b25f831a3c52 2026-12-14
 
 ## Lịch sử: mục 1–45 (do các phiên trước ghi)
 
