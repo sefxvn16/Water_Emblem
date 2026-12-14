@@ -990,20 +990,20 @@ Mỗi cơ chế phải được chốt luật trong `Game_Design/battle.md` ho�
 
 - [ ] 230. Điện thoại: thẻ thông tin quân cố định góc trái dưới, chỉ đổi bên khi bị che hoặc cách quân ≤ 1 ô.
   - Nguồn: chủ 2026-12-14: "Bảng thông tin nhân vật trên giao diện điện thoại cố định ở góc trái dưới. Chỉ đổi bên khi bị che khuất hoặc cách nhân vật ≤ 1 ô. Đã đổi bên thì giữ nguyên, không nhảy qua lại." Chốt: áp cho thiết bị cảm ứng (pointer: coarse); khoảng cách tính trên màn hình từ ô quân tới mép gần nhất của thẻ (≤ 1 ô); reset khi thẻ đóng.
-  - Tiêu chí xong: test: Water-Emblem/tests/core/phoneCardSide.test.ts > stays bottom-left when the tile is clear · test: Water-Emblem/tests/core/phoneCardSide.test.ts > flips to the right when the card covers or is within one tile of the unit · test: Water-Emblem/tests/core/phoneCardSide.test.ts > keeps the flipped side while it is clear on that side · test: Water-Emblem/tests/core/phoneCardSide.test.ts > also flips when the cursor, not the shown unit, is under or next to the card
+  - Tiêu chí xong: test: Water-Emblem/tests/core/phoneCardSide.test.ts > stays bottom-left when the tile is clear; test: Water-Emblem/tests/core/phoneCardSide.test.ts > flips to the right when the card covers or is within one tile of the unit; test: Water-Emblem/tests/core/phoneCardSide.test.ts > keeps the flipped side while it is clear on that side; test: Water-Emblem/tests/core/phoneCardSide.test.ts > also flips when the cursor, not the shown unit, is under or next to the card
   - Kết quả: ĐANG LÀM: chủ cho tạm stash `.agents/skills` để commit; code và unit test xong; đã kiểm trên trình duyệt 844×390 cảm ứng (chọn Cain ở góc trái dưới → thẻ sang phải; chọn tiếp Marth giữa màn → thẻ giữ bên phải). Chờ gate.
   - Kiểm bởi: tôi
 
 - [ ] 231. Kiểm màn chi tiết quân có đủ chỗ cho rank vũ khí trên điện thoại không; đề xuất phương án.
   - Nguồn: chủ 2026-12-14: "Kiểm tra màn chi tiết nhân vật có đủ chỗ cho rank vũ khí không, vì màn hình điện thoại nhỏ. Nếu chật thì cân nhắc tab Gear. Kiểm tra rồi đề xuất phương án, chờ tôi chốt."
   - Chốt: chủ 2026-12-14 đồng ý phương án A: rank vũ khí hiện ở cột Vitals tab Stats, mỗi loại vũ khí của class một dòng `<rank> · <WEx>/<mốc kế>`, rank A không hiện tiến độ.
-  - Tiêu chí xong: test: Water-Emblem/tests/core/inspectorRanksHud.test.ts > lists one rank row per usable weapon type with progress to the next rank · test: Water-Emblem/tests/core/inspectorRanksHud.test.ts > shows rank A without progress
+  - Tiêu chí xong: test: Water-Emblem/tests/core/inspectorRanksHud.test.ts > lists one rank row per usable weapon type with progress to the next rank; test: Water-Emblem/tests/core/inspectorRanksHud.test.ts > shows rank A without progress
   - Kết quả: ĐANG LÀM: code và test xong; ảnh 844×390 cảm ứng (Jagen: Sword D · 0/45, Lance B · 0/60) ở `work/230-phone-card/inspector-phone.png`. Chờ gate.
   - Kiểm bởi: người dùng
 
 - [ ] 232. Ghép ảnh nền map từ `Original/Asset/Maps/Book_1` cho các map tương ứng.
   - Nguồn: chủ 2026-12-14: "Ghép ảnh nền map từ Original\Asset\Maps\Book_1 (đây là thư mục chuẩn, bỏ Original/01_Maps) cho các map tương ứng." Chốt: cắt đúng kích thước lưới (cả viền 1 ô) bằng so khớp từng hàng với ảnh phủ lưới; copy cả 7 ảnh vào `public/maps/`, chỉ Ch1–4 có dữ liệu map nên chỉ 4 ảnh được dùng.
-  - Tiêu chí xong: test: Water-Emblem/tests/core/mapBackground.test.ts > every map with a background image has a picture file sized to its grid · test: Water-Emblem/tests/core/mapBackground.test.ts > passes the background image on to the board view
+  - Tiêu chí xong: test: Water-Emblem/tests/core/mapBackground.test.ts > every map with a background image has a picture file sized to its grid; test: Water-Emblem/tests/core/mapBackground.test.ts > passes the background image on to the board view
   - Kết quả: ĐANG LÀM: chủ cho tạm stash `.agents/skills` để commit; ảnh Ch1–4 cắt và nối vào map JSON; vị trí cắt kiểm trên trình duyệt bằng độ đồng nhất màu theo địa hình (lệch 0 ô tốt nhất ở cả 4 map: 36.5/28.1/17.4/19.5, lệch 1 ô ≥ 25.8); Ch5–7 copy nguyên (md5 trùng gốc) vào `public/maps/book1_raw/`. Chờ gate.
   - Kiểm bởi: tôi
 
