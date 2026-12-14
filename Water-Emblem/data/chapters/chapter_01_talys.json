@@ -260,7 +260,7 @@
         "x": 12,
         "y": 9
       },
-      "weaponId": "hand_axe",
+      "weaponId": "iron_axe",
       "aiRole": "pursue",
       "characterId": "galder_pirate"
     },

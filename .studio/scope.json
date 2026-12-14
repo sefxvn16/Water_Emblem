@@ -1,52 +1,15 @@
 {
-    "task_id":  "238-fe3-battle-animation",
-    "plan_items":  [
-                       238
-                   ],
-    "declared_by":  "Codex",
-    "declared_at":  "2026-12-14",
-    "allow":  [
-                  ".studio/scope.json",
-                  "PLAN.md",
-                  "Game_Design/art_ui.md",
-                  "Water-Emblem/src/renderer/Grid2D.tsx",
-                  "Water-Emblem/src/app/useBoardDerived.ts",
-                  "Water-Emblem/src/app/useUnitCommands.ts",
-                  "Water-Emblem/src/app/types.ts",
-                  "Water-Emblem/src/app/BattleWindows.tsx",
-                  "Water-Emblem/src/app/BattleScreen.tsx",
-                  "Water-Emblem/src/ui/CombatResultPopup.tsx",
-                  "Water-Emblem/src/ui/combatPopupData.ts",
-                  "Water-Emblem/src/renderer/CombatAnimation.tsx",
-                  "Water-Emblem/src/data/chapterCombatSprites.ts",
-                  "Water-Emblem/tests/core/combatAnimation.test.ts",
-                  "Water-Emblem/work/battle-animation-238/chapter-01-attack.png",
-                  "Water-Emblem/public/sprites/chapter-01/",
-                  "Water-Emblem/src/data/chapters/chapter_01_talys.json",
-                  ".studio/scope.json.20261214-181402.json",
-                  "Water-Emblem/src/data/chapter01Sprites.ts",
-                  "Water-Emblem/public/sprites/chapter-01/marth.png",
-                  "Water-Emblem/public/sprites/chapter-01/caeda.png",
-                  "Water-Emblem/public/sprites/chapter-01/paladin.png",
-                  "Water-Emblem/public/sprites/chapter-01/cavalier.png",
-                  "Water-Emblem/public/sprites/chapter-01/knight.png",
-                  "Water-Emblem/public/sprites/chapter-01/archer.png",
-                  "Water-Emblem/public/sprites/chapter-01/pirate.png",
-                  "Water-Emblem/public/sprites/chapter-01/hunter.png",
-                  "Water-Emblem/public/sprites/chapter-01/thief.png",
-                  "Game_Design/_backup/art_ui.md.*",
-                  "Water-Emblem/src/renderer/_backup/Grid2D.tsx.*",
-                  "Water-Emblem/src/app/_backup/useBoardDerived.ts.*",
-                  "Water-Emblem/src/ui/_backup/combatPopupData.ts.*",
-                  "Water-Emblem/src/ui/_backup/CombatResultPopup.tsx.*",
-                  "Water-Emblem/work/battle-animation-238/cropped-preview.png",
-                  "Water-Emblem/src/app/BattleWindows.tsx",
-                  "Water-Emblem/src/ui/BattleAnimationScreen.tsx",
-                  "Water-Emblem/src/app/_backup/BattleWindows.tsx.*",
-                  "Game_Design/asset_sources.md",
-                  "Game_Design/_backup/asset_sources.md.*",
-                  "Water-Emblem/data/chapters/chapter_01_sprites.json",
-                  "Water-Emblem/tests/core/chapter01Sprites.test.ts"
-                  ,"Demo-asset/cropped-preview.png"
-              ]
+  "task_id": "53-fe3-audit",
+  "plan_items": [
+    53
+  ],
+  "declared_by": "claude",
+  "declared_at": "2026-12-12",
+  "allow": [
+    "PLAN.md",
+    "Game_Design/campaign.md",
+    "Water-Emblem/data/chapters/chapter_01_talys.json",
+    "Water-Emblem/data/chapters/chapter_02_galder.json",
+    "Water-Emblem/tests/core/fe3ChapterAudit.test.ts"
+  ]
 }
