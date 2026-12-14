@@ -884,18 +884,31 @@ Mỗi cơ chế phải được chốt luật trong `Game_Design/battle.md` ho�
   - Kết quả: PASS: gate Result: PASS tại b19fb1a, khớp quyết định của chủ (2D, giao diện điện thoại, web). Nút vào trang ở màn tiêu đề đã gỡ theo chủ 2026-12-14 (mục 236); trang vẫn mở bằng /?admin. · DONE-OK 183 b19fb1a7bf79 2026-12-14. Ghi chép lúc làm: 2026-12-12 trên nhánh `cs/183-content-admin` (xếp trên `cs/181-play-stage`, chưa gộp). Mở bằng `/?admin` hoặc nút "QUẢN TRỊ NỘI DUNG" ở màn hình tiêu đề. Đổi được: tên/danh hiệu/ảnh chân dung nhân vật, tên class, tên vũ khí và vật phẩm, tên và mô tả kỹ năng, tên/biểu tượng/màu/ảnh ô địa hình, tên chương, mục tiêu chương, tên bản đồ, tên riêng từng quân trong chương, người nói và từng câu thoại (có thay chữ hàng loạt), tên vùng và ảnh bản đồ thế giới. Gói nội dung (`water-emblem-content` v1) chỉ ghi giá trị mới theo mã; mã không đổi nên luật và bản lưu không hỏng; bản lưu cũ hiện tên mới khi nạp (`saveLoad.ts` không còn so tên vũ khí). Gói mặc định `Water-Emblem/data/content/content_pack.json` (đang rỗng); bản sửa lưu trong trình duyệt; Xuất file rồi thay file mặc định để mọi máy dùng chung. Kiểm hợp lệ trước khi lưu và khi nhập. Ảnh tải lên được thu nhỏ (chân dung và ô 128px, bản đồ thế giới 2048px). Code: `src/core/content/` (thuần), `src/content/contentBoot.ts` (chạy đầu tiên trong `main.tsx`), `src/ui/contentAdmin/`. Đã gộp vào main 2026-12-12. Phần thêm trên nhánh `cs/185-content-more`: biểu tượng vật phẩm, thông tin vùng trên bản đồ thế giới, chữ cố định trên màn hình, nhạc và tiếng động.
   - Danh sách cần thay (lấy từ Fire Emblem; đánh dấu khi thay xong):
     - [ ] Tên 38 nhân vật trong `data/characters.json` (Marth, Caeda, Jagen, Gazzak, Gomer, Navarre, Tiki…) và tên riêng quân trong chương (Galder Pirate…, Devil Mountain Thief…) — đổi được trong trang quản trị.
+      - Kết quả: CHỜ NGƯỜI DÙNG: Cần chủ dự án chốt nội dung/asset thay thế hoặc nguồn được phép trước khi thay hạng mục này.
     - [ ] Ảnh chân dung `Water-Emblem/public/avatars/` (169 file, phần lớn là chân dung FE) — tải ảnh thay trong tab Nhân vật; ảnh cũ trong repo xoá sau khi thay hết.
+      - Kết quả: CHỜ NGƯỜI DÙNG: Cần chủ dự án chốt nội dung/asset thay thế hoặc nguồn được phép trước khi thay hạng mục này.
     - [ ] Tên 40 class trong `data/classes.json` theo cách gọi FE (Social Knight, Armour Knight, Manakete, Dismounted Pegasus…) — tab Lớp.
+      - Kết quả: CHỜ NGƯỜI DÙNG: Cần chủ dự án chốt nội dung/asset thay thế hoặc nguồn được phép trước khi thay hạng mục này.
     - [ ] Tên vũ khí, vật phẩm trong `data/items.json` (25 mục ghi nguồn FE11, 3 FE3, 1 FE8; có Rapier, Wing Spear, Fire Emblem, Lightsphere, Darksphere) — tab Vũ khí & vật phẩm.
+      - Kết quả: CHỜ NGƯỜI DÙNG: Cần chủ dự án chốt nội dung/asset thay thế hoặc nguồn được phép trước khi thay hạng mục này.
     - [ ] Biểu tượng vật phẩm `Water-Emblem/public/icons/items/` (126 file `Is_fe03_*`) — tab Vũ khí & vật phẩm, cột Ảnh (vũ khí không có mã riêng dùng ảnh của vũ khí sắt cùng loại).
+      - Kết quả: CHỜ NGƯỜI DÙNG: Cần chủ dự án chốt nội dung/asset thay thế hoặc nguồn được phép trước khi thay hạng mục này.
     - [ ] Tên 19 kỹ năng trong `data/skills.json` (đặt theo kỹ năng FE) — tab Kỹ năng.
+      - Kết quả: CHỜ NGƯỜI DÙNG: Cần chủ dự án chốt nội dung/asset thay thế hoặc nguồn được phép trước khi thay hạng mục này.
     - [ ] Tên chương và bản đồ (Marth Embarks, The Pirates of Galder, The Devil Mountain, Champions of Aurelis) — tab Chương & bản đồ.
+      - Kết quả: CHỜ NGƯỜI DÙNG: Cần chủ dự án chốt nội dung/asset thay thế hoặc nguồn được phép trước khi thay hạng mục này.
     - [ ] Lời thoại `data/dialogues/chapter_0[1-3]_dialogues.json` (tên người, địa danh Talys, Altea, Galder…) — tab Hội thoại và Người nói.
+      - Kết quả: CHỜ NGƯỜI DÙNG: Cần chủ dự án chốt nội dung/asset thay thế hoặc nguồn được phép trước khi thay hạng mục này.
     - [ ] Bản đồ thế giới Archanea: ảnh `public/maps/world_map_archanea*.png/.jpg` và tên vùng trong `data/world_map.json` — tab Bản đồ thế giới (tên vùng, người cai trị, nhân vật tiêu biểu, mô tả, chân dung và chú thích chân dung).
+      - Kết quả: CHỜ NGƯỜI DÙNG: Cần chủ dự án chốt nội dung/asset thay thế hoặc nguồn được phép trước khi thay hạng mục này.
     - [ ] Chữ cố định trong code (dòng "Tribute to Fire Emblem…", nút "CONTINENT OF ARCHANEA", tiêu đề và chú thích bản đồ thế giới, lời dẫn Book 1/Book 2, "Prince Marth has fallen…", tên chương trong Cài đặt) — tab Chữ trên màn hình (`src/content/uiTexts.ts`). "Mystery of Nothing" giữ nguyên vì là tên chủ dự án tự đặt.
+      - Kết quả: CHỜ NGƯỜI DÙNG: Cần chủ dự án chốt nội dung/asset thay thế hoặc nguồn được phép trước khi thay hạng mục này.
     - [ ] Nhạc nền `public/audio/bgm/` — `tools/download_bgm.py` tải từ bộ nhạc phối lại FE3 trên archive.org; cần thay bằng nhạc khác (chưa kiểm từng file). Tab Nhạc & âm thanh trỏ từng bản nhạc và tiếng động sang tệp khác (tệp nhỏ tải lên thẳng; nhạc dài chép vào `public/audio/` rồi ghi đường dẫn).
+      - Kết quả: CHỜ NGƯỜI DÙNG: Cần chủ dự án chốt nội dung/asset thay thế hoặc nguồn được phép trước khi thay hạng mục này.
     - [ ] Công cụ lấy dữ liệu FE: `tools/download_fe3.py`, `tools/fe3_map_reference/`, `tools/download_bgm.py`, `tools/sync_avatars.py` — xoá khi không dùng nữa.
+      - Kết quả: CHỜ NGƯỜI DÙNG: Cần chủ dự án chốt nội dung/asset thay thế hoặc nguồn được phép trước khi thay hạng mục này.
     - [ ] Hình dáng bản đồ chương 1–3 (ô địa hình) chép theo bản đồ FE3 — cần vẽ lại bằng trình sửa màn (mục 180).
+      - Kết quả: CHỜ NGƯỜI DÙNG: Cần chủ dự án chốt nội dung/asset thay thế hoặc nguồn được phép trước khi thay hạng mục này.
     - Không cần thay: model 3D `public/models/` là gói KayKit (CC0) theo `Game_Design/asset_sources.md`.
   - Kiểm bởi: tôi
 
@@ -1027,6 +1040,14 @@ Mỗi cơ chế phải được chốt luật trong `Game_Design/battle.md` ho�
   - Tiêu chí xong: test: Water-Emblem/tests/core/aiBossLord236.test.ts > a healer heals the ally marked as boss, whatever its id; test: Water-Emblem/tests/core/aiBossLord236.test.ts > an attacker prefers the chapter lord named by lordUnitId, and no id gets it by name; test: Water-Emblem/tests/core/uiFixes236.test.ts > a selected ally gets a red edge of the tiles it could strike beyond its move area; test: Water-Emblem/tests/core/uiFixes236.test.ts > asks a phone held upright to turn sideways, by CSS so it follows the turn; test: Water-Emblem/tests/core/uiFixes236.test.ts > shows the reward popup only after the village text is done or skipped; test: Water-Emblem/tests/core/uiFixes236.test.ts > keeps the terrain box bottom-left and moves it only off a covered or close tile; test: Water-Emblem/tests/core/uiFixes236.test.ts > unit details: no coloured bar on top, and the portrait has a set width
   - Kết quả: PASS: gate Result: PASS, Vitest 592/592, Playwright 60/60 · DONE-OK 236 ee1146710a09 2026-12-14. Nhánh `cs/236-ui-ai-fixes`. AI: `bossUnitIds` (từ `isBoss` trong characters.json) và `lordUnitId` (từ chương) thay `'gazzak'`/`'marth'`; test mới fail trước khi sửa, pass sau. Avatar: chưa tái hiện được trên Safari (máy không có WebKit), sửa theo giả thuyết khung `aspect-ratio` kéo giãn bị WebKit tính rộng 0, thêm `width: 76`; cần chủ kiểm lại trên iPhone. Vitest 592/592, Playwright 60/60, kiểm tay trên trình duyệt 812×375 và 375×812.
   - Kiểm bởi: người dùng
+
+- [ ] 237. Tách nền các sprite sheet FE3 ra thư mục Demo-asset.
+  - Tiêu chí xong: (1) xuất đủ 39 PNG từ thư mục Asset gốc, giữ nguyên kích thước và không sửa nguồn; (2) nền phẳng liên thông với mép ảnh thành trong suốt; (3) sprite cắt riêng thành PNG trong thư mục riêng cho từng sheet nhân vật/class; (4) manual: Demo-asset/cropped-preview.png
+  - Kết quả: CHỜ NGƯỜI DÙNG: Xem Demo-asset/cropped-preview.png và xác nhận sprite được cắt phù hợp.
+
+- [x] 238. Dùng sprite FE3 theo ID quân trên bản đồ Chương 1 và hoạt cảnh chiến đấu 2D sau khi xác nhận Attack.
+  - Tiêu chí xong: test: Water-Emblem/tests/core/chapter01Sprites.test.ts > maps every Chapter 1 unit ID to an existing sprite image; test: Water-Emblem/tests/core/chapter01Sprites.test.ts > renders both combat sprites, the resolved HP/strike result and Skip.
+  - Kết quả: PASS: gate test 595/595, build PASS, Playwright 60/60 · DONE-OK 238 b25f831a3c52 2026-12-14
 
 ## Lịch sử: mục 1–45 (do các phiên trước ghi)
 

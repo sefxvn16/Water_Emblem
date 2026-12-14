@@ -92,6 +92,13 @@ Kho hình ảnh gốc FE3 (bản đồ chương, World Map, sprite, chân dung, 
 * **Thư mục đích trong game:** `Water-Emblem/public/icons/items/`
 * **Quy ước:** Giữ tên file `Is_fe03_<item_name>.png`, hiển thị pixelated trên bảng thông tin nhân vật FE3 (`UnitInspectorWindow`) và khung hover (`UnitHoverWindow`). Mapping qua `src/ui/itemIcon.ts`.
 
+### G. Sprite bản đồ Chương 1 (thử nghiệm cá nhân)
+
+* **Nguồn:** `D:\Dev\3_AI_plus\Projects\zThamkhao\FE3-asset-Original\Asset` (các sprite sheet FE3 do chủ dự án cung cấp và xác nhận được phép dùng cho thử nghiệm cá nhân).
+* **File dùng trong game:** `Water-Emblem/public/sprites/chapter-01/`; chỉ các crop lẻ cho Marth, Caeda, Paladin, Cavalier, Knight, Archer, Pirate, Hunter và Thief.
+* **Mapping theo ID quân:** `Water-Emblem/data/chapters/chapter_01_sprites.json`; các Galder Pirate và Gazzak dùng sprite Pirate hiện có trong bộ nguồn.
+* **Cách dùng:** token lưới và hoạt cảnh chiến đấu 2D Chương 1; bản gốc không bị sửa. Không tham chiếu thư mục nguồn lúc chạy.
+
 ---
 
 ## 4. Lệnh PowerShell mẫu cho AI khi trích xuất đơn lẻ
