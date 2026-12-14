@@ -41,6 +41,9 @@ export const ArenaWindow: React.FC<ArenaWindowProps> = ({
         transform: 'translate(-50%, -50%)',
         width: '420px',
         maxWidth: 'calc(100vw - 16px)',
+        maxHeight: 'calc(100vh - 16px)',
+        overflowY: 'auto',
+        boxSizing: 'border-box',
         zIndex: 1400,
         padding: '14px',
       }}

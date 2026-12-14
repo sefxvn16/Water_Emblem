@@ -3,6 +3,7 @@ import worldMapData from '../../data/world_map.json' with { type: 'json' };
 import { soundManager } from '../audio/soundManager';
 import { REGION_PORTRAITS, WORLD_MAP_IMAGES } from './worldMapImages';
 import { UI_TEXTS } from '../content/uiTexts';
+import { useShortScreen } from './useShortScreen';
 
 interface WorldMapModalProps {
   currentChapterId: string;
@@ -24,6 +25,9 @@ export const WorldMapModal: React.FC<WorldMapModalProps> = ({
 
   const [mapStyle, setMapStyle] = useState<'pixel' | 'illustrated'>('pixel');
   const [zoomLevel, setZoomLevel] = useState<number>(1);
+  // PLAN 228: compact header and icon-only map switches on a landscape phone.
+  const short = useShortScreen();
+  const iconOnly = (label: string | undefined) => (short ? (label ?? '').split(' ')[0] : label);
 
   const selectedRegion = worldMapData.regions.find((r) => r.id === selectedRegionId) || worldMapData.regions[0]!;
   const portraitInfo = REGION_PORTRAITS[selectedRegion.id];
@@ -56,7 +60,8 @@ export const WorldMapModal: React.FC<WorldMapModalProps> = ({
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          padding: '10px 24px',
+          padding: short ? '4px 12px' : '10px 24px',
+          gap: '10px',
           backgroundColor: '#0b1329',
           borderBottom: '2px solid #334155',
           boxShadow: '0 4px 20px rgba(0,0,0,0.6)',
@@ -64,31 +69,36 @@ export const WorldMapModal: React.FC<WorldMapModalProps> = ({
         }}
       >
         {/* Title & Lore Subtitle */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-          <span style={{ fontSize: '28px' }}>🗺️</span>
-          <div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '14px', minWidth: 0, flex: short ? '1 1 auto' : undefined }}>
+          {!short && <span style={{ fontSize: '28px' }}>🗺️</span>}
+          <div style={{ minWidth: 0 }}>
             <h1
               style={{
                 margin: 0,
-                fontSize: '19px',
+                fontSize: short ? '15px' : '19px',
+                whiteSpace: short ? 'nowrap' : undefined,
+                overflow: short ? 'hidden' : undefined,
+                textOverflow: short ? 'ellipsis' : undefined,
+                display: short ? 'block' : 'flex',
                 color: '#facc15',
                 letterSpacing: '1.5px',
                 textTransform: 'uppercase',
-                display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
               }}
             >
               {UI_TEXTS.world_map_title}
             </h1>
-            <span style={{ fontSize: '12px', color: '#94a3b8' }}>
-              {UI_TEXTS.world_map_subtitle}
-            </span>
+            {!short && (
+              <span style={{ fontSize: '12px', color: '#94a3b8' }}>
+                {UI_TEXTS.world_map_subtitle}
+              </span>
+            )}
           </div>
         </div>
 
         {/* Center Control Group: Map View Switcher & Zoom */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: short ? '8px' : '16px', flexShrink: 0 }}>
           {/* Map Style Selector */}
           <div
             style={{
@@ -105,7 +115,10 @@ export const WorldMapModal: React.FC<WorldMapModalProps> = ({
                 setMapStyle('pixel');
               }}
               style={{
-                padding: '5px 12px',
+                padding: short ? '0 10px' : '5px 12px',
+                minHeight: short ? '40px' : undefined,
+                minWidth: short ? '44px' : undefined,
+                justifyContent: 'center',
                 backgroundColor: mapStyle === 'pixel' ? '#2563eb' : 'transparent',
                 color: mapStyle === 'pixel' ? '#fff' : '#94a3b8',
                 border: 'none',
@@ -119,8 +132,9 @@ export const WorldMapModal: React.FC<WorldMapModalProps> = ({
                 transition: 'all 0.15s ease',
               }}
               title={UI_TEXTS.world_map_pixel_hint}
+              aria-label={UI_TEXTS.world_map_pixel_button}
             >
-              {UI_TEXTS.world_map_pixel_button}
+              {iconOnly(UI_TEXTS.world_map_pixel_button)}
             </button>
             <button
               onClick={() => {
@@ -128,7 +142,10 @@ export const WorldMapModal: React.FC<WorldMapModalProps> = ({
                 setMapStyle('illustrated');
               }}
               style={{
-                padding: '5px 12px',
+                padding: short ? '0 10px' : '5px 12px',
+                minHeight: short ? '40px' : undefined,
+                minWidth: short ? '44px' : undefined,
+                justifyContent: 'center',
                 backgroundColor: mapStyle === 'illustrated' ? '#2563eb' : 'transparent',
                 color: mapStyle === 'illustrated' ? '#fff' : '#94a3b8',
                 border: 'none',
@@ -142,8 +159,9 @@ export const WorldMapModal: React.FC<WorldMapModalProps> = ({
                 transition: 'all 0.15s ease',
               }}
               title={UI_TEXTS.world_map_illustrated_hint}
+              aria-label="🎨 Illustrated Map"
             >
-              🎨 Illustrated Map
+              {iconOnly('🎨 Illustrated Map')}
             </button>
           </div>
 
@@ -166,6 +184,8 @@ export const WorldMapModal: React.FC<WorldMapModalProps> = ({
                 border: 'none',
                 color: '#cbd5e1',
                 padding: '4px 8px',
+                minHeight: short ? '40px' : undefined,
+                minWidth: short ? '40px' : undefined,
                 cursor: 'pointer',
                 fontSize: '14px',
                 fontWeight: 'bold',
@@ -174,7 +194,7 @@ export const WorldMapModal: React.FC<WorldMapModalProps> = ({
             >
               🔍-
             </button>
-            <span style={{ fontSize: '11px', color: '#94a3b8', minWidth: '40px', textAlign: 'center' }}>
+            <span style={{ fontSize: '11px', color: '#94a3b8', minWidth: short ? '34px' : '40px', textAlign: 'center' }}>
               {Math.round(zoomLevel * 100)}%
             </span>
             <button
@@ -184,6 +204,8 @@ export const WorldMapModal: React.FC<WorldMapModalProps> = ({
                 border: 'none',
                 color: '#cbd5e1',
                 padding: '4px 8px',
+                minHeight: short ? '40px' : undefined,
+                minWidth: short ? '40px' : undefined,
                 cursor: 'pointer',
                 fontSize: '14px',
                 fontWeight: 'bold',
@@ -213,7 +235,7 @@ export const WorldMapModal: React.FC<WorldMapModalProps> = ({
         </div>
 
         {/* Action Buttons: Deploy to Battle / Close */}
-        <div style={{ display: 'flex', gap: '10px' }}>
+        <div style={{ display: 'flex', gap: short ? '8px' : '10px', flexShrink: 0 }}>
           {onDeployBattle && (
             <button
               onClick={() => {
@@ -222,6 +244,8 @@ export const WorldMapModal: React.FC<WorldMapModalProps> = ({
               }}
               style={{
                 padding: '8px 18px',
+                minHeight: short ? '44px' : undefined,
+                whiteSpace: 'nowrap',
                 backgroundColor: '#16a34a',
                 border: '1px solid #22c55e',
                 borderRadius: '8px',
@@ -245,6 +269,8 @@ export const WorldMapModal: React.FC<WorldMapModalProps> = ({
             }}
             style={{
               padding: '8px 16px',
+              minHeight: short ? '44px' : undefined,
+              whiteSpace: 'nowrap',
               backgroundColor: '#334155',
               border: '1px solid #475569',
               borderRadius: '8px',
@@ -273,7 +299,7 @@ export const WorldMapModal: React.FC<WorldMapModalProps> = ({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: '16px',
+            padding: short ? '8px' : '16px',
           }}
         >
           <div
@@ -291,8 +317,8 @@ export const WorldMapModal: React.FC<WorldMapModalProps> = ({
             <svg
               viewBox="0 0 1000 1000"
               style={{
-                width: 'min(82vh, 850px)',
-                height: 'min(82vh, 850px)',
+                width: short ? 'calc(100vh - 80px)' : 'min(82vh, 850px)',
+                height: short ? 'calc(100vh - 80px)' : 'min(82vh, 850px)',
                 display: 'block',
               }}
             >
@@ -617,13 +643,13 @@ export const WorldMapModal: React.FC<WorldMapModalProps> = ({
         <aside
           style={{
             width: '380px',
-            maxWidth: '35vw',
+            maxWidth: short ? '42vw' : '35vw',
             backgroundColor: '#0b1329',
             borderLeft: '2px solid #334155',
-            padding: '22px',
+            padding: short ? '12px' : '22px',
             display: 'flex',
             flexDirection: 'column',
-            gap: '16px',
+            gap: short ? '12px' : '16px',
             overflowY: 'auto',
             boxShadow: '-4px 0 25px rgba(0,0,0,0.5)',
           }}

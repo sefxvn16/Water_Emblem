@@ -77,6 +77,14 @@
     "Water-Emblem/tests/core/phaseBanner.test.ts",
     "Water-Emblem/tests/core/stoneEffects.test.ts",
     "Water-Emblem/src/core/combat/durability.ts",
-    "Water-Emblem/tests/core/manakete.test.ts"
+    "Water-Emblem/tests/core/manakete.test.ts",
+    "Water-Emblem/src/ui/useShortScreen.ts",
+    "Water-Emblem/src/ui/TitleScreen.tsx",
+    "Water-Emblem/src/ui/BookSelectModal.tsx",
+    "Water-Emblem/src/ui/WorldMapModal.tsx",
+    "Water-Emblem/src/ui/ArenaWindow.tsx",
+    "Water-Emblem/src/ui/RewardPopup.tsx",
+    "Water-Emblem/src/app/StoryScreens.tsx",
+    "Water-Emblem/tests/browser/phoneFit.spec.ts"
   ]
 }

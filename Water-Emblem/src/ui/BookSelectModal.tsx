@@ -1,6 +1,7 @@
 import React from 'react';
 import { soundManager } from '../audio/soundManager';
 import { UI_TEXTS } from '../content/uiTexts';
+import { useShortScreen } from './useShortScreen';
 
 interface BookSelectModalProps {
   onSelectBook: (bookId: 'book1' | 'book2') => void;
@@ -11,6 +12,9 @@ export const BookSelectModal: React.FC<BookSelectModalProps> = ({
   onSelectBook,
   onClose,
 }) => {
+  // PLAN 228: scrolls when taller than the window; tighter spacing on a landscape phone.
+  const short = useShortScreen();
+  const cardPad = short ? '14px' : '22px';
   return (
     <div
       style={{
@@ -19,9 +23,8 @@ export const BookSelectModal: React.FC<BookSelectModalProps> = ({
         backgroundColor: 'rgba(5, 12, 24, 0.94)',
         zIndex: 1400,
         display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        padding: '20px',
+        overflowY: 'auto',
+        padding: short ? '8px' : '20px',
         boxSizing: 'border-box',
         fontFamily: 'system-ui, -apple-system, sans-serif',
       }}
@@ -29,6 +32,7 @@ export const BookSelectModal: React.FC<BookSelectModalProps> = ({
       <div
         style={{
           width: 'min(860px, 96vw)',
+          margin: 'auto',
           backgroundColor: '#0f172a',
           border: '2px solid #3b82f6',
           borderRadius: '16px',
@@ -41,7 +45,8 @@ export const BookSelectModal: React.FC<BookSelectModalProps> = ({
         {/* Header */}
         <div
           style={{
-            padding: '18px 24px',
+            padding: short ? '8px 16px' : '18px 24px',
+            gap: '12px',
             backgroundColor: '#1e293b',
             borderBottom: '1px solid #334155',
             display: 'flex',
@@ -50,7 +55,7 @@ export const BookSelectModal: React.FC<BookSelectModalProps> = ({
           }}
         >
           <div>
-            <h2 style={{ margin: 0, fontSize: '22px', color: '#facc15', letterSpacing: '0.5px' }}>
+            <h2 style={{ margin: 0, fontSize: short ? '18px' : '22px', color: '#facc15', letterSpacing: '0.5px' }}>
               📖 SELECT CAMPAIGN
             </h2>
             <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#94a3b8' }}>
@@ -65,6 +70,8 @@ export const BookSelectModal: React.FC<BookSelectModalProps> = ({
             }}
             style={{
               padding: '8px 16px',
+              minHeight: '44px',
+              flexShrink: 0,
               backgroundColor: '#334155',
               border: '1px solid #475569',
               borderRadius: '8px',
@@ -81,10 +88,10 @@ export const BookSelectModal: React.FC<BookSelectModalProps> = ({
         {/* Two Books Selection Grid */}
         <div
           style={{
-            padding: '24px',
+            padding: short ? '12px' : '24px',
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '20px',
+            gridTemplateColumns: short ? 'repeat(2, minmax(0, 1fr))' : 'repeat(auto-fit, minmax(320px, 1fr))',
+            gap: short ? '12px' : '20px',
           }}
         >
           {/* Book 1 Card */}
@@ -97,7 +104,7 @@ export const BookSelectModal: React.FC<BookSelectModalProps> = ({
               backgroundColor: '#1e293b',
               border: '2px solid #2563eb',
               borderRadius: '14px',
-              padding: '22px',
+              padding: cardPad,
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
@@ -113,11 +120,11 @@ export const BookSelectModal: React.FC<BookSelectModalProps> = ({
             </div>
 
             <div>
-              <div style={{ fontSize: '38px', marginBottom: '10px' }}>⚔️</div>
+              <div style={{ fontSize: short ? '26px' : '38px', marginBottom: short ? '4px' : '10px' }}>⚔️</div>
               <div style={{ fontSize: '12px', color: '#60a5fa', fontWeight: 'bold', textTransform: 'uppercase', letterSpacing: '1px' }}>
                 WAR OF SHADOWS
               </div>
-              <h3 style={{ margin: '6px 0 10px 0', fontSize: '20px', color: '#f8fafc' }}>
+              <h3 style={{ margin: short ? '4px 0 6px 0' : '6px 0 10px 0', fontSize: short ? '17px' : '20px', color: '#f8fafc' }}>
                 {UI_TEXTS.book1_title}
               </h3>
               <p style={{ fontSize: '13.5px', lineHeight: '1.6', color: '#cbd5e1', margin: 0 }}>
@@ -125,13 +132,14 @@ export const BookSelectModal: React.FC<BookSelectModalProps> = ({
               </p>
             </div>
 
-            <div style={{ marginTop: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ marginTop: short ? '12px' : '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
               <span style={{ fontSize: '12.5px', color: '#94a3b8' }}>
                 Chapter 1 ➔ Chapter 3+ (Unlocked)
               </span>
               <button
                 style={{
                   padding: '10px 20px',
+                  minHeight: '44px',
                   backgroundColor: '#2563eb',
                   border: 'none',
                   borderRadius: '8px',
@@ -157,7 +165,7 @@ export const BookSelectModal: React.FC<BookSelectModalProps> = ({
               backgroundColor: '#182030',
               border: '2px solid #6366f1',
               borderRadius: '14px',
-              padding: '22px',
+              padding: cardPad,
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
@@ -172,11 +180,11 @@ export const BookSelectModal: React.FC<BookSelectModalProps> = ({
             </div>
 
             <div>
-              <div style={{ fontSize: '38px', marginBottom: '10px' }}>🛡️</div>
+              <div style={{ fontSize: short ? '26px' : '38px', marginBottom: short ? '4px' : '10px' }}>🛡️</div>
               <div style={{ fontSize: '12px', color: '#a5b4fc', fontWeight: 'bold', textTransform: 'uppercase', letterSpacing: '1px' }}>
                 WAR OF HEROES
               </div>
-              <h3 style={{ margin: '6px 0 10px 0', fontSize: '20px', color: '#f8fafc' }}>
+              <h3 style={{ margin: short ? '4px 0 6px 0' : '6px 0 10px 0', fontSize: short ? '17px' : '20px', color: '#f8fafc' }}>
                 {UI_TEXTS.book2_title}
               </h3>
               <p style={{ fontSize: '13.5px', lineHeight: '1.6', color: '#cbd5e1', margin: 0 }}>
@@ -184,13 +192,14 @@ export const BookSelectModal: React.FC<BookSelectModalProps> = ({
               </p>
             </div>
 
-            <div style={{ marginTop: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ marginTop: short ? '12px' : '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
               <span style={{ fontSize: '12.5px', color: '#94a3b8' }}>
                 Hardin Chronicles & Story Lore
               </span>
               <button
                 style={{
                   padding: '10px 20px',
+                  minHeight: '44px',
                   backgroundColor: '#4f46e5',
                   border: 'none',
                   borderRadius: '8px',

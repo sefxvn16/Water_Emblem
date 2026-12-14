@@ -44,6 +44,9 @@ export const RewardPopup: React.FC<{ data: RewardPopupData; onClose: () => void 
         gap: '8px',
         minWidth: '220px',
         maxWidth: 'calc(100vw - 32px)',
+        maxHeight: 'calc(100vh - 16px)',
+        overflowY: 'auto',
+        boxSizing: 'border-box',
         textAlign: 'center',
         boxShadow: '0 12px 36px rgba(0,0,0,0.7)',
       }}
