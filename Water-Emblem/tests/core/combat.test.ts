@@ -189,7 +189,7 @@ describe('Hệ thống Chiến đấu & Tính toán Sát thương (Battle Engine
     expect(axeForecast.attacker.critRate - axeBaseline.attacker.critRate).toBe(10);
   });
 
-  it('bonus địa hình FE11 chỉ áp dụng cho bộ binh và phòng thủ vật lý', () => {
+  it('bonus địa hình FE12 không áp dụng cho quân bay, Def địa hình tính cả với phép', () => {
     const attacker: GridUnit = { id: 'attacker', name: 'Attacker', faction: 'player', position: { x: 0, y: 0 }, mov: 5, moveType: 'foot' };
     const defender: GridUnit = { id: 'defender', name: 'Defender', faction: 'enemy', position: { x: 1, y: 0 }, mov: 5, moveType: 'foot' };
     const attackerStats: UnitCombatStats = { hp: 20, maxHp: 20, str: 8, mag: 8, skill: 5, spd: 6, lck: 0, def: 4, res: 2 };
@@ -203,7 +203,7 @@ describe('Hệ thống Chiến đấu & Tính toán Sát thương (Battle Engine
     const magic = { ...sword, type: 'tome' as const, isMagic: true };
     const plainMagic = calculateCombatForecast(attacker, attackerStats, magic, defender, defenderStats, undefined, 1, terrains, 'plains', 'plains');
     const gateMagic = calculateCombatForecast(attacker, attackerStats, magic, defender, defenderStats, undefined, 1, terrains, 'plains', 'gate');
-    expect(gateMagic.attacker.damage).toBe(plainMagic.attacker.damage);
+    expect(gateMagic.attacker.damage).toBe(plainMagic.attacker.damage - 2);
     expect(gateMagic.attacker.hitRate).toBe(plainMagic.attacker.hitRate - 20);
 
     const flier = { ...defender, moveType: 'flier' as const };

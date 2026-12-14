@@ -29,6 +29,10 @@ export interface ItemDefinition {
   /** False = never sold in shops (personal weapons, Master Seal, Warp, Devil Axe). */
   readonly buyable?: boolean;
   readonly effectiveAgainst: readonly MoveType[];
+  /** FE12 Divinestone: effective against Manaketes (dragon units), fireemblemwiki.org/wiki/Divinestone. */
+  readonly effectiveAgainstDragons?: boolean;
+  /** FE12 Magestone: the holder takes no damage from magic attacks, fireemblemwiki.org/wiki/Magestone. */
+  readonly negatesMagic?: boolean;
   readonly isMagic?: boolean;
   /** Devil-weapon backfire base (PLAN item 153, FE11): each strike has a
    * (backfireBase − Luck)% chance (minimum 1%) to hit the user instead. */

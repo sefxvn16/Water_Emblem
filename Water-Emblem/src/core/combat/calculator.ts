@@ -103,6 +103,7 @@ export function calculateDisplayedCombatStats(
 }
 
 export function isWeaponEffective(weapon: ItemDefinition, defenderUnit: GridUnit): boolean {
+  if (weapon.effectiveAgainstDragons && getClassDefinition(defenderUnit.classId)?.canTransform === true) return true;
   return weapon.effectiveAgainst.includes(defenderUnit.moveType);
 }
 
@@ -186,12 +187,16 @@ export function calculateCombatSide(
 
   const attackPower = (weapon.isMagic ? stats.mag : stats.str) + effectiveMight + triangle.damage + rankBonus.might;
 
-  const opponentTerrainDef = weapon.isMagic ? 0 : terrainRegistry.getDefenseBonus(opponentTerrainId, opponentUnit.moveType);
+  // FE12: the terrain Def bonus also counts against magic ("Magical damage = Magical power − Res + Terrain bonus",
+  // serenesforest.net/light-and-shadow/miscellaneous/calculations/).
+  const opponentTerrainDef = terrainRegistry.getDefenseBonus(opponentTerrainId, opponentUnit.moveType);
   const defense = (weapon.isMagic ? opponentStats.res : opponentStats.def) + opponentTerrainDef;
   // PLAN items 112/113: skill damage modifiers.
   // PLAN item 120 (A12): the Darksphere negates all damage unless the
   // attacker holds the Lightsphere.
-  const damage = blockedByDarksphere
+  // FE12 Magestone: the defender holding it takes no damage from magic.
+  const magicNegated = Boolean(weapon.isMagic && opponentWeapon?.negatesMagic);
+  const damage = blockedByDarksphere || magicNegated
     ? 0
     : Math.max(0, attackPower - defense + (skillMods?.damage ?? 0) + (opponentSkillMods?.damageTaken ?? 0));
 

@@ -924,8 +924,10 @@
         "res": 10
       },
       "_source": "https://serenesforest.net/light-and-shadow/inventory/dragonstones/",
-      "_note": "FE12: magic damage; also negates magic aimed at the user (not implemented yet).",
-      "_typeNote": "Kept in the 'tome' slot because the weapon-type list is locked (features.lock.json); stoneBonus marks it as a Dragonstone."
+      "_note": "FE12: magic damage; negates magic aimed at the user.",
+      "_typeNote": "Kept in the 'tome' slot because the weapon-type list is locked (features.lock.json); stoneBonus marks it as a Dragonstone.",
+      "negatesMagic": true,
+      "_effectSource": "https://serenesforest.net/light-and-shadow/inventory/dragonstones/: deals magical damage, negates magical damage towards user"
     },
     {
       "id": "divinestone",
@@ -952,8 +954,10 @@
         "res": 11
       },
       "_source": "https://serenesforest.net/light-and-shadow/inventory/dragonstones/",
-      "_note": "FE12: Divine Dragons only; effective vs Manaketes/dragons except Dark Dragons (not implemented yet).",
-      "_typeNote": "Kept in the 'tome' slot because the weapon-type list is locked (features.lock.json); stoneBonus marks it as a Dragonstone."
+      "_note": "FE12: Divine Dragons only; effective vs Manaketes and transformed dragons except Dark Dragons.",
+      "_typeNote": "Kept in the 'tome' slot because the weapon-type list is locked (features.lock.json); stoneBonus marks it as a Dragonstone.",
+      "effectiveAgainstDragons": true,
+      "_effectSource": "https://serenesforest.net/light-and-shadow/inventory/dragonstones/: effective against Manaketes and transformed dragons (except Dark Dragons)"
     }
   ],
   "version": "1.0.0"
