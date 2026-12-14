@@ -1738,26 +1738,26 @@
         "tome"
       ],
       "moveType": "foot",
-      "baseMov": 5,
+      "baseMov": 6,
       "baseStats": {
         "hp": 18,
-        "str": 3,
-        "mag": 2,
-        "skill": 3,
-        "spd": 4,
+        "str": 0,
+        "mag": 0,
+        "skill": 1,
+        "spd": 1,
         "lck": 0,
-        "def": 3,
-        "res": 2
+        "def": 1,
+        "res": 1
       },
       "maxStats": {
         "hp": 60,
-        "str": 30,
-        "mag": 30,
-        "skill": 30,
-        "spd": 30,
+        "str": 20,
+        "mag": 20,
+        "skill": 20,
+        "spd": 20,
         "lck": 30,
-        "def": 30,
-        "res": 30
+        "def": 20,
+        "res": 20
       },
       "tier": "base",
       "promotions": [],
@@ -1774,7 +1774,9 @@
       },
       "canTransform": true,
       "transformWeaponId": "dragon_breath",
-      "_fe12Note": "FE12: fights with a Dragonstone, transforming only during battle (PLAN 224). The old turn-based transform is switched off by balance.json transform.mode."
+      "_fe12Note": "FE12: fights with a Dragonstone, transforming only during battle (PLAN 224). The old turn-based transform is switched off by balance.json transform.mode.",
+      "maxLevel": 30,
+      "_fe12Source": "FE12 Manakete: cap 30, Mov 6, base/max stats - https://fireemblemwiki.org/wiki/Manakete (PLAN 227)"
     },
     {
       "id": "chameleon",

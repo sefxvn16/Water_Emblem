@@ -26,6 +26,16 @@ function isPromoted(entry: ExtendedUnitState): boolean {
   return getClassDefinition(classId)?.tier === 'promoted';
 }
 
+/** Level cap: the class's own maxLevel (FE12 Manakete 30), else balance.json (PLAN 227). */
+export function getMaxLevel(entry: ExtendedUnitState): number {
+  const classId = entry.unit.mountedClassId ?? entry.unit.classId;
+  return getClassDefinition(classId)?.maxLevel ?? balanceConfig.experience.maxLevel;
+}
+
+function isDragonClass(entry: ExtendedUnitState): boolean {
+  return getClassDefinition(entry.unit.mountedClassId ?? entry.unit.classId)?.canTransform === true;
+}
+
 export function calculateCombatExp(
   actor: ExtendedUnitState,
   target: ExtendedUnitState,
@@ -33,18 +43,31 @@ export function calculateCombatExp(
   defeatedTarget: boolean,
 ): number {
   const expConfig = balanceConfig.experience;
-  if (actor.unit.faction !== 'player' || actor.unit.isDead || actor.stats.hp === 0 || actor.level >= expConfig.maxLevel) return 0;
+  if (actor.unit.faction !== 'player' || actor.unit.isDead || actor.stats.hp === 0 || actor.level >= getMaxLevel(actor)) return 0;
   if (!dealtDamage) return expConfig.noDamageExp;
 
   // FE12/FE11 rules (PLAN item 224), https://fireemblemwiki.org/wiki/Experience:
   // level difference = (enemy level + enemy promotion bonus) - (unit level + unit promotion bonus),
-  // promotion bonus 15. Combat without a kill uses FE12; the kill formula is FE11's, since the
-  // page gives none for FE12. Constants live in data/balance.json.
+  // promotion bonus 15. Both use FE12 (Serenes Forest calculations page, PLAN 227).
+  // Constants live in data/balance.json.
   const promo = (entry: ExtendedUnitState) => (isPromoted(entry) ? expConfig.promotedLevelOffset : 0);
   const diff = (target.level + promo(target)) - (actor.level + promo(actor));
   if (defeatedTarget) {
     // Thief/boss bonus: 20 when the enemy is a thief-line class or a boss (counted once).
     const bonus = target.isBoss || (getClassDefinition(target.unit.classId)?.killExpBonus ?? 0) > 0 ? expConfig.bossKillBonus : 0;
+    const allyDragon = isDragonClass(actor);
+    const enemyDragon = isDragonClass(target);
+    if (allyDragon || enemyDragon) {
+      // FE12 Manakete kill EXP, https://serenesforest.net/light-and-shadow/miscellaneous/calculations/
+      // [Giả định] LD < -1 uses the LD > -1 line (the page gives none); floor minExp.
+      const level = target.level;
+      let dragonExp: number;
+      if (allyDragon && enemyDragon) dragonExp = diff === -1 ? 46 : 46 + (diff * 31) / 6;
+      else if (allyDragon) dragonExp = diff === -1 ? 24 - 2 * level : 26 + (diff * 31) / 6 - 2 * level;
+      else dragonExp = diff === -1 ? 52 + 2 * level : 50 + (diff * 10) / 3 + 2 * level;
+      return Math.max(expConfig.minExp, Math.min(expConfig.maxExp, Math.floor(dragonExp + bonus)));
+    }
+    // FE12 (same page): LD -1 -> 30; LD > -1 -> 30 + LD*10/3; LD < -1 -> 37 + LD*10/3; under 15 -> (54+LD)/3.
     let exp = diff > 0
       ? expConfig.killExpBase + diff * expConfig.killExpLevelMultiplier + bonus
       : diff >= -2
@@ -73,7 +96,7 @@ export function awardExperience(
   rng: SeededRNG,
 ): { entry: ExtendedUnitState; gainedLevel: boolean } {
   const expConfig = balanceConfig.experience;
-  if (entry.unit.faction !== 'player' || entry.stats.hp === 0 || entry.level >= expConfig.maxLevel || amount <= 0) {
+  if (entry.unit.faction !== 'player' || entry.stats.hp === 0 || entry.level >= getMaxLevel(entry) || amount <= 0) {
     return { entry, gainedLevel: false };
   }
   const next = structuredClone(entry);
@@ -82,13 +105,17 @@ export function awardExperience(
   next.exp -= expConfig.expPerLevel;
   next.level += 1;
   const growths = getEffectiveGrowthRates(next);
+  // FE12 class caps (classes.json maxStats), never above the global caps (PLAN 227).
+  const caps = getClassDefinition(next.unit.mountedClassId ?? next.unit.classId)?.maxStats;
   for (const key of STAT_KEYS) {
-    next.stats[key] = Math.min(balanceConfig.statCaps.stat, next.stats[key] + rollGrowth(growths[key] ?? 0, rng));
+    const cap = Math.min(balanceConfig.statCaps.stat, caps?.[key] ?? balanceConfig.statCaps.stat);
+    next.stats[key] = Math.min(Math.max(cap, next.stats[key]), next.stats[key] + rollGrowth(growths[key] ?? 0, rng));
   }
   const hpGain = rollGrowth(growths.hp ?? 0, rng);
-  next.stats.maxHp = Math.min(balanceConfig.statCaps.hp, next.stats.maxHp + hpGain);
+  const hpCap = Math.min(balanceConfig.statCaps.hp, caps?.hp ?? balanceConfig.statCaps.hp);
+  next.stats.maxHp = Math.min(Math.max(hpCap, next.stats.maxHp), next.stats.maxHp + hpGain);
   next.stats.hp = Math.min(next.stats.maxHp, next.stats.hp + hpGain);
-  if (next.level >= expConfig.maxLevel) next.exp = 0;
+  if (next.level >= getMaxLevel(next)) next.exp = 0;
   return { entry: next, gainedLevel: true };
 }
 

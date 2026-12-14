@@ -75,6 +75,8 @@
     "Water-Emblem/src/ui/PhaseBanner.tsx",
     "Water-Emblem/tests/core/uiFixes222.test.ts",
     "Water-Emblem/tests/core/phaseBanner.test.ts",
-    "Water-Emblem/tests/core/stoneEffects.test.ts"
+    "Water-Emblem/tests/core/stoneEffects.test.ts",
+    "Water-Emblem/src/core/combat/durability.ts",
+    "Water-Emblem/tests/core/manakete.test.ts"
   ]
 }

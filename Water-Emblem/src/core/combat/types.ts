@@ -33,6 +33,8 @@ export interface ItemDefinition {
   readonly effectiveAgainstDragons?: boolean;
   /** FE12 Magestone: the holder takes no damage from magic attacks, fireemblemwiki.org/wiki/Magestone. */
   readonly negatesMagic?: boolean;
+  /** FE12 Falchion: never loses uses (PLAN 227). */
+  readonly unbreakable?: boolean;
   readonly isMagic?: boolean;
   /** Devil-weapon backfire base (PLAN item 153, FE11): each strike has a
    * (backfireBase − Luck)% chance (minimum 1%) to hit the user instead. */

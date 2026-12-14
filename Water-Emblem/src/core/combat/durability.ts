@@ -21,7 +21,7 @@ export function applyCombatDurability(
 ): ExtendedUnitState[] {
   const sideIds = new Set([result.forecast.attacker.unit.id, result.forecast.defender.unit.id]);
   return units.map((entry) => {
-    if (!sideIds.has(entry.unit.id) || !entry.weapon) return entry;
+    if (!sideIds.has(entry.unit.id) || !entry.weapon || entry.weapon.unbreakable) return entry;
     const weapon = entry.weapon;
     const strikes = result.events.filter(
       (event) => event.attackerId === entry.unit.id && (event.isHit || weapon.isMagic),

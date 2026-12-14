@@ -27,6 +27,9 @@ export interface ClassDefinition {
   readonly killExpBonus?: number;
   /** Manakete transformation (PLAN items 121, 134). */
   readonly canTransform?: boolean;
+  /** Level cap for this class; FE12 Manakete is 30 (PLAN 227). Default from balance.json. */
+  readonly maxLevel?: number;
+  readonly maxStats?: Readonly<Record<string, number>>;
   readonly transformWeaponId?: string;
   /** Chameleon imitation (PLAN items 124, 134). */
   readonly canImitate?: boolean;
