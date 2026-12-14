@@ -77,6 +77,7 @@
     "Water-Emblem/tests/core/phaseBanner.test.ts",
     "Water-Emblem/tests/core/stoneEffects.test.ts",
     "Water-Emblem/src/core/combat/durability.ts",
-    "Water-Emblem/tests/core/manakete.test.ts"
+    "Water-Emblem/tests/core/manakete.test.ts",
+    "Water-Emblem/tests/browser/zzPhoneShots.spec.ts"
   ]
 }
