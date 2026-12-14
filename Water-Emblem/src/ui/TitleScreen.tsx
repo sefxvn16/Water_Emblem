@@ -30,16 +30,15 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   // PLAN 228: on a landscape phone the title sits left and the menu right, and the
   // screen scrolls if it is still taller than the window.
   const short = useShortScreen();
-  const menuButton = (tone: 'primary' | 'secondary' | 'quiet' | 'tool'): React.CSSProperties => ({
+  const menuButton = (tone: 'primary' | 'secondary' | 'quiet'): React.CSSProperties => ({
     padding: short ? '0 16px' : tone === 'primary' ? '14px 24px' : tone === 'secondary' ? '13px 24px' : '12px 24px',
     backgroundColor: tone === 'primary' ? '#2563eb' : tone === 'secondary' ? '#1e293b' : '#0f172a',
-    border: tone === 'tool' ? '1px dashed #eab308' : `1px solid ${tone === 'primary' ? '#60a5fa' : tone === 'secondary' ? '#475569' : '#334155'}`,
+    border: `1px solid ${tone === 'primary' ? '#60a5fa' : tone === 'secondary' ? '#475569' : '#334155'}`,
     borderRadius: '10px',
-    color: tone === 'primary' || tone === 'secondary' ? '#f8fafc' : tone === 'tool' ? '#fde047' : '#94a3b8',
+    color: tone === 'primary' || tone === 'secondary' ? '#f8fafc' : '#94a3b8',
     fontWeight: 'bold',
     fontSize: short ? '14px' : tone === 'primary' ? '15.5px' : tone === 'secondary' ? '15px' : '14px',
     cursor: 'pointer',
-    textDecoration: 'none',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -170,16 +169,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         <span>🎮</span>
         <span>RESUME BATTLE</span>
       </button>
-      {/* PLAN item 182: visible way into the stage editor, so nobody has to type /?editor. */}
-      <a href="/?editor" onClick={() => soundManager.playSfx('select')} style={menuButton('tool')}>
-        <span>🛠️</span>
-        <span>TRÌNH SỬA MÀN (STAGE EDITOR)</span>
-      </a>
-      {/* PLAN item 183: the content admin page (names, pictures, dialogue). */}
-      <a href="/?admin" onClick={() => soundManager.playSfx('select')} style={menuButton('tool')}>
-        <span>🗂️</span>
-        <span>QUẢN TRỊ NỘI DUNG (TÊN, ẢNH, HỘI THOẠI)</span>
-      </a>
+      {/* PLAN item 236 (owner 2026-12-14): no stage editor or content admin links here; they still open at /?editor and /?admin. */}
     </div>
   );
 

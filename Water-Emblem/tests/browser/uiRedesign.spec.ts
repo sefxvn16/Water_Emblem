@@ -179,7 +179,8 @@ test('design-system/A1 shared panel treatment', async ({ page }) => {
     borderColor: 'rgb(201, 162, 39)',
     color: 'rgb(248, 250, 252)',
   });
-  expect(await page.getByTestId('inspector-accent').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(59, 130, 246)');
+  // PLAN item 236 (owner 2026-12-14): no coloured bar on top of the panel.
+  await expect(page.getByTestId('inspector-accent')).toHaveCount(0);
   await page.getByRole('button', { name: 'Close unit details' }).click();
   await openInspector(page, 6, 4);
   expect(await computedStyles(page, 'inspector')).toEqual({
@@ -187,7 +188,7 @@ test('design-system/A1 shared panel treatment', async ({ page }) => {
     borderColor: 'rgb(201, 162, 39)',
     color: 'rgb(248, 250, 252)',
   });
-  expect(await page.getByTestId('inspector-accent').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(239, 68, 68)');
+  await expect(page.getByTestId('inspector-accent')).toHaveCount(0);
   await page.getByRole('button', { name: 'Close unit details' }).click();
   // Settings menu.
   await openSettings(page);

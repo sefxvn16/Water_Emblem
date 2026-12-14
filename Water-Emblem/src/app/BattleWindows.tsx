@@ -18,7 +18,7 @@ import type { Game } from './types';
 // PLAN item 57: part of the battle screen markup, moved out of App.tsx unchanged.
 export function BattleWindows({ g }: { readonly g: Game }) {
   const {
-    activeSummaryTile, activeSummaryUnit, applyPrepTrade, arenaOpen, arenaOpponent, arenaOutcome,
+    activeSummaryTile, activeSummaryUnit, activeVillageDialogue, applyPrepTrade, arenaOpen, arenaOpponent, arenaOutcome,
     arenaTier, combatForecast, convoy, convoyRows, extendedUnits, gold, handleArenaAgain,
     handleArenaFight, handleArenaLeave, handleArenaTier, handleBuy, handleDeposit,
     handlePrepDeposit, handlePrepWithdraw, handleSell, handleShopClose, handleStorageClose,
@@ -57,8 +57,9 @@ export function BattleWindows({ g }: { readonly g: Game }) {
         );
       })()}
 
-      {/* PLAN item 131: centered reward popup (item icon / recruit avatar) */}
-      {rewardPopups.length > 0 && (
+      {/* PLAN item 131: centered reward popup (item icon / recruit avatar).
+          PLAN item 236: waits until the village text has run out or been skipped. */}
+      {rewardPopups.length > 0 && !activeVillageDialogue && (
         <RewardPopup
           data={rewardPopups[0]!}
           onClose={() => setRewardPopups((prev) => prev.slice(1))}

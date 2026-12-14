@@ -68,6 +68,10 @@ export interface AIContext {
   readonly unitInventoriesMap?: ReadonlyMap<string, readonly { itemId: string; uses: number }[]>;
   /** Item definitions catalog (PLAN item 177). */
   readonly itemsCatalog?: ReadonlyMap<string, ItemDefinition>;
+  /** Units marked `isBoss` in the character data (PLAN item 236); healers favour them. */
+  readonly bossUnitIds?: ReadonlySet<string>;
+  /** The chapter's lord, from `lordUnitId` (PLAN item 236); a preferred attack target. */
+  readonly lordUnitId?: string;
 }
 
 export function evaluateAITurn(
@@ -198,7 +202,7 @@ export function evaluateAITurn(
             if (allyStats.hp <= allyStats.maxHp * (weights.lowHpThreshold ?? 0.4)) {
               staffScore += (weights.lowHpTargetBonus ?? 15) * 2;
             }
-            if (ally.id.includes('boss') || ally.id === 'gazzak') {
+            if (context.bossUnitIds?.has(ally.id)) {
               staffScore += 30;
             }
 
@@ -299,7 +303,7 @@ export function evaluateAITurn(
             score += 20;
           } else if ((target.classId === 'archer' || target.classId === 'sniper') && distance === 1) {
             score += 15;
-          } else if (target.id === 'marth') {
+          } else if (context.lordUnitId !== undefined && target.id === context.lordUnitId) {
             score += 10;
           }
 

@@ -10,6 +10,7 @@ import { useBattleFlow } from './app/useBattleFlow';
 import { BattleScreen } from './app/BattleScreen';
 import { BattleWindows } from './app/BattleWindows';
 import { StoryScreens } from './app/StoryScreens';
+import { RotateDeviceOverlay } from './ui/RotateDeviceOverlay';
 import type { Game } from './app/types';
 
 /**
@@ -42,6 +43,7 @@ export const App: React.FC = () => {
       <BattleScreen g={g} />
       <BattleWindows g={g} />
       <StoryScreens g={g} />
+      <RotateDeviceOverlay />
     </div>
   );
 };

@@ -152,8 +152,6 @@ export const UnitInspectorWindow: React.FC<UnitInspectorWindowProps> = ({
         lineHeight: 1.45,
       }}
     >
-      <div data-testid="inspector-accent" style={{ height: 3, flexShrink: 0, backgroundColor: tone.accent }} />
-
       {/* Header: portrait, identity, HP, faction chip, tabs, close */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '6px 12px 6px 16px', borderBottom: `1px solid ${tone.hairline}`, flexShrink: 0 }}>
         <div
@@ -162,6 +160,9 @@ export const UnitInspectorWindow: React.FC<UnitInspectorWindowProps> = ({
             // down to the bottom of the HP bar.
             alignSelf: 'stretch',
             aspectRatio: '1 / 1',
+            // PLAN item 236: Safari on iPhone gives a stretched aspect-ratio box no
+            // width, so the portrait vanished; a set width keeps it on every browser.
+            width: 76,
             position: 'relative',
             flexShrink: 0,
             backgroundColor: tone.track,

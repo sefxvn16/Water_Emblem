@@ -24,7 +24,7 @@ describe('playing a hand-made stage (PLAN item 181)', () => {
 });
 
 describe('stage editor entry point (PLAN item 182)', () => {
-  it('màn hình tiêu đề có lối vào trình sửa màn', async () => {
+  it('màn hình tiêu đề không có lối vào trình sửa màn', async () => {
     const { renderToString } = await import('react-dom/server');
     const React = await import('react');
     const { TitleScreen } = await import('../../src/ui/TitleScreen');
@@ -33,7 +33,8 @@ describe('stage editor entry point (PLAN item 182)', () => {
       onStartNewGame: noop, onOpenSaveSlots: noop, onOpenWorldMap: noop, onContinueGame: noop,
       isMuted: true, onToggleMute: noop, difficulty: 'normal', onDifficultyChange: noop,
     } as never));
-    expect(html).toContain('href="/?editor"');
-    expect(html).toContain('TRÌNH SỬA MÀN');
+    // PLAN item 236 (owner 2026-12-14): the link was taken off the title screen.
+    expect(html).not.toContain('href="/?editor"');
+    expect(html).not.toContain('TRÌNH SỬA MÀN');
   });
 });

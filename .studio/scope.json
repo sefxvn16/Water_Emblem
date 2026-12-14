@@ -1,23 +1,33 @@
 {
-  "task_id": "234-move-arrow-attack-range",
+  "task_id": "236-ui-ai-fixes",
   "plan_items": [
-    234
+    236,
+    70,
+    182
   ],
   "declared_by": "claude",
   "declared_at": "2026-12-14",
   "allow": [
     ".studio/scope.json",
     "PLAN.md",
-    "Water-Emblem/src/renderer/Grid2D.tsx",
-    "Water-Emblem/src/renderer/MovementArrow.tsx",
-    "Water-Emblem/src/renderer/arrowPath.ts",
-    "Water-Emblem/src/core/grid/boardView.ts",
-    "Water-Emblem/src/core/grid/threatRange.ts",
+    "Water-Emblem/src/App.tsx",
+    "Water-Emblem/src/app/BattleWindows.tsx",
     "Water-Emblem/src/app/useBoardDerived.ts",
-    "Water-Emblem/src/app/useUnitCommands.ts",
-    "Water-Emblem/src/app/useTileInput.ts",
-    "Water-Emblem/src/app/BattleScreen.tsx",
-    "Water-Emblem/tests/core/boardOverlay234.test.ts",
-    "Water-Emblem/tests/core/uiRender.test.ts"
+    "Water-Emblem/src/core/ai/decision.ts",
+    "Water-Emblem/src/core/grid/threatRange.ts",
+    "Water-Emblem/src/core/simulation/enemyTurnSimulation.ts",
+    "Water-Emblem/src/ui/RotateDeviceOverlay.tsx",
+    "Water-Emblem/src/ui/TerrainInfoWindow.tsx",
+    "Water-Emblem/src/ui/TitleScreen.tsx",
+    "Water-Emblem/src/ui/UnitInspectorWindow.tsx",
+    "Water-Emblem/tests/browser/contentAdmin.spec.ts",
+    "Water-Emblem/tests/browser/inspectorJ2.spec.ts",
+    "Water-Emblem/tests/browser/stagePlay.spec.ts",
+    "Water-Emblem/tests/browser/uiRedesign.spec.ts",
+    "Water-Emblem/tests/core/aiBossLord236.test.ts",
+    "Water-Emblem/tests/core/contentPack.test.ts",
+    "Water-Emblem/tests/core/customStage.test.ts",
+    "Water-Emblem/tests/core/uiFixes236.test.ts",
+    "Water-Emblem/tests/core/dropElevation70.test.ts"
   ]
 }
