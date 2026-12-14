@@ -1,7 +1,9 @@
 {
   "task_id": "236-ui-ai-fixes",
   "plan_items": [
-    236
+    236,
+    70,
+    182
   ],
   "declared_by": "claude",
   "declared_at": "2026-12-14",
@@ -25,6 +27,7 @@
     "Water-Emblem/tests/core/aiBossLord236.test.ts",
     "Water-Emblem/tests/core/contentPack.test.ts",
     "Water-Emblem/tests/core/customStage.test.ts",
-    "Water-Emblem/tests/core/uiFixes236.test.ts"
+    "Water-Emblem/tests/core/uiFixes236.test.ts",
+    "Water-Emblem/tests/core/dropElevation70.test.ts"
   ]
 }
