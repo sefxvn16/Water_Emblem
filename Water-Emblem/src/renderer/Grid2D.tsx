@@ -340,7 +340,7 @@ export const Grid2D: React.FC<Grid2DProps> = ({
           arrow (z 1), so the arrow never covers a unit. Pointer-events none
           so tile clicks pass through to the tiles below. */}
       {board.tiles.flatMap((row) =>
-        row.map(({ x, y, unitId, overlay }) => {
+        row.map(({ x, y, unitId }) => {
           if (unitId === null) return null;
           if (activeMovingUnit && unitId === activeMovingUnit.unitId) return null;
           const unit = getUnitDisplay(unitId);
