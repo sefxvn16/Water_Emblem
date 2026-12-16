@@ -13,6 +13,7 @@ import { type Difficulty } from '../core/chapter/difficulty';
 import type { InventoryEntry } from '../core/data/chapterData';
 import { type CombatPopupData } from '../ui/combatPopupData';
 import { adoptTurnUnits } from '../core/turn/playerActions';
+import { createBattleAnimationQueue, type BattleAnimationQueue } from './battleAnimationQueue';
 
 // PLAN item 57: part of the battle screen state and handlers, moved out of App.tsx unchanged.
 export function useGameState() {
@@ -132,9 +133,16 @@ export function useGameState() {
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [attackTargeting, weaponPickerOpen, staffTargeting, warpTargeting, tradeTargeting]);
   const [combatLog, setCombatLog] = useState<string[]>([]);
-  const [popupQueue, setPopupQueue] = useState<CombatPopupData[]>([]);
-  const popupQueueRef = useRef<CombatPopupData[]>([]);
-  useEffect(() => { popupQueueRef.current = popupQueue; }, [popupQueue]);
+  const [popupQueue, setPopupQueueState] = useState<readonly CombatPopupData[]>([]);
+  // PLAN item 241: the queue controller updates synchronously and mirrors
+  // into state, so the enemy phase can hold on a battle animation it has
+  // just queued instead of reading a ref that only syncs after render.
+  const battleAnimationQueueRef = useRef<BattleAnimationQueue<CombatPopupData> | null>(null);
+  if (battleAnimationQueueRef.current === null) {
+    battleAnimationQueueRef.current = createBattleAnimationQueue<CombatPopupData>(setPopupQueueState);
+  }
+  const setPopupQueue = battleAnimationQueueRef.current.set;
+  const waitForBattleAnimation = battleAnimationQueueRef.current.waitForDismissal;
   const popupIdRef = useRef(0);
   const [isProcessingAI, setIsProcessingAI] = useState(false);
   const [gold, setGold] = useState<number>(0);
@@ -190,7 +198,7 @@ export function useGameState() {
     arenaOutcome, setArenaOutcome, prepConvoyUnitId, setPrepConvoyUnitId, prepTrade, setPrepTrade,
     staffTargeting, setStaffTargeting, warpTargeting, setWarpTargeting, difficulty, setDifficulty,
     autoEndTurn, setAutoEndTurnState, showDangerArea, setShowDangerArea, combatLog, setCombatLog, popupQueue, setPopupQueue,
-    popupQueueRef, popupIdRef, isProcessingAI, setIsProcessingAI, gold, setGold, villageStates,
+    waitForBattleAnimation, popupIdRef, isProcessingAI, setIsProcessingAI, gold, setGold, villageStates,
     setVillageStates, chestStates, setChestStates, doorStates, setDoorStates, spawnedReinforcements,
     setSpawnedReinforcements, activeVillageDialogue, setActiveVillageDialogue, activeScreen,
     setActiveScreen, saveSlotsMode, setSaveSlotsMode, syncState, isMuted, setIsMuted,

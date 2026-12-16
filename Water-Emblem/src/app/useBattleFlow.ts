@@ -14,6 +14,7 @@ import { CLEAR_AUTO_SLOT, CLEAR_PICK_SLOT } from '../storage/saveSlots';
 import { ExtendedUnitState } from '../core/data/chapterData';
 import { soundManager } from '../audio/soundManager';
 import { buildCombatPopup } from '../ui/combatPopupData';
+import { canStartEnemyPhase } from './battleAnimationQueue';
 import { ITEM_BY_ID } from './constants';
 import type { GameStateApi, ChapterLoadingApi, BoardDerivedApi, ActionCoreApi, TileInputApi, UnitCommandsApi, ItemCommandsApi } from './types';
 
@@ -23,7 +24,7 @@ export function useBattleFlow(g: GameStateApi & ChapterLoadingApi & BoardDerived
     activeMovingUnit, attackTargeting, chapterObjective, chapterOutcome, chestStates,
     combatForecast, combatLog, convoy, currentChapter, currentChapterId, currentDialogues,
     difficulty, doorStates, extendedUnits, gold, handleCancelMove, isProcessingAI, loadChapter,
-    mapData, moveCommitted, openedDoorKeys, pendingMovePos, popupIdRef, popupQueueRef,
+    mapData, moveCommitted, openedDoorKeys, pendingMovePos, popupIdRef, popupQueue,
     queueOverflows, reserveUnits, setActiveMovingUnit, setActiveVillageDialogue, setChapterOutcome,
     setChestStates, setCombatForecast, setCombatLog, setConvoy, setCurrentChapterId, setDifficulty,
     setDoorStates, setExtendedUnits, setGold, setHoveredUnitSummary, setIsProcessingAI,
@@ -31,7 +32,7 @@ export function useBattleFlow(g: GameStateApi & ChapterLoadingApi & BoardDerived
     setReserveUnits, setSelectedTarget, setShowPreparation, setShowStoryIntro,
     setSpawnedReinforcements, setVillageStates, showNotice, showStoryIntro, spawnedReinforcements,
     staffTargeting, syncState, tradeTargeting, turnManager, turnState, villageStates,
-    weaponPickerOpen,
+    waitForBattleAnimation, weaponPickerOpen,
   } = g;
 
   // Right-click khi menu hành động đang mở sẽ huỷ di chuyển (Cancel Move) chuẩn FE
@@ -123,11 +124,13 @@ export function useBattleFlow(g: GameStateApi & ChapterLoadingApi & BoardDerived
           const defTerrain = mapData.grid[targetEntry.unit.position.y]?.[targetEntry.unit.position.x];
           const popup = buildCombatPopup(++popupIdRef.current, { ...enemy, weapon: decision.weapon }, targetEntry, step.hpBefore, step.rawCombatResult, defTerrain);
           setPopupQueue((queue) => [...queue, popup]);
-          // PLAN item 140: hold the phase on this combat's popup until it
-          // is dismissed (click or the 2.5s auto-dismiss), FE-style.
-          while (!fast() && popupQueueRef.current.some((entry) => entry.id === popup.id)) {
-            await sleep(100);
-          }
+          // PLAN items 140/241: hold the whole phase on this combat's
+          // battle animation until it is dismissed (Skip, click, or the
+          // timeline ending), FE-style. No other enemy moves or attacks on
+          // the map while the animation plays. The queue updates
+          // synchronously, so this wait cannot slip past the entry just
+          // queued; clearing the queue (enemy-phase Skip) releases it.
+          if (!fast()) await waitForBattleAnimation(popup.id);
           await sleep(150);
         }
         for (const cue of step.soundCues) {
@@ -267,10 +270,18 @@ export function useBattleFlow(g: GameStateApi & ChapterLoadingApi & BoardDerived
     syncState();
   };
   useEffect(() => {
-    if (turnState.activePhase !== 'enemy_phase' || chapterOutcome !== 'ongoing') return;
+    // PLAN item 241: the enemy phase does not start while a battle
+    // animation is still queued (a player attack may still be playing when
+    // the turn auto-ends); it starts once the queue drains.
+    if (!canStartEnemyPhase({
+      activePhase: turnState.activePhase,
+      chapterOutcome,
+      queuedAnimations: popupQueue.length,
+      isProcessingAI,
+    })) return;
     const timer = window.setTimeout(runAITurn, 400);
     return () => window.clearTimeout(timer);
-  }, [turnState.activePhase, chapterOutcome]);
+  }, [turnState.activePhase, chapterOutcome, popupQueue.length, isProcessingAI]);
 
   return {
     runAITurn, applyLoadedSnapshot, handleSave, handleSaveStageClear, handleLoad, handleRestartChapter, handleEndTurn,

@@ -1,16 +1,16 @@
 {
-  "task_id": "240-map-icon-battle-pace",
+  "task_id": "241-battle-animation-hold",
   "plan_items": [
-    240
+    241
   ],
-  "declared_by": "Antigravity",
+  "declared_by": "Muse (Seafox)",
   "declared_at": "2026-12-16",
   "allow": [
     ".studio/scope.json",
     "PLAN.md",
-    "Water-Emblem/src/renderer/Grid2D.tsx",
-    "Water-Emblem/src/ui/battleTimeline.ts",
-    "Water-Emblem/src/ui/BattleAnimationScreen.tsx",
-    "Water-Emblem/tests/core/mapIconAndBattlePace.test.ts"
+    "Water-Emblem/src/app/battleAnimationQueue.ts",
+    "Water-Emblem/src/app/useBattleFlow.ts",
+    "Water-Emblem/src/app/useGameState.ts",
+    "Water-Emblem/tests/core/battleAnimationHold.test.ts"
   ]
 }
