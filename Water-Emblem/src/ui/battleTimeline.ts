@@ -41,6 +41,8 @@ export interface BattleStep {
   readonly sfx: 'weapon' | 'crit' | 'damage' | 'miss' | 'death' | null;
 }
 
+export const BATTLE_FRAME_MS = 115;
+
 const LEFT_HOME_X = 22;
 const RIGHT_HOME_X = 78;
 const LEFT_MELEE_X = 56;
@@ -75,7 +77,7 @@ export function buildBattleTimeline(entry: CombatPopupData): readonly BattleStep
 
   const steps: BattleStep[] = [{
     phase: 'intro',
-    durationMs: 260,
+    durationMs: 500,
     activeSide: null,
     leftAnim: 'idle',
     rightAnim: 'idle',
@@ -107,7 +109,7 @@ export function buildBattleTimeline(entry: CombatPopupData): readonly BattleStep
     if (isMelee) {
       steps.push({
         phase: 'approach',
-        durationMs: 320,
+        durationMs: 560,
         activeSide: striker,
         leftAnim: striker === 'left' ? 'move' : 'idle',
         rightAnim: striker === 'right' ? 'move' : 'idle',
@@ -122,7 +124,7 @@ export function buildBattleTimeline(entry: CombatPopupData): readonly BattleStep
     } else {
       steps.push({
         phase: 'windup',
-        durationMs: 260,
+        durationMs: 460,
         activeSide: striker,
         leftAnim: striker === 'left' ? strikeAnim : 'idle',
         rightAnim: striker === 'right' ? strikeAnim : 'idle',
@@ -136,7 +138,7 @@ export function buildBattleTimeline(entry: CombatPopupData): readonly BattleStep
       });
       steps.push({
         phase: 'projectile',
-        durationMs: 220,
+        durationMs: 400,
         activeSide: striker,
         leftAnim: striker === 'left' ? strikeAnim : 'idle',
         rightAnim: striker === 'right' ? strikeAnim : 'idle',
@@ -156,9 +158,15 @@ export function buildBattleTimeline(entry: CombatPopupData): readonly BattleStep
     }
 
     const eff = effectFor(event, defender);
+    const strikeSeqLen = event.isCrit
+      ? (sheet?.sequences.crit.length ?? 6)
+      : (sheet?.sequences.attack.length ?? 5);
+    const strikeDurationMs = event.isCrit
+      ? Math.max(1050, strikeSeqLen * BATTLE_FRAME_MS + 220)
+      : Math.max(760, strikeSeqLen * BATTLE_FRAME_MS + 140);
     steps.push({
       phase: 'strike',
-      durationMs: event.isCrit ? 520 : 380,
+      durationMs: strikeDurationMs,
       activeSide: striker,
       leftAnim: striker === 'left' ? strikeAnim : defAnim,
       rightAnim: striker === 'right' ? strikeAnim : defAnim,
@@ -174,7 +182,7 @@ export function buildBattleTimeline(entry: CombatPopupData): readonly BattleStep
     if (isMelee) {
       steps.push({
         phase: 'retreat',
-        durationMs: 280,
+        durationMs: 500,
         activeSide: striker,
         leftAnim: striker === 'left' ? 'move' : 'idle',
         rightAnim: striker === 'right' ? 'move' : 'idle',
@@ -191,7 +199,7 @@ export function buildBattleTimeline(entry: CombatPopupData): readonly BattleStep
     if (event.defenderHpAfter <= 0) {
       steps.push({
         phase: 'defeat',
-        durationMs: 420,
+        durationMs: 780,
         activeSide: null,
         leftAnim: defender === 'left' ? 'defeated' : 'idle',
         rightAnim: defender === 'right' ? 'defeated' : 'idle',
@@ -208,7 +216,7 @@ export function buildBattleTimeline(entry: CombatPopupData): readonly BattleStep
 
   steps.push({
     phase: 'outro',
-    durationMs: 360,
+    durationMs: 650,
     activeSide: null,
     leftAnim: leftHp <= 0 ? 'defeated' : 'idle',
     rightAnim: rightHp <= 0 ? 'defeated' : 'idle',

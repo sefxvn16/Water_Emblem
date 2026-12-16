@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { soundManager } from '../audio/soundManager';
 import { resolveBattleBackground, resolveBattleSprite, type BattleSpriteSheet } from '../data/fe3Sprites';
 import { BattleHudPanel } from './BattleAnimationHud';
-import { buildBattleTimeline, type BattleStep, type BattleUnitAnim } from './battleTimeline';
+import { BATTLE_FRAME_MS, buildBattleTimeline, type BattleStep, type BattleUnitAnim } from './battleTimeline';
 import type { CombatPopupData, CombatPopupSide } from './combatPopupData';
 
 interface BattleAnimationScreenProps {
@@ -10,7 +10,7 @@ interface BattleAnimationScreenProps {
   readonly onSkip: () => void;
 }
 
-const FRAME_MS = 85;
+const FRAME_MS = BATTLE_FRAME_MS;
 
 function pickFrameIndex(sheet: BattleSpriteSheet, anim: BattleUnitAnim, tick: number): number {
   const { sequences } = sheet;
@@ -152,7 +152,7 @@ export const BattleAnimationScreen: React.FC<BattleAnimationScreenProps> = ({ en
   if (!entry) return null;
   const [left, right] = entry.sides;
   const step: BattleStep = timeline[stepIndex] ?? {
-    phase: 'outro', durationMs: 300, activeSide: null,
+    phase: 'outro', durationMs: 650, activeSide: null,
     leftAnim: 'idle', rightAnim: 'idle', leftX: 22, rightX: 78,
     leftHp: left.hpAfter, rightHp: right.hpAfter, effect: null, projectile: null, sfx: null,
   };
@@ -177,26 +177,26 @@ export const BattleAnimationScreen: React.FC<BattleAnimationScreenProps> = ({ en
         @keyframes fe3-pop { 0% { opacity:0; transform:translate(-50%,8px) scale(.8) } 25% { opacity:1; transform:translate(-50%,-10px) scale(1.12) } 100% { opacity:1; transform:translate(-50%,-22px) scale(1) } }
         @keyframes fe3-spark { 0% { transform:translate(-50%,-50%) scale(.4) rotate(0deg); opacity:1 } 100% { transform:translate(-50%,-50%) scale(1.5) rotate(35deg); opacity:0 } }
         .fe3-battle-overlay { position:fixed; inset:0; z-index:9800; display:flex; align-items:center; justify-content:center; padding:clamp(8px,2vw,20px); background:rgba(4,7,14,.92); color:#fff; box-sizing:border-box; }
-        .fe3-crit-shake .fe3-battle-frame { animation:fe3-shake .36s ease-in-out; }
+        .fe3-crit-shake .fe3-battle-frame { animation:fe3-shake .6s ease-in-out; }
         .fe3-battle-frame { position:relative; width:min(100%,860px); display:flex; flex-direction:column; border:3px solid #eab308; border-radius:6px; overflow:hidden; background:#05070e; box-shadow:0 20px 60px rgba(0,0,0,.85); }
         .fe3-battle-stage { position:relative; width:100%; height:clamp(220px,46vh,370px); background-position:center bottom; background-size:cover; image-rendering:pixelated; overflow:hidden; cursor:pointer; }
         .fe3-crit-flash { position:absolute; inset:0; background:radial-gradient(circle,rgba(255,244,179,.75),rgba(250,204,21,.25)); pointer-events:none; z-index:4; }
-        .fe3-fighter { position:absolute; bottom:18%; transform:translateX(-50%); transition:left .28s linear, opacity .35s ease; z-index:2; display:flex; flex-direction:column; align-items:center; }
+        .fe3-fighter { position:absolute; bottom:18%; transform:translateX(-50%); transition:left .52s linear, opacity .65s ease; z-index:2; display:flex; flex-direction:column; align-items:center; }
         .fe3-fighter-flier { bottom:24%; animation:fe3-bob .9s ease-in-out infinite; }
-        .fe3-fighter-dodge { animation:fe3-dodge .32s ease-out; }
-        .fe3-fighter-hurt, .fe3-fighter-crit-hurt { animation:fe3-hurt .32s ease-in-out; }
+        .fe3-fighter-dodge { animation:fe3-dodge .55s ease-out; }
+        .fe3-fighter-hurt, .fe3-fighter-crit-hurt { animation:fe3-hurt .55s ease-in-out; }
         .fe3-fighter-defeated { opacity:0; filter:brightness(2) saturate(0); }
         .fe3-fighter-shadow { position:absolute; bottom:-5px; width:52px; height:10px; border-radius:50%; background:rgba(0,0,0,.48); }
         .fe3-strip-sprite { background-repeat:no-repeat; image-rendering:pixelated; filter:drop-shadow(0 3px 4px rgba(0,0,0,.6)); }
         .fe3-fallback-sprite { width:96px; height:96px; object-fit:contain; image-rendering:pixelated; }
         .fe3-fallback-badge { display:grid; place-items:center; width:72px; height:92px; background:#1e293b; border:2px solid #eab308; font-size:36px; font-weight:700; }
         .fe3-projectile { position:absolute; bottom:32%; width:34px; height:5px; background:linear-gradient(90deg,#fde047,#fff); border-radius:2px; box-shadow:0 0 8px #facc15; z-index:5; }
-        .fe3-proj-lr { animation:fe3-proj-lr .21s linear forwards; }
-        .fe3-proj-rl { animation:fe3-proj-rl .21s linear forwards; }
-        .fe3-callout { position:absolute; bottom:46%; transform:translateX(-50%); z-index:6; pointer-events:none; animation:fe3-pop .36s ease-out forwards; text-align:center; }
+        .fe3-proj-lr { animation:fe3-proj-lr .38s linear forwards; }
+        .fe3-proj-rl { animation:fe3-proj-rl .38s linear forwards; }
+        .fe3-callout { position:absolute; bottom:46%; transform:translateX(-50%); z-index:6; pointer-events:none; animation:fe3-pop .65s ease-out forwards; text-align:center; }
         .fe3-callout b { font:800 clamp(16px,3vw,26px) monospace; text-shadow:0 2px 0 #000, 0 0 8px #000; color:#fef08a; white-space:nowrap; }
         .fe3-callout-miss b { color:#bae6fd; } .fe3-callout-crit b { color:#facc15; font-size:clamp(20px,3.6vw,30px); }
-        .fe3-impact-spark { position:absolute; left:50%; top:50%; width:48px; height:48px; border:3px solid #fef08a; border-radius:50%; box-shadow:0 0 18px #facc15; animation:fe3-spark .3s ease-out forwards; }
+        .fe3-impact-spark { position:absolute; left:50%; top:50%; width:48px; height:48px; border:3px solid #fef08a; border-radius:50%; box-shadow:0 0 18px #facc15; animation:fe3-spark .52s ease-out forwards; }
         .fe3-hud-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:8px; background:#05070e; }
         .fe3-hud-panel { display:flex; flex-direction:column; gap:4px; }
         .fe3-hud-box { padding:6px 10px; border:2px solid #eab308; border-radius:4px; box-sizing:border-box; font-family:ui-monospace,Consolas,monospace; }

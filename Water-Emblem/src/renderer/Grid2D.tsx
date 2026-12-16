@@ -1,6 +1,5 @@
 import React, { useRef } from 'react';
 import type { BoardView } from '../core/grid/boardView';
-import { getFactionTone } from '../core/grid/factionTones';
 import type { Position, UnitFaction } from '../core/grid/types';
 import { TERRAIN_COLORS } from './terrainStyle2d';
 import { terrainTexture } from './terrainTexture';
@@ -37,22 +36,12 @@ const FALLBACK_TERRAIN: { bg: string; icon: string; image?: string } = { bg: '#3
 /** Avatar + HP bar for one unit. Stationary units render in the overlay layer
     above the movement arrow; the traveling unit renders at its animated
     position — so the arrow never covers a unit. */
-const UnitToken: React.FC<{ unit: UnitDisplay; selected: boolean; traveling: boolean }> = ({
+const UnitToken: React.FC<{ unit: UnitDisplay; traveling: boolean }> = ({
   unit,
-  selected,
   traveling,
 }) => {
   const hpRatio = unit.maxHp > 0 ? unit.hp / unit.maxHp : 0;
   const hpColor = hpRatio > 0.5 ? '#22c55e' : hpRatio > 0.25 ? '#eab308' : '#ef4444';
-  const tone = getFactionTone(unit.faction, unit.isReinforcement);
-  const avatarBg = !traveling && unit.hasActed ? '#4b5563' : tone.tokenBg;
-  const avatarBorder = traveling
-    ? `2px solid ${tone.tokenBorder}`
-    : selected
-      ? '2px solid #FFEB3B'
-      : unit.hasActed
-        ? '2px solid #6b7280'
-        : `2px solid ${tone.tokenBorder}`;
 
   return (
     <div
@@ -65,21 +54,18 @@ const UnitToken: React.FC<{ unit: UnitDisplay; selected: boolean; traveling: boo
         pointerEvents: 'none',
       }}
     >
-      {/* Character Avatar */}
+      {/* Character Sprite */}
       <div
+        data-testid="unit-icon-frame"
         style={{
           width: '42px',
           height: '42px',
           boxSizing: 'border-box',
-          borderRadius: '6px',
-          overflow: 'hidden',
-          backgroundColor: avatarBg,
-          border: avatarBorder,
-          boxShadow: selected
-            ? '0 0 8px #facc15'
-            : traveling
-              ? '0 4px 12px rgba(0,0,0,0.7)'
-              : '0 2px 6px rgba(0,0,0,0.6)',
+          borderRadius: 0,
+          overflow: 'visible',
+          backgroundColor: 'transparent',
+          border: 'none',
+          boxShadow: 'none',
           filter: !traveling && unit.hasActed ? 'grayscale(90%) opacity(0.65)' : undefined,
           display: 'flex',
           alignItems: 'center',
@@ -372,7 +358,7 @@ export const Grid2D: React.FC<Grid2DProps> = ({
                 pointerEvents: 'none',
               }}
             >
-              <UnitToken unit={unit} selected={overlay.selected} traveling={false} />
+              <UnitToken unit={unit} traveling={false} />
             </div>
           );
         }),
@@ -400,7 +386,7 @@ export const Grid2D: React.FC<Grid2DProps> = ({
               pointerEvents: 'none',
             }}
           >
-            <UnitToken unit={unit} selected={false} traveling />
+            <UnitToken unit={unit} traveling />
           </div>
         );
       })()}
