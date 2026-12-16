@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 128" shape-rendering="crispEdges">
+  <rect width="256" height="80" fill="#5368c2"/>
+  <rect y="50" width="256" height="30" fill="#899ee8"/>
+  <!-- Village houses in background -->
+  <rect x="18" y="54" width="44" height="28" fill="#cbb799"/>
+  <polygon points="12,54 40,36 68,54" fill="#9a3a2e"/>
+  <rect x="34" y="64" width="12" height="18" fill="#4a3122"/>
+  <rect x="190" y="52" width="48" height="30" fill="#c2ae8f"/>
+  <polygon points="184,52 214,34 244,52" fill="#8c3228"/>
+  <rect x="208" y="64" width="12" height="18" fill="#4a3122"/>
+  <!-- Cobble / dirt square -->
+  <rect y="80" width="256" height="48" fill="#386832"/>
+  <polygon points="0,128 0,94 256,94 256,128" fill="#7c6c5a"/>
+  <rect y="98" width="256" height="30" fill="#91806d"/>
+</svg>

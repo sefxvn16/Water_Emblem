@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 128" shape-rendering="crispEdges">
+  <rect width="256" height="80" fill="#485aa8"/>
+  <rect y="0" width="256" height="20" fill="#364694"/>
+  <rect y="48" width="256" height="32" fill="#6e82d4"/>
+  <!-- Dense FE3 forest canopy -->
+  <path d="M0 80 V52 l14-12 12 8 14-14 16 10 14-16 18 12 14-10 16 14 14-14 18 12 14-10 16 14 16-14 18 12 16-12 16 10 v30 z" fill="#163b1e"/>
+  <path d="M0 80 V62 l12-8 14 6 16-10 14 8 18-12 16 10 16-8 18 10 14-10 16 8 18-10 16 10 18-8 16 10 14-6 v22 z" fill="#20542a"/>
+  <!-- Tree trunks -->
+  <rect x="22" y="68" width="6" height="14" fill="#3d281a"/>
+  <rect x="74" y="66" width="6" height="16" fill="#3d281a"/>
+  <rect x="136" y="68" width="6" height="14" fill="#3d281a"/>
+  <rect x="196" y="66" width="6" height="16" fill="#3d281a"/>
+  <rect x="236" y="68" width="6" height="14" fill="#3d281a"/>
+  <!-- Forest floor -->
+  <rect y="80" width="256" height="48" fill="#173e1c"/>
+  <rect y="82" width="256" height="10" fill="#235a2a"/>
+  <polygon points="0,128 0,104 256,98 256,128" fill="#4e4334"/>
+  <polygon points="0,128 0,110 256,104 256,128" fill="#635543"/>
+</svg>

@@ -55,7 +55,10 @@ export function useUnitCommands(g: GameStateApi & ChapterLoadingApi & BoardDeriv
       });
       if (!outcome) return;
       const defender = units.find((entry) => entry.unit.id === defenderId);
-      if (defender) setPopupQueue([buildCombatPopup(++popupIdRef.current, attacker, defender, outcome.hpBefore, outcome.combatResult)]);
+      if (defender) {
+        const defTerrain = mapData.grid[defender.unit.position.y]?.[defender.unit.position.x];
+        setPopupQueue([buildCombatPopup(++popupIdRef.current, attacker, defender, outcome.hpBefore, outcome.combatResult, defTerrain)]);
+      }
 
       for (const cue of outcome.soundCues) {
         if (cue.type === 'weapon') soundManager.playWeaponHit(cue.weaponType ?? 'sword');

@@ -1,0 +1,883 @@
+{
+  "mapSprites": {
+    "lord": {
+      "player": "/sprites/map/Ma_fe03_lord_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_lord_playable.gif"
+    },
+    "warlord": {
+      "player": "/sprites/map/Ma_fe03_paladin_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_paladin_enemy.gif"
+    },
+    "cavalier": {
+      "player": "/sprites/map/Ma_fe03_cavalier_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_cavalier_enemy.gif"
+    },
+    "cataphract": {
+      "player": "/sprites/map/Ma_fe03_paladin_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_paladin_enemy.gif"
+    },
+    "outrider": {
+      "player": "/sprites/map/Ma_fe03_horseman_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_horseman_enemy.gif"
+    },
+    "paladin": {
+      "player": "/sprites/map/Ma_fe03_dismount_knight_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_soldier_enemy.gif"
+    },
+    "knight": {
+      "player": "/sprites/map/Ma_fe03_armored_knight_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_armored_knight_enemy.gif"
+    },
+    "general": {
+      "player": "/sprites/map/Ma_fe03_general_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_general_enemy.gif"
+    },
+    "pegasus_knight": {
+      "player": "/sprites/map/Ma_fe03_pegasus_knight_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_pegasus_knight_enemy.gif"
+    },
+    "seraph_knight": {
+      "player": "/sprites/map/Ma_fe03_pegasus_knight_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_pegasus_knight_enemy.gif"
+    },
+    "dragon_knight": {
+      "player": "/sprites/map/Ma_fe03_dracoknight_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_dracoknight_enemy.gif"
+    },
+    "dismounted_pegasus": {
+      "player": "/sprites/map/Ma_fe03_dismount_knight_female_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_soldier_enemy.gif"
+    },
+    "archer": {
+      "player": "/sprites/map/Ma_fe03_archer_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_archer_enemy.gif"
+    },
+    "sniper": {
+      "player": "/sprites/map/Ma_fe03_sniper_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_sniper_enemy.gif"
+    },
+    "hunter": {
+      "player": "/sprites/map/Ma_fe03_hunter_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_hunter_enemy.gif"
+    },
+    "mangudai": {
+      "player": "/sprites/map/Ma_fe03_horseman_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_horseman_enemy.gif"
+    },
+    "mercenary": {
+      "player": "/sprites/map/Ma_fe03_mercenary_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_mercenary_enemy.gif"
+    },
+    "hero": {
+      "player": "/sprites/map/Ma_fe03_hero_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_hero_enemy.gif"
+    },
+    "blade_dancer": {
+      "player": "/sprites/map/Ma_fe03_hero_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_hero_enemy.gif"
+    },
+    "thief": {
+      "player": "/sprites/map/Ma_fe03_thief_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_thief_enemy.gif"
+    },
+    "trickster": {
+      "player": "/sprites/map/Ma_fe03_thief_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_thief_enemy.gif"
+    },
+    "fighter": {
+      "player": "/sprites/map/Ma_fe03_fighter_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_barbarian_enemy.gif"
+    },
+    "marauder": {
+      "player": "/sprites/map/Ma_fe03_fighter_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_barbarian_enemy.gif"
+    },
+    "axe_knight": {
+      "player": "/sprites/map/Ma_fe03_cavalier_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_cavalier_enemy.gif"
+    },
+    "pirate": {
+      "player": "/sprites/map/Ma_fe03_fighter_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_pirate_enemy.gif"
+    },
+    "berserker": {
+      "player": "/sprites/map/Ma_fe03_fighter_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_barbarian_enemy.gif"
+    },
+    "curate": {
+      "player": "/sprites/map/Ma_fe03_cleric_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_cleric_enemy.gif"
+    },
+    "sister": {
+      "player": "/sprites/map/Ma_fe03_cleric_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_cleric_enemy.gif"
+    },
+    "bishop": {
+      "player": "/sprites/map/Ma_fe03_bishop_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_bishop_enemy.gif"
+    },
+    "oracle": {
+      "player": "/sprites/map/Ma_fe03_bishop_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_bishop_enemy.gif"
+    },
+    "mage_m": {
+      "player": "/sprites/map/Ma_fe03_mage_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_mage_enemy.gif"
+    },
+    "mage_f": {
+      "player": "/sprites/map/Ma_fe03_mage_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_mage_enemy.gif"
+    },
+    "sage": {
+      "player": "/sprites/map/Ma_fe03_bishop_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_bishop_enemy.gif"
+    },
+    "dark_mage": {
+      "player": "/sprites/map/Ma_fe03_mage_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_mage_enemy.gif"
+    },
+    "warlock": {
+      "player": "/sprites/map/Ma_fe03_bishop_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_bishop_enemy.gif"
+    },
+    "sorceress": {
+      "player": "/sprites/map/Ma_fe03_bishop_playable.gif",
+      "enemy": "/sprites/map/Ma_fe03_bishop_enemy.gif"
+    }
+  },
+  "battleSprites": {
+    "lord": {
+      "url": "/sprites/battle/lord.png",
+      "frameWidth": 48,
+      "frameHeight": 35,
+      "frameCount": 25,
+      "style": "melee",
+      "moveKind": "foot",
+      "sequences": {
+        "move": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "attack": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "dodge": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "crit": [
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "idle": [
+          0
+        ]
+      },
+      "impactIndex": 9
+    },
+    "pegasus_knight": {
+      "url": "/sprites/battle/pegasus_knight.png",
+      "frameWidth": 75,
+      "frameHeight": 84,
+      "frameCount": 19,
+      "style": "melee",
+      "moveKind": "flier",
+      "sequences": {
+        "move": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "attack": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "dodge": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "idle": [
+          0
+        ],
+        "crit": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "impactIndex": 8
+    },
+    "cavalier": {
+      "url": "/sprites/battle/cavalier.png",
+      "frameWidth": 60,
+      "frameHeight": 54,
+      "frameCount": 19,
+      "style": "melee",
+      "moveKind": "cavalry",
+      "sequences": {
+        "move": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "attack": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "dodge": [
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "idle": [
+          0
+        ],
+        "crit": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "impactIndex": 10
+    },
+    "paladin": {
+      "url": "/sprites/battle/paladin.png",
+      "frameWidth": 63,
+      "frameHeight": 73,
+      "frameCount": 22,
+      "style": "melee",
+      "moveKind": "cavalry",
+      "sequences": {
+        "move": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "attack": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "dodge": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "idle": [
+          0
+        ],
+        "crit": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "impactIndex": 11
+    },
+    "knight": {
+      "url": "/sprites/battle/knight.png",
+      "frameWidth": 61,
+      "frameHeight": 52,
+      "frameCount": 23,
+      "style": "melee",
+      "moveKind": "foot",
+      "sequences": {
+        "move": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "attack": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "dodge": [
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "idle": [
+          0
+        ],
+        "crit": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      "impactIndex": 11
+    },
+    "archer": {
+      "url": "/sprites/battle/archer.png",
+      "frameWidth": 46,
+      "frameHeight": 52,
+      "frameCount": 18,
+      "style": "ranged",
+      "moveKind": "foot",
+      "sequences": {
+        "attack": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "dodge": [
+          15,
+          16,
+          17
+        ],
+        "move": [
+          0
+        ],
+        "idle": [
+          0
+        ],
+        "crit": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "impactIndex": 7
+    },
+    "hunter": {
+      "url": "/sprites/battle/hunter.png",
+      "frameWidth": 42,
+      "frameHeight": 52,
+      "frameCount": 16,
+      "style": "ranged",
+      "moveKind": "foot",
+      "sequences": {
+        "attack": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "dodge": [
+          13,
+          14,
+          15
+        ],
+        "move": [
+          0
+        ],
+        "idle": [
+          0
+        ],
+        "crit": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "impactIndex": 6
+    },
+    "pirate": {
+      "url": "/sprites/battle/pirate.png",
+      "frameWidth": 44,
+      "frameHeight": 52,
+      "frameCount": 21,
+      "style": "melee",
+      "moveKind": "foot",
+      "sequences": {
+        "move": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "attack": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "dodge": [
+          11,
+          12,
+          13
+        ],
+        "crit": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "idle": [
+          0
+        ]
+      },
+      "impactIndex": 7
+    },
+    "thief": {
+      "url": "/sprites/battle/thief.png",
+      "frameWidth": 42,
+      "frameHeight": 33,
+      "frameCount": 16,
+      "style": "melee",
+      "moveKind": "foot",
+      "sequences": {
+        "move": [
+          0,
+          1,
+          2
+        ],
+        "attack": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "dodge": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "idle": [
+          0
+        ],
+        "crit": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "impactIndex": 7
+    },
+    "thief_julian": {
+      "url": "/sprites/battle/thief_julian.png",
+      "frameWidth": 44,
+      "frameHeight": 47,
+      "frameCount": 19,
+      "style": "melee",
+      "moveKind": "foot",
+      "sequences": {
+        "move": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "attack": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "dodge": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "idle": [
+          0
+        ],
+        "crit": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "impactIndex": 9
+    },
+    "fighter": {
+      "url": "/sprites/battle/fighter.png",
+      "frameWidth": 44,
+      "frameHeight": 52,
+      "frameCount": 21,
+      "style": "melee",
+      "moveKind": "foot",
+      "sequences": {
+        "move": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "attack": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "dodge": [
+          11,
+          12,
+          13
+        ],
+        "crit": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "idle": [
+          0
+        ]
+      },
+      "impactIndex": 7
+    },
+    "mercenary": {
+      "url": "/sprites/battle/mercenary.png",
+      "frameWidth": 52,
+      "frameHeight": 45,
+      "frameCount": 18,
+      "style": "melee",
+      "moveKind": "foot",
+      "sequences": {
+        "move": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "attack": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "dodge": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "idle": [
+          0
+        ],
+        "crit": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "impactIndex": 8
+    },
+    "cleric": {
+      "url": "/sprites/battle/cleric.png",
+      "frameWidth": 20,
+      "frameHeight": 31,
+      "frameCount": 11,
+      "style": "ranged",
+      "moveKind": "foot",
+      "sequences": {
+        "attack": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "dodge": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "move": [
+          0
+        ],
+        "idle": [
+          0
+        ],
+        "crit": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "impactIndex": 3
+    },
+    "barbarian": {
+      "url": "/sprites/battle/barbarian.png",
+      "frameWidth": 44,
+      "frameHeight": 52,
+      "frameCount": 21,
+      "style": "melee",
+      "moveKind": "foot",
+      "sequences": {
+        "move": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "attack": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "dodge": [
+          11,
+          12,
+          13
+        ],
+        "crit": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "idle": [
+          0
+        ]
+      },
+      "impactIndex": 7
+    }
+  },
+  "classToBattleSprite": {
+    "lord": "lord",
+    "warlord": "paladin",
+    "cavalier": "cavalier",
+    "cataphract": "paladin",
+    "outrider": "cavalier",
+    "paladin": "knight",
+    "knight": "knight",
+    "general": "knight",
+    "pegasus_knight": "pegasus_knight",
+    "seraph_knight": "pegasus_knight",
+    "dragon_knight": "pegasus_knight",
+    "dismounted_pegasus": "mercenary",
+    "archer": "archer",
+    "sniper": "archer",
+    "hunter": "hunter",
+    "mangudai": "hunter",
+    "mercenary": "mercenary",
+    "hero": "mercenary",
+    "blade_dancer": "mercenary",
+    "thief": "thief",
+    "trickster": "thief",
+    "fighter": "fighter",
+    "marauder": "fighter",
+    "axe_knight": "cavalier",
+    "pirate": "pirate",
+    "berserker": "barbarian",
+    "curate": "cleric",
+    "sister": "cleric",
+    "bishop": "cleric",
+    "oracle": "cleric"
+  },
+  "unitOverrides": {
+    "julian": "thief_julian"
+  },
+  "battleBackgrounds": {
+    "plains": "/backgrounds/battle/plains.svg",
+    "road": "/backgrounds/battle/plains.svg",
+    "rubble": "/backgrounds/battle/plains.svg",
+    "sand": "/backgrounds/battle/plains.svg",
+    "forest": "/backgrounds/battle/forest.svg",
+    "mountain": "/backgrounds/battle/mountain.svg",
+    "peak": "/backgrounds/battle/mountain.svg",
+    "cliff": "/backgrounds/battle/mountain.svg",
+    "village": "/backgrounds/battle/village.svg",
+    "house": "/backgrounds/battle/village.svg",
+    "shop": "/backgrounds/battle/village.svg",
+    "fort": "/backgrounds/battle/fort.svg",
+    "wall": "/backgrounds/battle/fort.svg",
+    "door": "/backgrounds/battle/floor.png",
+    "chest": "/backgrounds/battle/floor.png",
+    "gate": "/backgrounds/battle/castle.png",
+    "castle": "/backgrounds/battle/castle.png",
+    "arena": "/backgrounds/battle/pillar.png",
+    "bridge": "/backgrounds/battle/sea.svg",
+    "river": "/backgrounds/battle/sea.svg",
+    "sea": "/backgrounds/battle/sea.svg",
+    "ballista": "/backgrounds/battle/fort.svg",
+    "default": "/backgrounds/battle/plains.svg"
+  }
+}

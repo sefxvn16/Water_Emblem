@@ -1049,6 +1049,10 @@ Mỗi cơ chế phải được chốt luật trong `Game_Design/battle.md` ho�
   - Tiêu chí xong: test: Water-Emblem/tests/core/chapter01Sprites.test.ts > maps every Chapter 1 unit ID to an existing sprite image; test: Water-Emblem/tests/core/chapter01Sprites.test.ts > renders both combat sprites, the resolved HP/strike result and Skip.
   - Kết quả: PASS: gate test 595/595, build PASS, Playwright 60/60 · DONE-OK 238 b25f831a3c52 2026-12-14
 
+- [ ] 239. Thay icon bản đồ bằng map sprite động FE3 và nâng cấp đầy đủ hoạt cảnh + giao diện chiến đấu FE3 (di chuyển, đánh trả, nền địa hình, HUD, hiệu ứng trúng đòn/máu tụt/crit).
+  - Tiêu chí xong: test: Water-Emblem/tests/core/fe3BattleAnimation.test.ts > maps every Chapter 1-3 class to an existing animated map sprite and battle sprite strip; test: Water-Emblem/tests/core/fe3BattleAnimation.test.ts > builds a sequenced timeline with approach, counterattack, dodge and crit steps
+  - Kết quả: ĐANG LÀM: đã cấu hình Playwright cổng 5174, chạy gate kiểm chứng.
+
 ## Lịch sử: mục 1–45 (do các phiên trước ghi)
 
 Bản đầy đủ trước khi lập lại kế hoạch lưu ở `work/plan-rebuild/PLAN.before-2026-11-17.md` (thư mục `work/` không được git theo dõi); phần đã commit nằm trong git của `PLAN.md`. Bảng dưới đây ghi tóm tắt, không phải bằng chứng hiện tại. Trạng thái thật của code và dữ liệu ghi ở phần "Hiện trạng đã kiểm".

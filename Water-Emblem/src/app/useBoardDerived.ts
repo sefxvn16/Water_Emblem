@@ -12,7 +12,7 @@ import { getTradePartners } from '../core/data/trade';
 import { ARENA_TIERS, canEnterArena } from '../core/combat/arena';
 import { getStaffTargets, getWarpDestinations } from '../core/combat/staff';
 import { ITEM_BY_ID } from './constants';
-import { chapter01Sprite } from '../data/chapter01Sprites';
+import { resolveMapSprite } from '../data/fe3Sprites';
 import type { GameStateApi, ChapterLoadingApi } from './types';
 
 const NO_KEYS: ReadonlySet<string> = new Set<string>();
@@ -166,7 +166,7 @@ export function useBoardDerived(g: GameStateApi & ChapterLoadingApi) {
       faction: entry.unit.faction,
       hasActed: Boolean(entry.unit.hasActed),
       avatarUrl: entry.avatarUrl,
-      battleSpriteUrl: currentChapterId === 'chapter_01' ? chapter01Sprite(entry.unit.id) : undefined,
+      mapSpriteUrl: resolveMapSprite(entry.unit.classId ?? '', entry.unit.faction),
       isReinforcement: entry.unit.isReinforcement,
     };
   };

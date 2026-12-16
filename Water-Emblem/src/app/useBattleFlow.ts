@@ -120,7 +120,8 @@ export function useBattleFlow(g: GameStateApi & ChapterLoadingApi & BoardDerived
         const targetEntry = step.unitsBefore.find((u) => u.unit.id === decision.targetUnit.id);
         if (targetEntry) {
           await showOnScreen([step.movePosition, targetEntry.unit.position]);
-          const popup = buildCombatPopup(++popupIdRef.current, { ...enemy, weapon: decision.weapon }, targetEntry, step.hpBefore, step.rawCombatResult);
+          const defTerrain = mapData.grid[targetEntry.unit.position.y]?.[targetEntry.unit.position.x];
+          const popup = buildCombatPopup(++popupIdRef.current, { ...enemy, weapon: decision.weapon }, targetEntry, step.hpBefore, step.rawCombatResult, defTerrain);
           setPopupQueue((queue) => [...queue, popup]);
           // PLAN item 140: hold the phase on this combat's popup until it
           // is dismissed (click or the 2.5s auto-dismiss), FE-style.

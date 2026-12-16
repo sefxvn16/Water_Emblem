@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 128" shape-rendering="crispEdges">
+  <rect width="256" height="80" fill="#4658a8"/>
+  <rect y="48" width="256" height="32" fill="#7084d4"/>
+  <!-- Stone fort wall & battlements -->
+  <rect y="44" width="256" height="38" fill="#5a606c"/>
+  <rect y="48" width="256" height="34" fill="#707886"/>
+  <rect x="0" y="36" width="24" height="10" fill="#707886"/>
+  <rect x="40" y="36" width="24" height="10" fill="#707886"/>
+  <rect x="80" y="36" width="24" height="10" fill="#707886"/>
+  <rect x="120" y="36" width="24" height="10" fill="#707886"/>
+  <rect x="160" y="36" width="24" height="10" fill="#707886"/>
+  <rect x="200" y="36" width="24" height="10" fill="#707886"/>
+  <rect x="240" y="36" width="16" height="10" fill="#707886"/>
+  <!-- Arched fort gate -->
+  <rect x="108" y="54" width="40" height="28" fill="#2c303a"/>
+  <!-- Stone courtyard -->
+  <rect y="82" width="256" height="46" fill="#4f545e"/>
+  <rect y="92" width="256" height="36" fill="#636975"/>
+</svg>
