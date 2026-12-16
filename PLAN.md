@@ -1053,9 +1053,9 @@ Mỗi cơ chế phải được chốt luật trong `Game_Design/battle.md` ho�
   - Tiêu chí xong: test: Water-Emblem/tests/core/fe3BattleAnimation.test.ts > maps every Chapter 1-3 class to an existing animated map sprite and battle sprite strip; test: Water-Emblem/tests/core/fe3BattleAnimation.test.ts > builds a sequenced timeline with approach, counterattack, dodge and crit steps
   - Kết quả: PASS: Vitest 597/597, build PASS, Playwright e2e PASS (cổng 5174) · DONE-OK 239 fa2816d97ffe 2026-12-16
 
-- [ ] 240. Bỏ nền và khung viền của icon nhân vật ngoài bản đồ; làm chậm tốc độ hoạt cảnh chiến đấu.
+- [x] 240. Bỏ nền và khung viền của icon nhân vật ngoài bản đồ; làm chậm tốc độ hoạt cảnh chiến đấu.
   - Tiêu chí xong: Icon quân trên lưới 2D không có nền màu, khung viền hay đổ bóng hộp (giữ sprite động FE3, trạng thái mờ xám khi đã hành động, viền chọn trên ô và thanh HP); hoạt cảnh chiến đấu chạy chậm ~1.8-2x với nhịp frame 115ms và bước strike đủ dài cho toàn bộ chuỗi frame đòn đánh/crit. test: Water-Emblem/tests/core/mapIconAndBattlePace.test.ts > renders map unit icons without background or border frame; test: Water-Emblem/tests/core/mapIconAndBattlePace.test.ts > paces battle timeline slowly enough to display full attack and crit sequences
-  - Kết quả: ĐANG LÀM: Đang cập nhật Grid2D, battleTimeline và BattleAnimationScreen trên nhánh cs/240-map-icon-battle-pace.
+  - Kết quả: PASS: Vitest + build + Playwright e2e PASS (gate Result: PASS tại c4fefa0); icon quân bỏ nền/viền/đổ bóng, nhịp frame 115ms, bước strike theo độ dài chuỗi frame · DONE-OK 240 c4fefa052b2b 2026-12-16
 
 ## Lịch sử: mục 1–45 (do các phiên trước ghi)
 
