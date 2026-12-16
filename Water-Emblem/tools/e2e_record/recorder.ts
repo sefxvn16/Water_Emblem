@@ -36,6 +36,9 @@ export async function recordOn(page: Page): Promise<void> {
         // Reward popups are dismissed by the replay at every step; a
         // recorded OK click would race that dismissal and time out.
         if (button.closest('[data-testid="reward-popup"]')) return;
+        // Battle-animation Skip clicks are test navigation, not gameplay;
+        // the replay dismisses the animation itself at every step.
+        if (button.closest('[data-testid="battle-animation-screen"]')) return;
         steps.push({ kind: 'button', name });
         return;
       }

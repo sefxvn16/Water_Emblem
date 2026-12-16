@@ -121,7 +121,7 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-22-4"
+   "testId": "tile-21-4"
   },
   {
    "kind": "button",
@@ -133,7 +133,7 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-19-1"
+   "testId": "tile-19-2"
   },
   {
    "kind": "button",
@@ -145,7 +145,7 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-20-2"
+   "testId": "tile-20-3"
   },
   {
    "kind": "button",
@@ -157,7 +157,7 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-21-3"
+   "testId": "tile-19-1"
   },
   {
    "kind": "button",
@@ -169,7 +169,7 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-18-0"
+   "testId": "tile-18-1"
   },
   {
    "kind": "button",
@@ -205,11 +205,27 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-22-4"
+   "testId": "tile-21-4"
   },
   {
    "kind": "tile",
-   "testId": "tile-24-0"
+   "testId": "tile-18-3"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-18-2"
+  },
+  {
+   "kind": "button",
+   "name": "⚔️ Attack!"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-19-2"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-22-2"
   },
   {
    "kind": "button",
@@ -217,35 +233,23 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-19-1"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-19-1"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-20-2"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-25-1"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
+   "testId": "tile-20-3"
   },
   {
    "kind": "tile",
    "testId": "tile-21-3"
   },
   {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
    "kind": "tile",
-   "testId": "tile-25-3"
+   "testId": "tile-19-1"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-20-4"
   },
   {
    "kind": "button",
@@ -253,11 +257,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-18-0"
+   "testId": "tile-18-1"
   },
   {
    "kind": "tile",
-   "testId": "tile-25-0"
+   "testId": "tile-23-1"
   },
   {
    "kind": "button",
@@ -293,23 +297,215 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-24-0"
+   "testId": "tile-18-3"
   },
   {
    "kind": "tile",
-   "testId": "tile-25-4"
+   "testId": "tile-18-3"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-18-2"
+  },
+  {
+   "kind": "button",
+   "name": "⚔️ Attack!"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-22-2"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-22-1"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-21-2"
+  },
+  {
+   "kind": "button",
+   "name": "⚔️ Attack!"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-21-3"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-23-2"
   },
   {
    "kind": "button",
    "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-20-4"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-2"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-23-1"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-23-1"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-26-9"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-26-9"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "button",
+   "name": "End Turn"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-18-3"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-18-5"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-18-4"
+  },
+  {
+   "kind": "button",
+   "name": "⚔️ Attack!"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-23-2"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-19-2"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-18-2"
+  },
+  {
+   "kind": "button",
+   "name": "⚔️ Attack!"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-2"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-16-3"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-17-3"
+  },
+  {
+   "kind": "button",
+   "name": "⚔️ Attack!"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-23-1"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-23-0"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-22-0"
+  },
+  {
+   "kind": "button",
+   "name": "⚔️ Attack!"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-26-9"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-26-9"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "button",
+   "name": "End Turn"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-18-5"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-20-1"
   },
   {
    "kind": "tile",
    "testId": "tile-19-1"
   },
   {
+   "kind": "button",
+   "name": "⚔️ Attack!"
+  },
+  {
    "kind": "tile",
-   "testId": "tile-19-1"
+   "testId": "tile-19-2"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-23-1"
   },
   {
    "kind": "button",
@@ -317,11 +513,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-25-1"
+   "testId": "tile-16-3"
   },
   {
    "kind": "tile",
-   "testId": "tile-24-5"
+   "testId": "tile-16-6"
   },
   {
    "kind": "button",
@@ -329,19 +525,7 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-25-3"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-26-3"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-25-0"
+   "testId": "tile-23-0"
   },
   {
    "kind": "tile",
@@ -373,7 +557,7 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-27-7"
+   "testId": "tile-24-6"
   },
   {
    "kind": "button",
@@ -381,11 +565,27 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-25-4"
+   "testId": "tile-20-1"
   },
   {
    "kind": "tile",
-   "testId": "tile-27-3"
+   "testId": "tile-21-1"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-22-1"
+  },
+  {
+   "kind": "button",
+   "name": "⚔️ Attack!"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-23-1"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-18-5"
   },
   {
    "kind": "button",
@@ -393,27 +593,19 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-24-5"
+   "testId": "tile-16-6"
   },
   {
    "kind": "tile",
-   "testId": "tile-26-8"
+   "testId": "tile-16-6"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-16-5"
   },
   {
    "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-26-3"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-25-9"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
+   "name": "⚔️ Attack!"
   },
   {
    "kind": "tile",
@@ -421,570 +613,6 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-28-3"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-26-9"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-23-11"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "button",
-   "name": "End Turn"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-27-7"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-26-9"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-27-3"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-25-10"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-26-8"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-23-9"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-25-9"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-25-9"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-28-3"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-29-7"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-23-11"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-24-11"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "button",
-   "name": "End Turn"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-26-9"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-24-9"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-25-10"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-26-8"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-25-8"
-  },
-  {
-   "kind": "button",
-   "name": "⚔️ Attack!"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-23-9"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-25-10"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-25-9"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-24-6"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-29-7"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-29-3"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-24-11"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-24-11"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "button",
-   "name": "End Turn"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-24-9"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-24-9"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-26-8"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-24-4"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-24-5"
-  },
-  {
-   "kind": "button",
-   "name": "⚔️ Attack!"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-25-10"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-26-2"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-24-6"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-23-1"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-29-3"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-22-2"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-24-11"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-24-11"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "button",
-   "name": "End Turn"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-24-9"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-21-7"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-24-4"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-17-2"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-16-2"
-  },
-  {
-   "kind": "button",
-   "name": "⚔️ Attack!"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-23-1"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-27-3"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-26-3"
-  },
-  {
-   "kind": "button",
-   "name": "⚔️ Attack!"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-22-2"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-26-2"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-26-3"
-  },
-  {
-   "kind": "button",
-   "name": "⚔️ Attack!"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-24-11"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-20-8"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "button",
-   "name": "End Turn"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-21-7"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-22-7"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-23-7"
-  },
-  {
-   "kind": "button",
-   "name": "⚔️ Attack!"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-17-2"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-18-4"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-27-3"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-27-3"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-28-3"
-  },
-  {
-   "kind": "button",
-   "name": "⚔️ Attack!"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-26-2"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-26-3"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-20-8"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-21-10"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "button",
-   "name": "End Turn"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-22-7"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-22-10"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-22-11"
-  },
-  {
-   "kind": "button",
-   "name": "⚔️ Attack!"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-18-4"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-27-4"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-28-4"
-  },
-  {
-   "kind": "button",
-   "name": "⚔️ Attack!"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-27-3"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-27-3"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-26-3"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-28-3"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-28-4"
-  },
-  {
-   "kind": "button",
-   "name": "⚔️ Attack!"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-21-10"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-26-8"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "button",
-   "name": "End Turn"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-22-10"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-24-9"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-24-8"
-  },
-  {
-   "kind": "button",
-   "name": "⚔️ Attack!"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-27-4"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-25-8"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-24-8"
-  },
-  {
-   "kind": "button",
-   "name": "⚔️ Attack!"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-27-3"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-24-7"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-24-8"
-  },
-  {
-   "kind": "button",
-   "name": "⚔️ Attack!"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-28-3"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-24-6"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-26-8"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-26-9"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "button",
-   "name": "End Turn"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-24-9"
-  },
-  {
-   "kind": "tile",
    "testId": "tile-23-5"
   },
   {
@@ -993,42 +621,6 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-25-8"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-19-4"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-24-7"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-19-5"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-24-6"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-18-4"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
    "testId": "tile-26-9"
   },
   {
@@ -1042,6 +634,54 @@
   {
    "kind": "button",
    "name": "End Turn"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-21-1"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-14-2"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-18-5"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-14-8"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-16-6"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-10-8"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
   },
   {
    "kind": "tile",
@@ -1049,43 +689,7 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-20-4"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-19-4"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-12-7"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-19-5"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-11-6"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-18-4"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-14-2"
+   "testId": "tile-16-6"
   },
   {
    "kind": "button",
@@ -1097,7 +701,7 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-26-9"
+   "testId": "tile-26-2"
   },
   {
    "kind": "button",
@@ -1109,119 +713,7 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-20-4"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-17-6"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-12-7"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-8-9"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-11-6"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-10-7"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-14-2"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-14-2"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-26-9"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-26-9"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "button",
-   "name": "End Turn"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-17-6"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-14-6"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-8-9"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-8-9"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-10-7"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-10-7"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-14-2"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-14-2"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-26-9"
+   "testId": "tile-24-6"
   },
   {
    "kind": "tile",
@@ -1232,12 +724,8 @@
    "name": "Wait"
   },
   {
-   "kind": "button",
-   "name": "End Turn"
-  },
-  {
    "kind": "tile",
-   "testId": "tile-14-6"
+   "testId": "tile-14-2"
   },
   {
    "kind": "tile",
@@ -1249,11 +737,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-8-9"
+   "testId": "tile-14-8"
   },
   {
    "kind": "tile",
-   "testId": "tile-8-9"
+   "testId": "tile-9-9"
   },
   {
    "kind": "button",
@@ -1261,11 +749,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-10-7"
+   "testId": "tile-10-8"
   },
   {
    "kind": "tile",
-   "testId": "tile-10-7"
+   "testId": "tile-13-4"
   },
   {
    "kind": "button",
@@ -1273,11 +761,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-14-2"
+   "testId": "tile-16-6"
   },
   {
    "kind": "tile",
-   "testId": "tile-14-2"
+   "testId": "tile-10-8"
   },
   {
    "kind": "button",
@@ -1285,11 +773,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-24-6"
+   "testId": "tile-26-2"
   },
   {
    "kind": "tile",
-   "testId": "tile-19-4"
+   "testId": "tile-27-2"
   },
   {
    "kind": "button",
@@ -1298,6 +786,302 @@
   {
    "kind": "button",
    "name": "End Turn"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-13-8"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-11-7"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-9-9"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-9-9"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-13-4"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-14-2"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-27-2"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-27-2"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "button",
+   "name": "End Turn"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-11-7"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-11-7"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-9-9"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-12-9"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-14-2"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-13-8"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-27-2"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-27-2"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "button",
+   "name": "End Turn"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-11-7"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-11-7"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-11-8"
+  },
+  {
+   "kind": "button",
+   "name": "⚔️ Attack!"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-12-9"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-8-9"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-13-8"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-10-7"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-27-2"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-27-8"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "button",
+   "name": "End Turn"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-11-7"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-9-8"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-8-9"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-12-9"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-10-7"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-13-8"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-27-8"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-26-9"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "button",
+   "name": "End Turn"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-9-8"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-8-9"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-12-9"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-10-7"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
   },
   {
    "kind": "tile",
@@ -1313,47 +1097,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-8-9"
+   "testId": "tile-26-9"
   },
   {
    "kind": "tile",
-   "testId": "tile-8-9"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-10-7"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-10-7"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-14-2"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-14-2"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-19-4"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-15-7"
+   "testId": "tile-26-9"
   },
   {
    "kind": "button",
@@ -1365,11 +1113,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-9-8"
+   "testId": "tile-24-6"
   },
   {
    "kind": "tile",
-   "testId": "tile-9-8"
+   "testId": "tile-24-6"
   },
   {
    "kind": "button",
@@ -1393,7 +1141,7 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-10-7"
+   "testId": "tile-13-8"
   },
   {
    "kind": "button",
@@ -1401,11 +1149,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-14-2"
+   "testId": "tile-9-8"
   },
   {
    "kind": "tile",
-   "testId": "tile-14-2"
+   "testId": "tile-12-9"
   },
   {
    "kind": "button",
@@ -1413,11 +1161,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-15-7"
+   "testId": "tile-26-9"
   },
   {
    "kind": "tile",
-   "testId": "tile-11-7"
+   "testId": "tile-26-9"
   },
   {
    "kind": "button",
@@ -1429,11 +1177,75 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-9-8"
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-8-9"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-8-9"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-13-8"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-10-7"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-12-9"
   },
   {
    "kind": "tile",
    "testId": "tile-9-8"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-26-9"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-4"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "button",
+   "name": "End Turn"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
   },
   {
    "kind": "button",
@@ -1457,6 +1269,70 @@
   },
   {
    "kind": "tile",
+   "testId": "tile-13-8"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-9-8"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-12-9"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-4"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-18-4"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "button",
+   "name": "End Turn"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-8-9"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-8-9"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-13-8"
+  },
+  {
+   "kind": "tile",
    "testId": "tile-10-7"
   },
   {
@@ -1465,11 +1341,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-14-2"
+   "testId": "tile-12-9"
   },
   {
    "kind": "tile",
-   "testId": "tile-14-2"
+   "testId": "tile-9-8"
   },
   {
    "kind": "button",
@@ -1477,7 +1353,123 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-11-7"
+   "testId": "tile-18-4"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-14-6"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "button",
+   "name": "End Turn"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-8-9"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-8-9"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-10-7"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-13-8"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-9-8"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-12-9"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-14-6"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-10-7"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "button",
+   "name": "End Turn"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-8-9"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-8-9"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-13-8"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-9-8"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-12-9"
   },
   {
    "kind": "tile",
@@ -1488,16 +1480,28 @@
    "name": "Wait"
   },
   {
+   "kind": "tile",
+   "testId": "tile-10-7"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-10-7"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
    "kind": "button",
    "name": "End Turn"
   },
   {
    "kind": "tile",
-   "testId": "tile-9-8"
+   "testId": "tile-24-6"
   },
   {
    "kind": "tile",
-   "testId": "tile-7-8"
+   "testId": "tile-24-6"
   },
   {
    "kind": "button",
@@ -1521,31 +1525,7 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-10-7"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-8-9"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-14-2"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-9-5"
-  },
-  {
-   "kind": "button",
-   "name": "Wait"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-7-10"
+   "testId": "tile-9-8"
   },
   {
    "kind": "tile",
@@ -1560,24 +1540,44 @@
    "name": "⚔️ Attack!"
   },
   {
-   "kind": "button",
-   "name": "End Turn"
-  },
-  {
    "kind": "tile",
-   "testId": "tile-7-8"
+   "testId": "tile-7-10"
   },
   {
    "kind": "tile",
    "testId": "tile-5-5"
   },
   {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
    "kind": "tile",
-   "testId": "tile-4-5"
+   "testId": "tile-10-7"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-8-9"
   },
   {
    "kind": "button",
-   "name": "⚔️ Attack!"
+   "name": "Wait"
+  },
+  {
+   "kind": "button",
+   "name": "End Turn"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
   },
   {
    "kind": "tile",
@@ -1597,51 +1597,15 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-8-9"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-5-4"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-4-4"
-  },
-  {
-   "kind": "button",
-   "name": "⚔️ Attack!"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-9-5"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-4-5"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-4-4"
-  },
-  {
-   "kind": "button",
-   "name": "⚔️ Attack!"
-  },
-  {
-   "kind": "tile",
    "testId": "tile-5-6"
   },
   {
    "kind": "tile",
-   "testId": "tile-8-9"
+   "testId": "tile-7-8"
   },
   {
    "kind": "button",
    "name": "Wait"
-  },
-  {
-   "kind": "button",
-   "name": "End Turn"
   },
   {
    "kind": "tile",
@@ -1649,63 +1613,11 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-3-4"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-4-4"
+   "testId": "tile-6-9"
   },
   {
    "kind": "button",
-   "name": "⚔️ Attack!"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-4-6"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-3-5"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-2-5"
-  },
-  {
-   "kind": "button",
-   "name": "⚔️ Attack!"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-5-4"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-2-6"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-2-5"
-  },
-  {
-   "kind": "button",
-   "name": "⚔️ Attack!"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-4-5"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-4-5"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-4-4"
-  },
-  {
-   "kind": "button",
-   "name": "⚔️ Attack!"
+   "name": "Wait"
   },
   {
    "kind": "tile",
@@ -1725,11 +1637,111 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-3-4"
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-4-6"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-4-5"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-4-4"
+  },
+  {
+   "kind": "button",
+   "name": "⚔️ Attack!"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-7-8"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-5-4"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-6-9"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-3-5"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-6-5"
   },
   {
    "kind": "tile",
    "testId": "tile-3-4"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-4-4"
+  },
+  {
+   "kind": "button",
+   "name": "⚔️ Attack!"
+  },
+  {
+   "kind": "button",
+   "name": "End Turn"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-4-5"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-2-6"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-2-5"
+  },
+  {
+   "kind": "button",
+   "name": "⚔️ Attack!"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-5-4"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-5-4"
   },
   {
    "kind": "tile",
@@ -1745,6 +1757,50 @@
   },
   {
    "kind": "tile",
+   "testId": "tile-7-8"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-3-4"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-3-4"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-4-4"
+  },
+  {
+   "kind": "button",
+   "name": "⚔️ Attack!"
+  },
+  {
+   "kind": "button",
+   "name": "End Turn"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-2-6"
+  },
+  {
+   "kind": "tile",
    "testId": "tile-4-5"
   },
   {
@@ -1757,7 +1813,7 @@
   },
   {
    "kind": "tile",
-   "testId": "tile-2-6"
+   "testId": "tile-5-4"
   },
   {
    "kind": "tile",
@@ -1770,6 +1826,74 @@
   {
    "kind": "button",
    "name": "⚔️ Attack!"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-7-8"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-6-5"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-3-4"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-3-4"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-4-4"
+  },
+  {
+   "kind": "button",
+   "name": "⚔️ Attack!"
+  },
+  {
+   "kind": "button",
+   "name": "End Turn"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-24-6"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-4-5"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-4-5"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-5-4"
+  },
+  {
+   "kind": "tile",
+   "testId": "tile-5-4"
+  },
+  {
+   "kind": "button",
+   "name": "Wait"
   },
   {
    "kind": "tile",
@@ -1784,60 +1908,8 @@
    "name": "Wait"
   },
   {
-   "kind": "button",
-   "name": "End Turn"
-  },
-  {
    "kind": "tile",
    "testId": "tile-3-4"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-3-4"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-4-4"
-  },
-  {
-   "kind": "button",
-   "name": "⚔️ Attack!"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-4-5"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-4-5"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-4-4"
-  },
-  {
-   "kind": "button",
-   "name": "⚔️ Attack!"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-5-4"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-5-4"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-4-4"
-  },
-  {
-   "kind": "button",
-   "name": "⚔️ Attack!"
-  },
-  {
-   "kind": "tile",
-   "testId": "tile-6-5"
   },
   {
    "kind": "tile",

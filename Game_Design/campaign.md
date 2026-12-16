@@ -123,6 +123,50 @@ Nguồn độc lập để kiểm số lượng/trang bị/sự kiện: [GCGX Ch
 
 **Giới hạn nguồn:** Các kết luận trên được hai hoặc ba nguồn cộng đồng độc lập xác nhận; chưa so trực tiếp ROM. Ba ảnh nền bản đồ được liệt kê ở [The Spriters Resource](https://www.spriters-resource.com/snes/fireemblemmysteryoftheemblem/) mục Backgrounds và có thể dùng **để đối chiếu**, không nhập ảnh vào game khi chưa kiểm quyền. Ảnh nền không chứng minh vị trí quân và hành vi lượt đầu. Hướng dẫn Nhật `chirimenzeyo` có sơ đồ quân nhưng ký hiệu có thể lệch ô; một hướng dẫn khác còn gọi nhầm Navarre là Ogma, nên không dùng riêng các hướng dẫn đó làm căn cứ tọa độ. [Video chơi FE3 Book 1 Ch1–7](https://www.youtube.com/watch?v=TszKTQOHwIk) có mốc Ch1 03:45, Ch2 10:33, Ch3 24:12 để đối chiếu vị trí/sự kiện trong phiên sau. Không ghi tọa độ nào là chính xác nếu chưa kiểm khung hình hoặc dữ liệu game.
 
+### Bảng đối chiếu PLAN mục 53 (2026-12-12)
+
+Nguồn FE3 đọc ngày 2026-12-12: [Serenes Forest bảng địch Book 1](https://serenesforest.net/mystery-of-the-emblem/characters/enemy-data/book-1/) (class, cấp, chỉ số FE3, trang bị, số lượng) và GCGX [Ch1](https://gcgx.games/fe3/01_01.html), [Ch2](https://gcgx.games/fe3/01_02.html), [Ch3](https://gcgx.games/fe3/01_03.html) (class, cấp, trang bị, chia quân phía tây/đông, thưởng làng, mục tiêu, thu phục). Không nguồn nào cho tọa độ từng quân. Test giữ bảng này: `Water-Emblem/tests/core/fe3ChapterAudit.test.ts`. Bảng cũ ngày 2026-11-15 phía trên đã lỗi thời ở cột JSON (Chương 2 nay đủ hai Social Knight và hai Thief, Chương 3 nay đủ 15 địch).
+
+**Chương 1** (mục tiêu: Marth chiếm cổng; JSON khớp)
+
+| Hạng mục | FE3 | JSON | Kết quả |
+|---|---|---|---|
+| Gazzak | Pirate cấp 5, Iron Axe | `gazzak` pirate cấp 5, Iron Axe; mở màn di chuyển lên Gate | Khớp |
+| Pirate cấp 1 | 10, đều Iron Axe | 10 Iron Axe | Khớp. Đã sửa `enemy_pirate_11` và `enemy_pirate_5` từ Hand Axe về Iron Axe (chủ dự án duyệt sửa `enemy_pirate_5` ngày 2026-12-14 sau khi kiểm FE3 và FE11 đều là Iron Axe). |
+| Pirate cấp 3 | 1, Iron Axe | `enemy_pirate_4` | Khớp |
+| Hunter, Thief | 1 Hunter cấp 1 Iron Bow, 1 Thief cấp 1 Iron Sword | khớp | Khớp |
+| Làng | Đông 5.000G, tây Vulnerary | khớp | Khớp |
+| Quân ta | 7 người | 7 người | Khớp về danh sách; tọa độ chưa xác minh |
+
+**Chương 2** (mục tiêu: Marth chiếm cổng; Caeda thu phục Castor)
+
+| Hạng mục | FE3 | JSON | Kết quả |
+|---|---|---|---|
+| Gomer | Pirate cấp 7, Hand Axe, rơi Steel Sword | khớp | Khớp |
+| Castor | Hunter cấp 3, phía tây, Caeda nói chuyện thì gia nhập | khớp | Khớp |
+| Hunter | Tây cấp 1, đông cấp 3 | `enemy_hunter_2` tây cấp 1; `enemy_hunter_1` đông | Đã sửa `enemy_hunter_1` lên cấp 3 |
+| Pirate cấp 1 | GCGX: 7 Iron Axe + 1 Hand Axe (tây 4 Iron Axe, đông 3 Iron Axe + 1 Hand Axe). Serenes Forest ghi 6 Iron Axe + 2 Hand Axe | 7 Iron Axe + 1 Hand Axe, nhưng Hand Axe nằm ở `galder_pirate_9` phía tây | Khớp số theo GCGX; hai nguồn lệch nhau về số Hand Axe; vị trí Hand Axe chưa xác minh nên chưa đổi |
+| Pirate cấp 3 | 1, Iron Axe, phía đông | `galder_pirate_1` Hand Axe | Lệch; `tests/core/chapterData.test.ts` khóa Hand Axe |
+| Social Knight | 2, cấp 1, Iron Lance | `grust_cavalier` cấp 3 | Lệch; `tests/core/chapterData.test.ts` khóa cấp 3 |
+| Thief | 2, cấp 1 | khớp | Khớp |
+| Làng | 3.000G | khớp | Khớp |
+
+**Chương 3** (mục tiêu: Marth chiếm cổng, thưởng 10.000G; Caeda thu phục Navarre)
+
+| Hạng mục | FE3 | JSON | Kết quả |
+|---|---|---|---|
+| Hyman | Bandit cấp 8, Hand Axe, rơi Mend (FE3 gọi Relive) | `fighter` cấp 8, Hand Axe, rơi `mend_staff` | Khớp; Bandit FE3 ánh xạ vào class `fighter` của Water Emblem |
+| Navarre | Mercenary cấp 3, Killing Edge, phía đông | khớp | Khớp |
+| Bandit | Tây: 3 cấp 1, 2 cấp 3 (một con mang Vulnerary). Đông: 3 cấp 1 | Tây: `samsoian_guard_1/2` cấp 3, 3 cấp 1; đông 3 cấp 1 | Khớp cấp và vị trí tây/đông. Lệch: Vulnerary đang ở `samsoian_fighter_6` cấp 1, FE3 ở một Bandit cấp 3; `tests/core/chapterData.test.ts` khóa |
+| Hunter | Tây cấp 1 và cấp 3, đông cấp 1 | khớp | Khớp |
+| Thief | 2 cấp 1, phía đông | khớp | Khớp |
+| Julian, Lena | Phe ta từ đầu; Julian Thief cấp 3 có Door Key, Lena Sister cấp 3 có Warp | Lena khớp; Julian mang `master_key` (FE11) | Lệch; `items.json` chưa có Door Key, thêm vật phẩm mới cần chủ dự án quyết |
+| Làng, cổng | Làng cho Devil Axe; chiếm cổng 10.000G | khớp | Khớp |
+
+**Không đổi theo FE3, có lý do:** chỉ số quân địch theo base class FE11 (quyết định 2026-11-14 trong `decisions.md` và `characters.md`), nên HP/Str/Spd khác bảng FE3. Lưới địa hình ba chương trùng lưới tham chiếu `data/reference/fe3/` trừ ô rương `(22,2)` và cửa `(1,7)` ở Chương 3. Pirate đứng trên ô biển ở Chương 1 là hợp lệ vì Pirate đi được trên biển (chi phí 2).
+
+**Chưa kiểm được:** tọa độ từng quân (không nguồn nào ghi tọa độ; cần khung hình video hoặc dữ liệu game), và phần chơi kiểm trên 2D kèm ảnh. Bài phát lại Chương 1–3 trên 2D (`tests/browser/chapterReplay.spec.ts`) chạy trên CI, nhưng ảnh chụp và ghi thao tác cần chủ dự án chơi.
+
 ## Đợt C cơ chế đã chốt (2026-11-19, PLAN mục 108/109/115/118/119)
 
 - **B05 Bảo vệ mục tiêu (mục 108):** mục tiêu chương `protect` (`protectUnitId` + `surviveTurns`): quân được bảo vệ chết thì thua; sống sót qua số lượt quy định hoặc diệt hết địch thì thắng.

@@ -37,6 +37,17 @@ export async function expectPlayerPhase(page: Page): Promise<void> {
 
 // PLAN item 131: the centered reward popup (item/gold/recruit) is a
 // full-screen overlay; tests dismiss it before continuing to click.
+// Chapter 1 combat plays a full-screen battle animation (display-only,
+// auto-closes after 3.2s per queued combat). Tests skip it before real
+// clicks, otherwise the overlay intercepts them while the queue drains.
+export async function dismissBattleAnimation(page: Page): Promise<void> {
+  const skip = page.getByTestId('skip-battle-animation');
+  for (let i = 0; i < 100; i++) {
+    if ((await skip.count()) === 0 || !(await skip.isVisible())) return;
+    await skip.click();
+  }
+}
+
 export async function dismissRewardPopup(page: Page): Promise<void> {
   const popup = page.getByTestId('reward-popup');
   if ((await popup.count()) > 0 && (await popup.isVisible())) {
