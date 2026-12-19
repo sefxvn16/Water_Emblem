@@ -1,6 +1,6 @@
 import type { ItemDefinition } from './types';
 import type { ExtendedUnitState } from '../data/chapterData';
-import { getAttackRange, isWeaponUsable } from '../class/classRules';
+import { getAttackRange, isWeaponUsable, isWielder } from '../class/classRules';
 
 /**
  * Weapon switching (PLAN item 85; rules in Game_Design/battle.md
@@ -26,7 +26,7 @@ export function getUsableWeapons(
   for (const item of entry.inventory) {
     const definition = itemById.get(item.itemId);
     if (!definition || item.uses <= 0) continue;
-    if (!isWeaponUsable(entry.unit, definition)) continue;
+    if (!isWeaponUsable(entry.unit, definition) || !isWielder(entry.unit, definition)) continue;
     usable.push({
       itemId: item.itemId,
       definition,

@@ -35,6 +35,9 @@ export interface ItemDefinition {
   readonly negatesMagic?: boolean;
   /** FE12 Falchion: never loses uses (PLAN 227). */
   readonly unbreakable?: boolean;
+  /** FE11/FE12 personal weapons (Rapier, Falchion: Marth only, PLAN 242):
+   * only units with one of these ids can wield it. */
+  readonly wielders?: readonly string[];
   readonly isMagic?: boolean;
   /** Devil-weapon backfire base (PLAN item 153, FE11): each strike has a
    * (backfireBase − Luck)% chance (minimum 1%) to hit the user instead. */

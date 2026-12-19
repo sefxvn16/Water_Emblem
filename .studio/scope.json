@@ -1,16 +1,21 @@
 {
-  "task_id": "241-battle-animation-hold",
+  "task_id": "242-falchion-heal",
   "plan_items": [
-    241
+    242
   ],
-  "declared_by": "Muse (Seafox)",
-  "declared_at": "2026-12-16",
+  "declared_by": "Claude",
+  "declared_at": "2026-12-19",
   "allow": [
     ".studio/scope.json",
     "PLAN.md",
-    "Water-Emblem/src/app/battleAnimationQueue.ts",
-    "Water-Emblem/src/app/useBattleFlow.ts",
-    "Water-Emblem/src/app/useGameState.ts",
-    "Water-Emblem/tests/core/battleAnimationHold.test.ts"
+    "Water-Emblem/data/items.json",
+    "Water-Emblem/src/core/combat/types.ts",
+    "Water-Emblem/src/core/class/classRules.ts",
+    "Water-Emblem/src/ui/ActionMenuWindow.tsx",
+    "Water-Emblem/src/app/BattleScreen.tsx",
+    "Water-Emblem/src/app/useUnitCommands.ts",
+    "Water-Emblem/tests/core/falchionHeal.test.ts",
+    "Water-Emblem/src/core/combat/equip.ts",
+    "Water-Emblem/src/core/combat/durability.ts"
   ]
 }

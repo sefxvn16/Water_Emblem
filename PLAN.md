@@ -1063,6 +1063,11 @@ Mỗi cơ chế phải được chốt luật trong `Game_Design/battle.md` ho�
   - Kết quả: PASS: gate Result: PASS tại c0a41dd (Vitest 605/605 gồm 4 test battleAnimationHold mới, build PASS, Playwright e2e PASS); kiểm tay trên trình duyệt thật với user-agent thường (không headless): đặt quân ta cạnh quân địch qua bản lưu, kết thúc lượt, lấy mẫu vị trí mọi quân mỗi 100ms trong lúc hoạt cảnh chiến đấu hiển thị — 437 mẫu, 0 lần vị trí thay đổi, lượt địch chạy hết và trả về lượt người chơi ở lượt 2. Hàng đợi hoạt cảnh nay cập nhật đồng bộ (battleAnimationQueue.ts), lượt địch chờ hoạt cảnh của đòn vừa đánh xong mới tới quân địch tiếp theo, và không bắt đầu khi hoạt cảnh đòn đánh của quân ta còn trong hàng đợi; nút Skip lượt địch (mục 224) vẫn xả hàng đợi và thả vòng chờ. · DONE-OK 241 c0a41dd1d4be 2026-12-16
   - Kiểm bởi: tôi
 
+- [ ] 242. Falchion hồi 10 HP khi dùng như vật phẩm; Falchion và Rapier chỉ Marth dùng được (FE12).
+  - Nguồn: Chủ 2026-12-19: "kiểm tra xem còn gì thì làm nốt đi". Việc còn dở ghi ở mục 227 và trong `doi_chieu_co_che_FE12.md` phần 3. FE12: Falchion "Marth only", "can be used to recover 10 HP", không hỏng; Rapier "Marth only" (https://serenesforest.net/light-and-shadow/inventory/swords/).
+  - Tiêu chí xong: test: Water-Emblem/tests/core/falchionHeal.test.ts > Falchion heals 10 HP when used and keeps its uses; test: Water-Emblem/tests/core/falchionHeal.test.ts > only Marth can wield or heal with Falchion and Rapier; test: Water-Emblem/tests/core/falchionHeal.test.ts > the command list offers one Use row per healing item the unit carries
+  - Kết quả: ĐANG LÀM: trên nhánh `cs/242-falchion-heal`.
+
 ## Lịch sử: mục 1–45 (do các phiên trước ghi)
 
 Bản đầy đủ trước khi lập lại kế hoạch lưu ở `work/plan-rebuild/PLAN.before-2026-11-17.md` (thư mục `work/` không được git theo dõi); phần đã commit nằm trong git của `PLAN.md`. Bảng dưới đây ghi tóm tắt, không phải bằng chứng hiện tại. Trạng thái thật của code và dữ liệu ghi ở phần "Hiện trạng đã kiểm".

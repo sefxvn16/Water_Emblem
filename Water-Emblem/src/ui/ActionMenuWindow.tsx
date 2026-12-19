@@ -8,6 +8,9 @@ export interface PendingActions {
   canSeize: boolean;
   talkTargetName: string | null;
   canUseVulnerary: boolean;
+  /** Items the unit can use to heal itself (Vulnerary, FE12 Falchion; PLAN 242).
+   * When given, one row per item replaces the single Vulnerary row. */
+  healItems?: readonly { itemId: string; name: string }[];
   promotions: readonly { id: string; name: string }[];
   villageName: string | null;
   hasAttackTargets: boolean;
@@ -62,7 +65,7 @@ interface ActionMenuWindowProps {
   onDance: () => void;
   onImitate: () => void;
   onTalk: () => void;
-  onUseVulnerary: () => void;
+  onUseVulnerary: (itemId?: string) => void;
   onPromote: (classId: string) => void;
   onVisitVillage: () => void;
   onWait: () => void;
@@ -134,7 +137,13 @@ export const ActionMenuWindow: React.FC<ActionMenuWindowProps> = (props) => {
     for (const option of actions.equipOptions) {
       descriptors.push({ key: `equip-${option.itemId}`, glyph: '🗡️', label: `Equip: ${option.name}`, onClick: () => props.onEquip(option.itemId), priority: 11 });
     }
-    if (actions.canUseVulnerary) descriptors.push({ key: 'vulnerary', glyph: '🧪', label: 'Use Vulnerary', onClick: props.onUseVulnerary, priority: 12 });
+    if (actions.healItems) {
+      for (const option of actions.healItems) {
+        descriptors.push({ key: `heal-${option.itemId}`, glyph: '🧪', label: `Use ${option.name}`, onClick: () => props.onUseVulnerary(option.itemId), priority: 12 });
+      }
+    } else if (actions.canUseVulnerary) {
+      descriptors.push({ key: 'vulnerary', glyph: '🧪', label: 'Use Vulnerary', onClick: () => props.onUseVulnerary(), priority: 12 });
+    }
     if (actions.canTrade) descriptors.push({ key: 'trade', glyph: '🔁', label: 'Trade', onClick: props.onTrade, priority: 13 });
     if (actions.canStorage) descriptors.push({ key: 'storage', glyph: '📦', label: 'Storage', onClick: props.onStorage, priority: 14 });
     if (actions.canTransform) descriptors.push({ key: 'transform', glyph: '🐉', label: 'Transform', onClick: props.onTransform, priority: 15 });

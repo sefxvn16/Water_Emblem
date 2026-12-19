@@ -3,6 +3,7 @@ import { defaultTerrainRegistry } from '../core/grid/terrain';
 import { calculateMovementRange } from '../core/grid/pathfinding';
 import { type ItemDefinition } from '../core/combat/types';
 import { equipWeapon } from '../core/combat/equip';
+import { getSelfHealItems } from '../core/class/classRules';
 import { defaultRNG } from '../core/combat/rng';
 import { openChest, openDoor, recruit, seize, visitVillage } from '../core/chapter/events';
 import { eventLogLines, villageRewardText } from '../ui/eventLog';
@@ -125,10 +126,12 @@ export function useUnitCommands(g: GameStateApi & ChapterLoadingApi & BoardDeriv
       syncState();
     });
   };
-  const handleUseVulnerary = () => {
+  const handleUseVulnerary = (itemId?: string) => {
     if (!selectedExtUnit || !pendingMovePos) return;
     executeWithMove((units, actor) => {
-      const item = itemsJson.items.find(({ id }) => id === 'vulnerary') as ItemDefinition | undefined;
+      // PLAN 242: the item comes from the unit's inventory, not a fixed id.
+      const options = getSelfHealItems(actor, ITEM_BY_ID);
+      const item = options.find(({ id }) => id === itemId) ?? options[0];
       if (!item) return;
       const used = useHealingItem(units, actor.unit.id, item);
       if (!used) return;

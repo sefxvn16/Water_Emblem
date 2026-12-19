@@ -53,7 +53,10 @@
       "requiredRank": "E",
       "sourceGame": "FE11",
       "type": "sword",
-      "weight": 4
+      "weight": 4,
+      "wielders": [
+        "marth"
+      ]
     },
     {
       "crit": 0,
@@ -1018,7 +1021,11 @@
       "maxUses": 99,
       "price": 0,
       "unbreakable": true,
-      "_source": "FE12: https://fireemblemwiki.org/wiki/Falchion - không hỏng, hiệu quả với Manakete; chưa có tác dụng hồi 10 HP"
+      "healAmount": 10,
+      "wielders": [
+        "marth"
+      ],
+      "_source": "FE12: https://serenesforest.net/light-and-shadow/inventory/swords/ - Marth only, không hỏng, hiệu quả với Manakete, dùng như vật phẩm hồi 10 HP"
     }
   ],
   "version": "1.0.0"

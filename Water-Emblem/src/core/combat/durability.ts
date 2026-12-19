@@ -1,6 +1,6 @@
 import type { CombatResult, ItemDefinition } from './types';
 import type { ExtendedUnitState, InventoryEntry } from '../data/chapterData';
-import { isWeaponUsable } from '../class/classRules';
+import { isWeaponUsable, isWielder } from '../class/classRules';
 
 /**
  * Weapon durability after a finished combat (PLAN item 84; rules in
@@ -54,7 +54,7 @@ function findNextUsableWeapon(
 ): ItemDefinition | undefined {
   for (const item of inventory) {
     const definition = itemById.get(item.itemId);
-    if (definition && item.uses > 0 && isWeaponUsable(entry.unit, definition)) {
+    if (definition && item.uses > 0 && isWeaponUsable(entry.unit, definition) && isWielder(entry.unit, definition)) {
       return definition;
     }
   }

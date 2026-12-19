@@ -141,6 +141,13 @@ export function reclassOptions(entry: ExtendedUnitState): ClassDefinition[] {
   });
 }
 
+/** FE11/FE12 personal weapons (Rapier, Falchion) can be equipped only by
+ * their owners (PLAN 242). Checked where a weapon is equipped or used, so a
+ * forecast for a weapon already in hand is unchanged. */
+export function isWielder(unit: GridUnit, weapon: ItemDefinition): boolean {
+  return !weapon.wielders || weapon.wielders.includes(unit.id);
+}
+
 export function isWeaponUsable(unit: GridUnit, weapon: ItemDefinition): boolean {
   if (weapon.type === 'consumable') return false;
   const definition = getClassDefinition(unit.classId);
@@ -247,11 +254,35 @@ function spendItem(entry: ExtendedUnitState, itemId: string): ExtendedUnitState 
   return { ...entry, inventory: inventory.filter((item) => item.uses > 0) };
 }
 
+/**
+ * Items the unit can use to heal itself: healing consumables (PLAN item 134,
+ * itemRole 'healing') and weapons that heal when used as an item, such as the
+ * FE12 Falchion (10 HP, Marth only, PLAN 242). Only weapons the unit can
+ * wield count. Empty when HP is full.
+ */
+export function canHealWith(entry: ExtendedUnitState, item: ItemDefinition): boolean {
+  if (!item.healAmount || entry.unit.isDead || entry.stats.hp >= entry.stats.maxHp) return false;
+  if (!entry.inventory.some((held) => held.itemId === item.id && held.uses > 0)) return false;
+  if (item.type === 'consumable') return item.itemRole === 'healing';
+  return item.type !== 'staff' && isWielder(entry.unit, item) && isWeaponUsable(entry.unit, item);
+}
+
+export function getSelfHealItems(entry: ExtendedUnitState, itemById: ReadonlyMap<string, ItemDefinition>): ItemDefinition[] {
+  const seen = new Set<string>();
+  const found: ItemDefinition[] = [];
+  for (const held of entry.inventory) {
+    const item = itemById.get(held.itemId);
+    if (!item || seen.has(item.id) || !canHealWith(entry, item)) continue;
+    seen.add(item.id);
+    found.push(item);
+  }
+  return found;
+}
+
 export function useVulnerary(entry: ExtendedUnitState, item: ItemDefinition): ExtendedUnitState | null {
-  // PLAN item 134: the healing consumable is declared by itemRole in data.
-  if (item.itemRole !== 'healing' || item.type !== 'consumable' || !item.healAmount
-    || entry.unit.isDead || entry.stats.hp >= entry.stats.maxHp) return null;
-  const spent = spendItem(entry, item.id);
+  if (!item.healAmount || !canHealWith(entry, item)) return null;
+  // An unbreakable weapon (FE12 Falchion) heals without losing a use.
+  const spent = item.unbreakable ? entry : spendItem(entry, item.id);
   if (!spent) return null;
   return { ...spent, stats: { ...entry.stats, hp: Math.min(entry.stats.maxHp, entry.stats.hp + item.healAmount) } };
 }
