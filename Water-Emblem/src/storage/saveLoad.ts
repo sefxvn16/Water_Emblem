@@ -215,7 +215,9 @@ export function isGameSnapshot(value: unknown): value is GameSnapshot {
     const expectedMov = currentClass.id === originalClass.id && !mountedClass
       ? original.unit.mov
       : currentClass.baseMov;
-    if (unit.mov !== expectedMov) return false;
+    // Boots (PLAN 243) add a lasting Mov bonus on top of the class Mov.
+    if (unit.movBonus !== undefined && !isNonnegativeInteger(unit.movBonus)) return false;
+    if (unit.mov !== expectedMov + (unit.movBonus ?? 0)) return false;
     if (unit.faction !== original.unit.faction
       && !(original.unit.faction === 'enemy' && unit.faction === 'player'
         && chapter.recruitments.some(({ targetUnitId }) => targetUnitId === unit.id))) return false;

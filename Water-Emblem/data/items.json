@@ -1026,6 +1026,204 @@
         "marth"
       ],
       "_source": "FE12: https://serenesforest.net/light-and-shadow/inventory/swords/ - Marth only, không hỏng, hiệu quả với Manakete, dùng như vật phẩm hồi 10 HP"
+    },
+    {
+      "crit": 0,
+      "effectiveAgainst": [],
+      "hit": 0,
+      "id": "energy_drop",
+      "maxRange": 1,
+      "maxUses": 1,
+      "might": 0,
+      "minRange": 1,
+      "name": "Energy Drop",
+      "nameVi": "Giọt sức mạnh",
+      "price": 2500,
+      "buyable": false,
+      "itemRole": "statBooster",
+      "statBoost": {
+        "str": 2
+      },
+      "sourceGame": "FE12",
+      "type": "consumable",
+      "weight": 0,
+      "_source": "FE12: https://serenesforest.net/light-and-shadow/inventory/items/ - 1 lần dùng, không vượt giới hạn chỉ số"
+    },
+    {
+      "crit": 0,
+      "effectiveAgainst": [],
+      "hit": 0,
+      "id": "spirit_dust",
+      "maxRange": 1,
+      "maxUses": 1,
+      "might": 0,
+      "minRange": 1,
+      "name": "Spirit Dust",
+      "nameVi": "Bụi linh hồn",
+      "price": 2500,
+      "buyable": false,
+      "itemRole": "statBooster",
+      "statBoost": {
+        "mag": 2
+      },
+      "sourceGame": "FE12",
+      "type": "consumable",
+      "weight": 0,
+      "_source": "FE12: https://serenesforest.net/light-and-shadow/inventory/items/ - 1 lần dùng, không vượt giới hạn chỉ số"
+    },
+    {
+      "crit": 0,
+      "effectiveAgainst": [],
+      "hit": 0,
+      "id": "secret_book",
+      "maxRange": 1,
+      "maxUses": 1,
+      "might": 0,
+      "minRange": 1,
+      "name": "Secret Book",
+      "nameVi": "Bí kíp",
+      "price": 2500,
+      "buyable": false,
+      "itemRole": "statBooster",
+      "statBoost": {
+        "skill": 2
+      },
+      "sourceGame": "FE12",
+      "type": "consumable",
+      "weight": 0,
+      "_source": "FE12: https://serenesforest.net/light-and-shadow/inventory/items/ - 1 lần dùng, không vượt giới hạn chỉ số"
+    },
+    {
+      "crit": 0,
+      "effectiveAgainst": [],
+      "hit": 0,
+      "id": "speedwings",
+      "maxRange": 1,
+      "maxUses": 1,
+      "might": 0,
+      "minRange": 1,
+      "name": "Speedwings",
+      "nameVi": "Đôi cánh tốc độ",
+      "price": 2500,
+      "buyable": false,
+      "itemRole": "statBooster",
+      "statBoost": {
+        "spd": 2
+      },
+      "sourceGame": "FE12",
+      "type": "consumable",
+      "weight": 0,
+      "_source": "FE12: https://serenesforest.net/light-and-shadow/inventory/items/ - 1 lần dùng, không vượt giới hạn chỉ số"
+    },
+    {
+      "crit": 0,
+      "effectiveAgainst": [],
+      "hit": 0,
+      "id": "goddess_icon",
+      "maxRange": 1,
+      "maxUses": 1,
+      "might": 0,
+      "minRange": 1,
+      "name": "Goddess Icon",
+      "nameVi": "Tượng nữ thần",
+      "price": 2500,
+      "buyable": false,
+      "itemRole": "statBooster",
+      "statBoost": {
+        "lck": 2
+      },
+      "sourceGame": "FE12",
+      "type": "consumable",
+      "weight": 0,
+      "_source": "FE12: https://serenesforest.net/light-and-shadow/inventory/items/ - 1 lần dùng, không vượt giới hạn chỉ số"
+    },
+    {
+      "crit": 0,
+      "effectiveAgainst": [],
+      "hit": 0,
+      "id": "dracoshield",
+      "maxRange": 1,
+      "maxUses": 1,
+      "might": 0,
+      "minRange": 1,
+      "name": "Dracoshield",
+      "nameVi": "Khiên rồng",
+      "price": 2500,
+      "buyable": false,
+      "itemRole": "statBooster",
+      "statBoost": {
+        "def": 2
+      },
+      "sourceGame": "FE12",
+      "type": "consumable",
+      "weight": 0,
+      "_source": "FE12: https://serenesforest.net/light-and-shadow/inventory/items/ - 1 lần dùng, không vượt giới hạn chỉ số"
+    },
+    {
+      "crit": 0,
+      "effectiveAgainst": [],
+      "hit": 0,
+      "id": "talisman",
+      "maxRange": 1,
+      "maxUses": 1,
+      "might": 0,
+      "minRange": 1,
+      "name": "Talisman",
+      "nameVi": "Bùa hộ mệnh",
+      "price": 2500,
+      "buyable": false,
+      "itemRole": "statBooster",
+      "statBoost": {
+        "res": 2
+      },
+      "sourceGame": "FE12",
+      "type": "consumable",
+      "weight": 0,
+      "_source": "FE12: https://serenesforest.net/light-and-shadow/inventory/items/ - 1 lần dùng, không vượt giới hạn chỉ số"
+    },
+    {
+      "crit": 0,
+      "effectiveAgainst": [],
+      "hit": 0,
+      "id": "seraph_robe",
+      "maxRange": 1,
+      "maxUses": 1,
+      "might": 0,
+      "minRange": 1,
+      "name": "Seraph Robe",
+      "nameVi": "Áo thiên thần",
+      "price": 2500,
+      "buyable": false,
+      "itemRole": "statBooster",
+      "statBoost": {
+        "hp": 7
+      },
+      "sourceGame": "FE12",
+      "type": "consumable",
+      "weight": 0,
+      "_source": "FE12: https://serenesforest.net/light-and-shadow/inventory/items/ - 1 lần dùng, không vượt giới hạn chỉ số"
+    },
+    {
+      "crit": 0,
+      "effectiveAgainst": [],
+      "hit": 0,
+      "id": "boots",
+      "maxRange": 1,
+      "maxUses": 1,
+      "might": 0,
+      "minRange": 1,
+      "name": "Boots",
+      "nameVi": "Đôi ủng",
+      "price": 2500,
+      "buyable": false,
+      "itemRole": "statBooster",
+      "statBoost": {
+        "mov": 2
+      },
+      "sourceGame": "FE12",
+      "type": "consumable",
+      "weight": 0,
+      "_source": "FE12: https://serenesforest.net/light-and-shadow/inventory/items/ - 1 lần dùng, không vượt giới hạn chỉ số"
     }
   ],
   "version": "1.0.0"

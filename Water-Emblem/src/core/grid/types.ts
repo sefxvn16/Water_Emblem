@@ -41,6 +41,8 @@ export interface GridUnit {
   classId?: string;
   mountedClassId?: string;
   mov: number;
+  /** Mov added by Boots (FE12, PLAN 243); kept through class changes. */
+  movBonus?: number;
   moveType: MoveType;
   readonly weaponRanks?: Readonly<Record<string, WeaponRank>>;
   /** WEx progress toward the next rank per weapon type (PLAN item 90). */

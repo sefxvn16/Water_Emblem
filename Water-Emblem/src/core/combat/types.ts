@@ -19,7 +19,9 @@ export interface ItemDefinition {
   readonly healMagDivisor?: number;
   readonly healAmount?: number;
   /** Item role declared in data/items.json (PLAN item 134): healing consumable, door key, or the lord's chest key. */
-  readonly itemRole?: 'healing' | 'masterKey' | 'lordChestKey' | 'heldStatBonus';
+  readonly itemRole?: 'healing' | 'masterKey' | 'lordChestKey' | 'heldStatBonus' | 'statBooster';
+  /** FE12 permanent stat booster (PLAN 243): stats added once when used. */
+  readonly statBoost?: Partial<Record<'hp' | 'str' | 'mag' | 'skill' | 'spd' | 'lck' | 'def' | 'res' | 'mov', number>>;
   /** FE12 Star Shards / Starsphere: stat bonus while carried, not capped (PLAN 224). */
   /** FE12 Dragonstone: stats added while the stone is equipped, in battle only. */
   readonly stoneBonus?: Partial<Record<'str' | 'mag' | 'skill' | 'spd' | 'lck' | 'def' | 'res', number>>;

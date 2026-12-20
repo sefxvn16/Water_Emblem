@@ -6,7 +6,8 @@ import { executeCombat } from '../combat/calculator';
 import { resolveCombatConsequences, type CombatSoundCue } from '../combat/combatResolution';
 import { bossStartEvent, type DialogueTable, type GameEvent, type VillageState } from '../chapter/events';
 import { evaluateChapterOutcome, type ChapterObjective, type ChapterOutcome } from '../chapter/types';
-import { changeMountedState, getClassDefinition, promoteWithMasterSeal, useVulnerary } from '../class/classRules';
+import { changeMountedState, getClassDefinition, getSelfHealItems, promoteWithMasterSeal, useVulnerary } from '../class/classRules';
+import { getUsableBoosters, isStatBooster, useStatBooster } from '../progression/statBoosters';
 
 /**
  * Player actions as pure functions (PLAN item 55). Each one takes the board
@@ -104,10 +105,16 @@ export interface UnitChangeResult {
   readonly log: string;
 }
 
-/** Uses a healing item (vulnerary). Null when it cannot be used (full HP, none in the bag, not a healing item). */
+/** Uses a healing item or a stat booster on the unit itself. Null when it cannot be used. */
 export function useHealingItem(units: readonly ExtendedUnitState[], unitId: string, item: ItemDefinition): UnitChangeResult | null {
   const entry = units.find((u) => u.unit.id === unitId);
   if (!entry) return null;
+  if (isStatBooster(item)) {
+    const boosted = useStatBooster(entry, item);
+    if (!boosted) return null;
+    const gains = Object.entries(item.statBoost ?? {}).map(([key, amount]) => `${key === 'hp' ? 'Max HP' : key === 'skill' ? 'Skl' : key.charAt(0).toUpperCase() + key.slice(1)} +${amount}`);
+    return { units: replaceEntry(units, boosted), changed: boosted, log: `${boosted.unit.name} used ${item.name}: ${gains.join(', ')}` };
+  }
   const changed = useVulnerary(entry, item);
   if (!changed) return null;
   return {
@@ -115,6 +122,11 @@ export function useHealingItem(units: readonly ExtendedUnitState[], unitId: stri
     changed,
     log: `${changed.unit.name} used ${item.name}: HP ${changed.stats.hp}/${changed.stats.maxHp}`,
   };
+}
+
+/** Items the unit can use on itself now: healing items, then FE12 stat boosters (PLAN 242, 243). */
+export function getSelfUseItems(entry: ExtendedUnitState, itemById: ReadonlyMap<string, ItemDefinition>): ItemDefinition[] {
+  return [...getSelfHealItems(entry, itemById), ...getUsableBoosters(entry, itemById)];
 }
 
 /** Promotion to the chosen class, using up a Master Seal (PLAN item 224). */

@@ -2,7 +2,8 @@ import type React from 'react';
 import { getAttackWeapons, getUsableWeapons } from '../core/combat/equip';
 import { Grid2D } from '../renderer/Grid2D';
 import { canOpenChest, canOpenDoor } from '../core/chapter/events';
-import { getClassDefinition, getSelfHealItems, hasMasterSeal, PROMOTION_LEVEL } from '../core/class/classRules';
+import { getClassDefinition, hasMasterSeal, PROMOTION_LEVEL } from '../core/class/classRules';
+import { getSelfUseItems } from '../core/turn/playerActions';
 import { BattleSettingsMenu, HUD_RADIUS, HUD_SIZE } from '../ui/BattleSettingsMenu';
 import { CompactForecastWindow } from '../ui/CompactForecastWindow';
 import { PhaseBanner } from '../ui/PhaseBanner';
@@ -172,9 +173,9 @@ export function BattleScreen({ g }: { readonly g: Game }) {
             && pendingMovePos.x === chapterObjective.seizeTargetTile?.x
             && pendingMovePos.y === chapterObjective.seizeTargetTile?.y,
           talkTargetName: talkTarget?.unit.name ?? null,
-          canUseVulnerary: Boolean(selectedExtUnit && getSelfHealItems(selectedExtUnit, ITEM_BY_ID).length > 0),
+          canUseVulnerary: Boolean(selectedExtUnit && getSelfUseItems(selectedExtUnit, ITEM_BY_ID).length > 0),
           healItems: selectedExtUnit
-            ? getSelfHealItems(selectedExtUnit, ITEM_BY_ID).map((item) => ({ itemId: item.id, name: item.name })) : [],
+            ? getSelfUseItems(selectedExtUnit, ITEM_BY_ID).map((item) => ({ itemId: item.id, name: item.name })) : [],
           promotions: selectedExtUnit && selectedExtUnit.level >= PROMOTION_LEVEL && hasMasterSeal(selectedExtUnit)
             ? (getClassDefinition(selectedExtUnit.unit.classId)?.promotions ?? []).map((id) => ({ id, name: getClassDefinition(id)?.name ?? id })) : [],
           villageName: currentVillageAtPendingPos?.name ?? null,

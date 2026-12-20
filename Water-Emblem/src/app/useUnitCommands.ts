@@ -3,7 +3,6 @@ import { defaultTerrainRegistry } from '../core/grid/terrain';
 import { calculateMovementRange } from '../core/grid/pathfinding';
 import { type ItemDefinition } from '../core/combat/types';
 import { equipWeapon } from '../core/combat/equip';
-import { getSelfHealItems } from '../core/class/classRules';
 import { defaultRNG } from '../core/combat/rng';
 import { openChest, openDoor, recruit, seize, visitVillage } from '../core/chapter/events';
 import { eventLogLines, villageRewardText } from '../ui/eventLog';
@@ -11,7 +10,7 @@ import { evaluateChapterOutcome } from '../core/chapter/types';
 import { soundManager } from '../audio/soundManager';
 import { imitateUnit, transformUnit } from '../core/combat/transform';
 import { buildCombatPopup } from '../ui/combatPopupData';
-import { promotePlayerUnit, resolvePlayerAttack, toggleMounted, useHealingItem } from '../core/turn/playerActions';
+import { getSelfUseItems, promotePlayerUnit, resolvePlayerAttack, toggleMounted, useHealingItem } from '../core/turn/playerActions';
 import { ITEM_BY_ID } from './constants';
 import type { GameStateApi, ChapterLoadingApi, BoardDerivedApi, ActionCoreApi, TileInputApi } from './types';
 
@@ -130,7 +129,7 @@ export function useUnitCommands(g: GameStateApi & ChapterLoadingApi & BoardDeriv
     if (!selectedExtUnit || !pendingMovePos) return;
     executeWithMove((units, actor) => {
       // PLAN 242: the item comes from the unit's inventory, not a fixed id.
-      const options = getSelfHealItems(actor, ITEM_BY_ID);
+      const options = getSelfUseItems(actor, ITEM_BY_ID);
       const item = options.find(({ id }) => id === itemId) ?? options[0];
       if (!item) return;
       const used = useHealingItem(units, actor.unit.id, item);

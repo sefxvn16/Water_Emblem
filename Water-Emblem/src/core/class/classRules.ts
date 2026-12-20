@@ -126,7 +126,7 @@ export function reclassUnit(entry: ExtendedUnitState, targetClassId: string): Ex
       classId: targetClass.id,
       mountedClassId: undefined,
       moveType: targetClass.moveType,
-      mov: targetClass.baseMov,
+      mov: targetClass.baseMov + (entry.unit.movBonus ?? 0),
     },
   };
 }
@@ -190,7 +190,7 @@ export function changeMountedState(entry: ExtendedUnitState, mounted: boolean): 
         classId: destination.id,
         mountedClassId: unit.classId,
         moveType: destination.moveType,
-        mov: destination.baseMov,
+        mov: destination.baseMov + (unit.movBonus ?? 0),
       },
     };
   }
@@ -204,7 +204,7 @@ export function changeMountedState(entry: ExtendedUnitState, mounted: boolean): 
         classId: destination.id,
         mountedClassId: undefined,
         moveType: destination.moveType,
-        mov: destination.baseMov,
+        mov: destination.baseMov + (unit.movBonus ?? 0),
       },
     };
   }
@@ -240,7 +240,7 @@ export function promoteUnit(
       classId: targetClass.id,
       mountedClassId: undefined,
       moveType: targetClass.moveType,
-      mov: targetClass.baseMov,
+      mov: targetClass.baseMov + (unit.movBonus ?? 0),
     },
     stats: nextStats,
   };

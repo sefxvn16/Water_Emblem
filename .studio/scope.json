@@ -1,21 +1,22 @@
 {
-  "task_id": "242-falchion-heal",
+  "task_id": "243-stat-boosters",
   "plan_items": [
-    242
+    243
   ],
   "declared_by": "Claude",
-  "declared_at": "2026-12-19",
+  "declared_at": "2026-12-20",
   "allow": [
     ".studio/scope.json",
     "PLAN.md",
     "Water-Emblem/data/items.json",
     "Water-Emblem/src/core/combat/types.ts",
+    "Water-Emblem/src/core/grid/types.ts",
     "Water-Emblem/src/core/class/classRules.ts",
-    "Water-Emblem/src/ui/ActionMenuWindow.tsx",
+    "Water-Emblem/src/core/progression/statBoosters.ts",
+    "Water-Emblem/src/core/turn/playerActions.ts",
+    "Water-Emblem/src/storage/saveLoad.ts",
     "Water-Emblem/src/app/BattleScreen.tsx",
     "Water-Emblem/src/app/useUnitCommands.ts",
-    "Water-Emblem/tests/core/falchionHeal.test.ts",
-    "Water-Emblem/src/core/combat/equip.ts",
-    "Water-Emblem/src/core/combat/durability.ts"
+    "Water-Emblem/tests/core/statBoosters.test.ts"
   ]
 }
