@@ -95,6 +95,8 @@ export function useGameState() {
   const [staffTargeting, setStaffTargeting] = useState<{ staffId: string } | null>(null);
   // PLAN item 156: Warp picks the ally first, then the destination tile.
   const [warpTargeting, setWarpTargeting] = useState<{ staffId: string; targetId: string } | null>(null);
+  // PLAN 244: Hammerne picks the ally, then which of its items to repair.
+  const [repairTargeting, setRepairTargeting] = useState<{ staffId: string; targetId: string } | null>(null);
   // PLAN item 159: Canto offer removed (owner playtest 2026-11-20) — after
   // an action the unit's turn ends immediately, FE3-style.
   // PLAN item 115: playthrough difficulty (enemy stat bonuses).
@@ -123,15 +125,15 @@ export function useGameState() {
   // Esc leaves the Attack target-lock / weapon picker / staff lock and
   // returns to the action menu.
   useEffect(() => {
-    if (!attackTargeting && !weaponPickerOpen && !staffTargeting && !warpTargeting && !tradeTargeting) return;
+    if (!attackTargeting && !weaponPickerOpen && !staffTargeting && !warpTargeting && !repairTargeting && !tradeTargeting) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setAttackTargeting(false); setWeaponPickerOpen(false); setStaffTargeting(null); setWarpTargeting(null); setTradeTargeting(false); setSelectedTarget(null);
+        setAttackTargeting(false); setWeaponPickerOpen(false); setStaffTargeting(null); setWarpTargeting(null); setRepairTargeting(null); setTradeTargeting(false); setSelectedTarget(null);
       }
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [attackTargeting, weaponPickerOpen, staffTargeting, warpTargeting, tradeTargeting]);
+  }, [attackTargeting, weaponPickerOpen, staffTargeting, warpTargeting, repairTargeting, tradeTargeting]);
   const [combatLog, setCombatLog] = useState<string[]>([]);
   const [popupQueue, setPopupQueueState] = useState<readonly CombatPopupData[]>([]);
   // PLAN item 241: the queue controller updates synchronously and mirrors
@@ -196,7 +198,7 @@ export function useGameState() {
     selectedEnemyPos, setSelectedEnemyPos, convoy, setConvoy, storageOpen, setStorageOpen, shopOpen,
     setShopOpen, arenaOpen, setArenaOpen, arenaTier, setArenaTier, arenaOpponent, setArenaOpponent,
     arenaOutcome, setArenaOutcome, prepConvoyUnitId, setPrepConvoyUnitId, prepTrade, setPrepTrade,
-    staffTargeting, setStaffTargeting, warpTargeting, setWarpTargeting, difficulty, setDifficulty,
+    staffTargeting, setStaffTargeting, warpTargeting, setWarpTargeting, repairTargeting, setRepairTargeting, difficulty, setDifficulty,
     autoEndTurn, setAutoEndTurnState, showDangerArea, setShowDangerArea, combatLog, setCombatLog, popupQueue, setPopupQueue,
     waitForBattleAnimation, popupIdRef, isProcessingAI, setIsProcessingAI, gold, setGold, villageStates,
     setVillageStates, chestStates, setChestStates, doorStates, setDoorStates, spawnedReinforcements,

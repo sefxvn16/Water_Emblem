@@ -1,7 +1,7 @@
 {
-  "task_id": "243-stat-boosters",
+  "task_id": "244-hammerne",
   "plan_items": [
-    243
+    244
   ],
   "declared_by": "Claude",
   "declared_at": "2026-12-20",
@@ -10,13 +10,13 @@
     "PLAN.md",
     "Water-Emblem/data/items.json",
     "Water-Emblem/src/core/combat/types.ts",
-    "Water-Emblem/src/core/grid/types.ts",
-    "Water-Emblem/src/core/class/classRules.ts",
-    "Water-Emblem/src/core/progression/statBoosters.ts",
-    "Water-Emblem/src/core/turn/playerActions.ts",
-    "Water-Emblem/src/storage/saveLoad.ts",
-    "Water-Emblem/src/app/BattleScreen.tsx",
+    "Water-Emblem/src/core/combat/staff.ts",
+    "Water-Emblem/src/core/combat/equip.ts",
+    "Water-Emblem/src/ui/WeaponPickerWindow.tsx",
+    "Water-Emblem/src/app/useGameState.ts",
+    "Water-Emblem/src/app/useTileInput.ts",
     "Water-Emblem/src/app/useUnitCommands.ts",
-    "Water-Emblem/tests/core/statBoosters.test.ts"
+    "Water-Emblem/src/app/BattleScreen.tsx",
+    "Water-Emblem/tests/core/hammerne.test.ts"
   ]
 }

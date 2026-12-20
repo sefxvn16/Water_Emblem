@@ -3,6 +3,7 @@ import { defaultTerrainRegistry } from '../core/grid/terrain';
 import { calculateMovementRange } from '../core/grid/pathfinding';
 import { type ItemDefinition } from '../core/combat/types';
 import { equipWeapon } from '../core/combat/equip';
+import { applyRepairUse } from '../core/combat/staff';
 import { defaultRNG } from '../core/combat/rng';
 import { openChest, openDoor, recruit, seize, visitVillage } from '../core/chapter/events';
 import { eventLogLines, villageRewardText } from '../ui/eventLog';
@@ -25,6 +26,7 @@ export function useUnitCommands(g: GameStateApi & ChapterLoadingApi & BoardDeriv
     setAttackTargeting, setChapterOutcome, setCombatForecast, setCombatLog, setExtendedUnits,
     setGold, setPopupQueue, setSelectedTarget, setStaffTargeting, setVillageStates,
     setWeaponPickerOpen, syncState, talkTarget, turnManager, turnState, villageStates,
+    repairTargeting, setRepairTargeting,
   } = g;
 
   // Xác nhận Tấn công
@@ -139,6 +141,21 @@ export function useUnitCommands(g: GameStateApi & ChapterLoadingApi & BoardDeriv
       endUnitTurn();
       setExtendedUnits(used.units);
       setCombatLog((prev) => [used.log, ...prev].slice(0, 20));
+      syncState();
+    });
+  };
+  const handleRepairPick = (pickId: string) => {
+    const pick = repairTargeting;
+    if (!pick || !selectedExtUnit || !pendingMovePos) return;
+    setRepairTargeting(null);
+    executeWithMove((units, actor) => {
+      const result = applyRepairUse(units, actor.unit.id, pick.targetId, pick.staffId, Number(pickId), ITEM_BY_ID, defaultRNG);
+      if (!result) return;
+      soundManager.playSfx('heal');
+      turnManager.replaceUnits(result.units.map(({ unit }) => unit));
+      endUnitTurn();
+      setExtendedUnits(result.units);
+      setCombatLog((prev) => [...result.messages, ...prev].slice(0, 20));
       syncState();
     });
   };
@@ -311,7 +328,7 @@ export function useUnitCommands(g: GameStateApi & ChapterLoadingApi & BoardDeriv
   };
 
   return {
-    handleConfirmAttack, handleConfirmWait, handleOpenChest, handleOpenDoor, handleUseVulnerary,
+    handleConfirmAttack, handleConfirmWait, handleOpenChest, handleOpenDoor, handleUseVulnerary, handleRepairPick,
     handlePromote, handleToggleMounted, handleSeize, handleEscape, handleTransform, handleDance,
     handleImitate, handleTalk, handleVisitVillage, handleAttack, handlePickWeapon, handleEquip,
     handleStaff,

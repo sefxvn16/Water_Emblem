@@ -16,6 +16,8 @@ export interface UsableWeapon {
   definition: ItemDefinition;
   uses: number;
   equipped: boolean;
+  /** Picker row id when one item id appears twice (Hammerne repair list, PLAN 244). */
+  pickId?: string;
 }
 
 export function getUsableWeapons(

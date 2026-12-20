@@ -96,15 +96,16 @@ export const WeaponPickerWindow: React.FC<WeaponPickerWindowProps> = (props) => 
         Choose weapon
       </div>
       {props.weapons.map((weapon) => {
-        const isHovered = hoveredId === weapon.itemId;
+        const pickId = weapon.pickId ?? weapon.itemId;
+        const isHovered = hoveredId === pickId;
         const icon = getItemIcon(weapon.itemId, weapon.definition.type);
         return (
           <button
-            key={weapon.itemId}
-            data-testid={`weapon-pick-${weapon.itemId}`}
-            onMouseEnter={() => setHoveredId(weapon.itemId)}
+            key={pickId}
+            data-testid={`weapon-pick-${pickId}`}
+            onMouseEnter={() => setHoveredId(pickId)}
             onMouseLeave={() => setHoveredId(null)}
-            onClick={() => props.onPick(weapon.itemId)}
+            onClick={() => props.onPick(pickId)}
             style={{
               display: 'flex',
               alignItems: 'center',

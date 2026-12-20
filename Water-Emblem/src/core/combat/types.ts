@@ -47,6 +47,8 @@ export interface ItemDefinition {
   /** Warp staff (PLAN item 156, FE11/FE12): sends an adjacent ally to any
    * traversable visible tile. */
   readonly warp?: boolean;
+  /** FE12 Hammerne (PLAN 244): fully repairs one weapon or staff of an adjacent ally. */
+  readonly repair?: boolean;
 }
 
 export interface UnitCombatStats {

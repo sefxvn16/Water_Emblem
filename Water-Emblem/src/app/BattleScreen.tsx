@@ -12,7 +12,7 @@ import { WeaponPickerWindow } from '../ui/WeaponPickerWindow';
 import { ForecastWeaponRow } from '../ui/ForecastWeaponRow';
 import { canTransform, TRANSFORM_MODE } from '../core/combat/transform';
 import { setSkipPlayback } from '../renderer/movementAnimation';
-import { getStaffTargets, getUsableStaves, isHealStaff, isWarpStaff } from '../core/combat/staff';
+import { getRepairableItems, getStaffTargets, getUsableStaves, isHealStaff, isRepairStaff, isWarpStaff } from '../core/combat/staff';
 import { ITEM_BY_ID, HUD_CLEAR } from './constants';
 import type { Game } from './types';
 
@@ -41,7 +41,10 @@ export function BattleScreen({ g }: { readonly g: Game }) {
     setWeaponPickerOpen, shopChangedRef, shopOpen, showPreparation, showStoryIntro, staffTargeting,
     storageChangedRef, storageOpen, talkTarget, tradePartners, tradeState, tradeTargeting,
     turnState, usableWeaponsForTarget, volume, warpTargeting, weaponPickerOpen,
+    repairTargeting, setRepairTargeting, handleRepairPick,
   } = g;
+  const repairTarget = repairTargeting
+    ? extendedUnits.find((entry) => entry.unit.id === repairTargeting.targetId) ?? null : null;
 
   const mountLabel = selectedExtUnit && !pendingMovePos && !combatForecast && !activeMovingUnit
     && (selectedExtUnit.unit.mountedClassId || getClassDefinition(selectedExtUnit.unit.classId)?.mountKind)
@@ -167,7 +170,7 @@ export function BattleScreen({ g }: { readonly g: Game }) {
       <ActionMenuWindow
         anchorTile={pendingMovePos ?? selectedExtUnit?.unit.position ?? null}
         mountLabel={null}
-        actions={pendingMovePos && moveCommitted && !combatForecast && !attackTargeting && !tradeTargeting && !activeMovingUnit && !weaponPickerOpen && !tradeState && !storageOpen && !shopOpen && !arenaOpen && !staffTargeting && !warpTargeting ? {
+        actions={pendingMovePos && moveCommitted && !combatForecast && !attackTargeting && !tradeTargeting && !activeMovingUnit && !weaponPickerOpen && !tradeState && !storageOpen && !shopOpen && !arenaOpen && !staffTargeting && !warpTargeting && !repairTargeting ? {
           unitName: selectedExtUnit?.unit.name,
           canSeize: chapterObjective.type === 'seize' && selectedExtUnit?.unit.id === currentChapter.lordUnitId
             && pendingMovePos.x === chapterObjective.seizeTargetTile?.x
@@ -200,7 +203,7 @@ export function BattleScreen({ g }: { readonly g: Game }) {
           imitateTargetName: imitateTarget?.unit.name ?? null,
           staffOptions: selectedExtUnit
             ? getUsableStaves(selectedExtUnit, ITEM_BY_ID)
-              .filter((staff) => (isHealStaff(staff) || isWarpStaff(staff))
+              .filter((staff) => (isHealStaff(staff) || isWarpStaff(staff) || isRepairStaff(staff))
                 && getStaffTargets(extendedUnits, selectedExtUnit, staff, pendingMovePos).length > 0)
               .map((staff) => ({ itemId: staff.id, name: staff.name }))
             : [],
@@ -234,6 +237,17 @@ export function BattleScreen({ g }: { readonly g: Game }) {
         onCancelMove={handleCancelMove}
       />
 
+      {repairTarget && pendingMovePos && (
+        <WeaponPickerWindow
+          anchorTile={repairTarget.unit.position}
+          unit={repairTarget.unit}
+          weapons={getRepairableItems(repairTarget, ITEM_BY_ID).map(({ index, definition, uses }) => ({
+            itemId: definition.id, definition, uses, equipped: false, pickId: String(index),
+          }))}
+          onPick={handleRepairPick}
+          onCancel={() => setRepairTargeting(null)}
+        />
+      )}
       {weaponPickerOpen && selectedExtUnit && pendingMovePos && (
         <WeaponPickerWindow
           anchorTile={pendingMovePos}

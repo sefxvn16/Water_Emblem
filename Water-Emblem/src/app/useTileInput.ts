@@ -3,7 +3,7 @@ import { calculateMovementRange } from '../core/grid/pathfinding';
 import { defaultRNG } from '../core/combat/rng';
 import { runMovementAnimation } from '../renderer/movementAnimation';
 import { soundManager } from '../audio/soundManager';
-import { applyStaffUse, applyWarpUse, isWarpStaff } from '../core/combat/staff';
+import { applyStaffUse, applyWarpUse, isRepairStaff, isWarpStaff } from '../core/combat/staff';
 import { adoptTurnUnits } from '../core/turn/playerActions';
 import { ITEM_BY_ID } from './constants';
 import type { GameStateApi, ChapterLoadingApi, BoardDerivedApi, ActionCoreApi } from './types';
@@ -17,7 +17,7 @@ export function useTileInput(g: GameStateApi & ChapterLoadingApi & BoardDerivedA
     selectAttackTarget, selectedExtUnit, setActiveMovingUnit, setAttackTargeting, setCombatForecast,
     setCombatLog, setExtendedUnits, setHoveredTile, setHoveredUnitSummary, setMoveCommitted,
     setMoveOrigin, setPendingMovePos, setPinnedUnitId, setPlannedPath, setSelectedEnemyPos,
-    setSelectedTarget, setStaffTargeting, setTradeState, setTradeTargeting, setWarpTargeting,
+    setRepairTargeting, setSelectedTarget, setStaffTargeting, setTradeState, setTradeTargeting, setWarpTargeting,
     setWeaponPickerOpen, shopOpen, staffTargeting, staffTargets, storageOpen, summaryGraceTimerRef,
     syncState, tradeChangedRef, tradePartners, tradeState, tradeTargeting, turnManager, turnState,
     warpDestinationKeys, warpTargeting,
@@ -102,6 +102,11 @@ export function useTileInput(g: GameStateApi & ChapterLoadingApi & BoardDerivedA
         const staff = ITEM_BY_ID.get(staffId);
         if (staff && isWarpStaff(staff)) {
           setWarpTargeting({ staffId, targetId });
+          return;
+        }
+        // PLAN 244: Hammerne asks which of the ally's items to repair.
+        if (staff && isRepairStaff(staff)) {
+          setRepairTargeting({ staffId, targetId });
           return;
         }
         executeWithMove((units, actor) => {
