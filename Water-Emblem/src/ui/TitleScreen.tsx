@@ -15,6 +15,9 @@ interface TitleScreenProps {
   /** Difficulty for a new game (PLAN item 115). */
   difficulty: Difficulty;
   onDifficultyChange: (difficulty: Difficulty) => void;
+  /** FE12 Classic/Casual for a new game (PLAN 245). */
+  casualMode?: boolean;
+  onCasualModeChange?: (casual: boolean) => void;
 }
 
 export const TitleScreen: React.FC<TitleScreenProps> = ({
@@ -26,6 +29,8 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   onToggleMute,
   difficulty,
   onDifficultyChange,
+  casualMode = false,
+  onCasualModeChange,
 }) => {
   // PLAN 228: on a landscape phone the title sits left and the menu right, and the
   // screen scrolls if it is still taller than the window.
@@ -153,6 +158,32 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
           </button>
         ))}
       </div>
+      {onCasualModeChange && (
+        <div style={{ display: 'flex', gap: '8px', alignItems: 'center', justifyContent: 'center' }}>
+          <span style={{ fontSize: '13px', color: '#94a3b8', letterSpacing: '1px' }}>MODE</span>
+          {([['Classic', false], ['Casual', true]] as const).map(([label, casual]) => (
+            <button
+              key={label}
+              type="button"
+              aria-pressed={casualMode === casual}
+              onClick={() => { soundManager.playSfx('cursor'); onCasualModeChange(casual); }}
+              style={{
+                padding: '6px 14px',
+                minHeight: short ? '44px' : undefined,
+                borderRadius: '16px',
+                border: `1px solid ${casualMode === casual ? '#facc15' : 'rgba(255,255,255,0.2)'}`,
+                backgroundColor: casualMode === casual ? 'rgba(250,204,21,0.18)' : 'rgba(255,255,255,0.05)',
+                color: casualMode === casual ? '#facc15' : '#cbd5e1',
+                fontSize: '13px',
+                fontWeight: casualMode === casual ? 'bold' : 'normal',
+                cursor: 'pointer',
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
       <button onClick={() => { soundManager.playSfx('accept'); onStartNewGame(); }} style={menuButton('primary')}>
         <span>⚔️</span>
         <span>START NEW GAME</span>

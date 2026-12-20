@@ -101,6 +101,8 @@ export function useGameState() {
   // an action the unit's turn ends immediately, FE3-style.
   // PLAN item 115: playthrough difficulty (enemy stat bonuses).
   const [difficulty, setDifficulty] = useState<Difficulty>('normal');
+  // PLAN 245: FE12 Casual mode (fallen units return next chapter); false = Classic.
+  const [casualMode, setCasualMode] = useState(false);
   // PLAN item 138: Auto End Turn toggle, persisted locally; default off
   // (the player presses End Turn manually). PLAN item 162: the
   // Normal/Fast/Off animation-speed buttons were removed from Settings
@@ -198,7 +200,7 @@ export function useGameState() {
     selectedEnemyPos, setSelectedEnemyPos, convoy, setConvoy, storageOpen, setStorageOpen, shopOpen,
     setShopOpen, arenaOpen, setArenaOpen, arenaTier, setArenaTier, arenaOpponent, setArenaOpponent,
     arenaOutcome, setArenaOutcome, prepConvoyUnitId, setPrepConvoyUnitId, prepTrade, setPrepTrade,
-    staffTargeting, setStaffTargeting, warpTargeting, setWarpTargeting, repairTargeting, setRepairTargeting, difficulty, setDifficulty,
+    staffTargeting, setStaffTargeting, warpTargeting, setWarpTargeting, repairTargeting, setRepairTargeting, difficulty, setDifficulty, casualMode, setCasualMode,
     autoEndTurn, setAutoEndTurnState, showDangerArea, setShowDangerArea, combatLog, setCombatLog, popupQueue, setPopupQueue,
     waitForBattleAnimation, popupIdRef, isProcessingAI, setIsProcessingAI, gold, setGold, villageStates,
     setVillageStates, chestStates, setChestStates, doorStates, setDoorStates, spawnedReinforcements,

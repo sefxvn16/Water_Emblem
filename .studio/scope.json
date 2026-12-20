@@ -1,22 +1,20 @@
 {
-  "task_id": "244-hammerne",
+  "task_id": "245-casual-mode",
   "plan_items": [
-    244
+    245
   ],
   "declared_by": "Claude",
   "declared_at": "2026-12-20",
   "allow": [
     ".studio/scope.json",
     "PLAN.md",
-    "Water-Emblem/data/items.json",
-    "Water-Emblem/src/core/combat/types.ts",
-    "Water-Emblem/src/core/combat/staff.ts",
-    "Water-Emblem/src/core/combat/equip.ts",
-    "Water-Emblem/src/ui/WeaponPickerWindow.tsx",
+    "Water-Emblem/src/core/chapter/transition.ts",
     "Water-Emblem/src/app/useGameState.ts",
-    "Water-Emblem/src/app/useTileInput.ts",
-    "Water-Emblem/src/app/useUnitCommands.ts",
-    "Water-Emblem/src/app/BattleScreen.tsx",
-    "Water-Emblem/tests/core/hammerne.test.ts"
+    "Water-Emblem/src/app/useChapterLoading.ts",
+    "Water-Emblem/src/app/useBattleFlow.ts",
+    "Water-Emblem/src/app/StoryScreens.tsx",
+    "Water-Emblem/src/storage/saveLoad.ts",
+    "Water-Emblem/src/ui/TitleScreen.tsx",
+    "Water-Emblem/tests/core/casualMode.test.ts"
   ]
 }

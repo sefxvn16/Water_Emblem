@@ -13,7 +13,7 @@ import { UI_TEXTS } from '../content/uiTexts';
 export function StoryScreens({ g }: { readonly g: Game }) {
   const {
     activeScreen, activeVillageDialogue, applyLoadedSnapshot, chapterObjective, chapterOutcome,
-    currentChapter, currentChapterId, currentDialogues, difficulty, extendedUnits, handleLoad,
+    currentChapter, currentChapterId, currentDialogues, difficulty, casualMode, setCasualMode, extendedUnits, handleLoad,
     handlePrepReclass, handleRestartChapter, handleSave, handleSaveStageClear, handleToggleMute, isMuted, loadChapter,
     lordName, reclassAvailable, reserveUnits, saveSlotsMode, setActiveScreen,
     setActiveVillageDialogue, setDifficulty, setPrepConvoyUnitId, setPrepTrade, setSaveSlotsMode,
@@ -149,6 +149,8 @@ export function StoryScreens({ g }: { readonly g: Game }) {
           onToggleMute={handleToggleMute}
           difficulty={difficulty}
           onDifficultyChange={setDifficulty}
+          casualMode={casualMode}
+          onCasualModeChange={setCasualMode}
         />
       )}
 

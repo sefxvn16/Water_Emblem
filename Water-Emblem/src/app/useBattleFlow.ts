@@ -23,7 +23,7 @@ export function useBattleFlow(g: GameStateApi & ChapterLoadingApi & BoardDerived
   const {
     activeMovingUnit, attackTargeting, chapterObjective, chapterOutcome, chestStates,
     combatForecast, combatLog, convoy, currentChapter, currentChapterId, currentDialogues,
-    difficulty, doorStates, extendedUnits, gold, handleCancelMove, isProcessingAI, loadChapter,
+    difficulty, casualMode, setCasualMode, doorStates, extendedUnits, gold, handleCancelMove, isProcessingAI, loadChapter,
     mapData, moveCommitted, openedDoorKeys, pendingMovePos, popupIdRef, popupQueue,
     queueOverflows, reserveUnits, setActiveMovingUnit, setActiveVillageDialogue, setChapterOutcome,
     setChestStates, setCombatForecast, setCombatLog, setConvoy, setCurrentChapterId, setDifficulty,
@@ -194,6 +194,7 @@ export function useBattleFlow(g: GameStateApi & ChapterLoadingApi & BoardDerived
     setDoorStates(data.doorStates ?? {});
     setSpawnedReinforcements(data.spawnedReinforcements ?? []);
     setDifficulty(data.difficulty ?? 'normal');
+    setCasualMode(data.casualMode === true);
     setMoveCommitted(false);
     setMoveOrigin(null);
     setActiveVillageDialogue(null);
@@ -220,6 +221,7 @@ export function useBattleFlow(g: GameStateApi & ChapterLoadingApi & BoardDerived
     doorStates,
     spawnedReinforcements,
     difficulty,
+    casualMode,
   });
   const handleSave = async (slotId: string = 'slot1') => {
     if (pendingMovePos || combatForecast || isProcessingAI || turnState.activePhase !== 'player_phase') {

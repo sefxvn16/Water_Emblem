@@ -25,12 +25,19 @@ export function placeDeployedUnits(
   });
 }
 
+/**
+ * FE12 Casual mode (PLAN 245, https://fireemblemwiki.org/wiki/Classic): fallen
+ * units "merely retreat, and return in the next chapter as if nothing ever
+ * happened". Classic (default) keeps them dead. Losing the lord is still a
+ * game over in both modes (chapter outcome rules, unchanged).
+ */
 export function carryUnitsToChapter(
   currentUnits: readonly ExtendedUnitState[],
   nextChapter: ChapterData,
   participatingIds: ReadonlySet<string> = new Set(currentUnits
     .filter(({ unit }) => unit.faction === 'player' && !unit.isDead)
     .map(({ unit }) => unit.id)),
+  casual = false,
 ): ExtendedUnitState[] {
   const currentPlayers = new Map(currentUnits
     .filter(({ unit }) => unit.faction === 'player')
@@ -42,13 +49,16 @@ export function carryUnitsToChapter(
     if (!nextChapter.carryoverUnitIds.includes(next.unit.id)) return [next];
     const previous = currentPlayers.get(next.unit.id);
     if (!previous) return [];
+    const returns = casual && previous.unit.isDead === true;
+    const carried = structuredClone(previous);
     return [{
-      ...structuredClone(previous),
+      ...carried,
+      ...(returns ? { stats: { ...carried.stats, hp: carried.stats.maxHp } } : {}),
       unit: {
         ...previous.unit,
         position: next.unit.position,
         supportPoints: advanceSupportPoints(previous.unit, participatingIds),
-        isDead: previous.unit.isDead,
+        isDead: returns ? false : previous.unit.isDead,
         hasActed: false,
       },
     }];

@@ -10,7 +10,7 @@ import type { GameStateApi } from './types';
 // PLAN item 57: part of the battle screen state and handlers, moved out of App.tsx unchanged.
 export function useChapterLoading(g: GameStateApi) {
   const {
-    activeScreen, chapterOutcome, currentChapter, currentChapterId, difficulty, extendedUnits,
+    activeScreen, chapterOutcome, currentChapter, currentChapterId, difficulty, casualMode, extendedUnits,
     reserveUnits, setActiveVillageDialogue, setChapterOutcome, setChestStates, setCombatForecast,
     setCombatLog, setConvoy, setCurrentChapterId, setDoorStates, setExtendedUnits, setGold,
     setHoveredUnitSummary, setMoveCommitted, setMoveOrigin, setPendingMovePos, setPinnedUnitId,
@@ -55,7 +55,7 @@ export function useChapterLoading(g: GameStateApi) {
       .filter(({ unit }) => unit.faction === 'player' && !unit.isDead)
       .map(({ unit }) => unit.id));
     const newUnits = applyDifficulty(carryoverUnits
-      ? carryUnitsToChapter(carryoverUnits, targetChapter, participatingIds)
+      ? carryUnitsToChapter(carryoverUnits, targetChapter, participatingIds, casualMode)
       : structuredClone(targetChapter.units), difficulty);
     setExtendedUnits(newUnits);
     setReserveUnits([]);

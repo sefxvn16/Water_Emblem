@@ -42,6 +42,8 @@ export interface GameSnapshot {
   spawnedReinforcements?: string[];
   /** Playthrough difficulty (PLAN item 115); absent = normal. */
   difficulty?: Difficulty;
+  /** FE12 Casual mode (PLAN 245); absent = Classic. */
+  casualMode?: boolean;
 }
 
 export interface SaveGameData extends GameSnapshot {
@@ -175,6 +177,7 @@ export function isGameSnapshot(value: unknown): value is GameSnapshot {
   // PLAN item 149: traps were removed by owner order; a `triggeredTraps`
   // field left in an older save is ignored.
   if (value.difficulty !== undefined && !DIFFICULTIES.includes(value.difficulty as Difficulty)) return false;
+  if (value.casualMode !== undefined && typeof value.casualMode !== 'boolean') return false;
   const reinforcementUnits = (chapter.reinforcements ?? []).flatMap((group) => group.units);
   const reserveUnits = value.reserveUnits === undefined ? [] : value.reserveUnits;
   if (!Array.isArray(reserveUnits) || !reserveUnits.every(isSavedUnit)) return false;
