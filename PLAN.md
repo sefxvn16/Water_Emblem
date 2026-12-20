@@ -1081,7 +1081,7 @@ Mỗi cơ chế phải được chốt luật trong `Game_Design/battle.md` ho�
 - [ ] 245. Chế độ Classic/Casual của FE12: chọn ở màn tiêu đề khi bắt đầu game mới; Casual cho quân gục quay lại ở chương sau.
   - Nguồn: Chủ 2026-12-20 "Đồng ý cả 3" cho đề xuất làm Casual/Classic trước (đổi lớp, rèn vũ khí để sau; độ khó Normal/Hard/Lunatic đã có từ mục 115). FE12: Casual tắt chết vĩnh viễn, quân bị hạ "merely retreat, and return in the next chapter as if nothing ever happened"; nhân vật chính bị hạ vẫn thua (https://fireemblemwiki.org/wiki/Classic).
   - Tiêu chí xong: test: Water-Emblem/tests/core/casualMode.test.ts > in Casual a fallen unit returns in the next chapter with full HP; test: Water-Emblem/tests/core/casualMode.test.ts > in Classic a fallen unit stays dead; test: Water-Emblem/tests/core/casualMode.test.ts > the title screen offers Classic and Casual for a new game
-  - Kết quả: ĐANG LÀM: trên nhánh `cs/245-casual-mode`.
+  - Kết quả: CHỜ NGƯỜI DÙNG: chờ chạy gate trên máy có trình duyệt để lấy dòng DONE-OK. GitHub CI `gate` PASS cả e2e tại 279a631; Vitest 619/619, tsc, build PASS trên máy đám mây. Màn tiêu đề có hàng MODE (Classic, Casual) cạnh hàng DIFFICULTY, mặc định Classic. `carryUnitsToChapter` nhận cờ casual: quân của người chơi đã gục được mang sang chương sau, sống lại với HP đầy; Classic giữ như cũ. Trong chương, quân gục vẫn rời trận; mất nhân vật chính vẫn thua như cũ. Lưu vào bản lưu (`casualMode`, thiếu = Classic), nạp bản lưu lấy lại chế độ. Chưa chơi thử qua hết một chương trên trình duyệt thật.
 
 ## Lịch sử: mục 1–45 (do các phiên trước ghi)
 
